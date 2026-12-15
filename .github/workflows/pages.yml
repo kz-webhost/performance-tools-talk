@@ -24,7 +24,7 @@ jobs:
           python3 tools/check.py
           node --check assets/app.js
           mkdir _site
-          cp index.html 404.html robots.txt read-count.bt _site/
+          cp index.html presenter-guide.html 404.html robots.txt read-count.bt _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

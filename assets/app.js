@@ -51,6 +51,7 @@
     const slide = slides[current];
     $('notes-title').textContent = slide.dataset.title;
     $('notes-copy').textContent = slide.querySelector('.speaker-notes').textContent;
+    $('study-link').setAttribute('href', 'presenter-guide.html#' + slide.id);
     $('notes-panel').scrollTop = 0;
     $('next-title').textContent = slides[current + 1]?.dataset.title || '마지막 슬라이드입니다.';
     document.querySelectorAll('#overview-list button').forEach((b, i) => {
