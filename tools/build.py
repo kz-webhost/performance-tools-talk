@@ -367,16 +367,12 @@ add('부록: 더 읽기와 예제', '부록 · 시간 외', None, None, f'''
 <p class="support">문서 확인: 2026-12-15 · bpftrace 예제는 0.24 문서 기준 · 최신 버전이라는 뜻은 아닙니다.</p>''',
 '''슬라이드 하단의 출처 링크와 이 부록에서 상세 문서로 이동할 수 있습니다. bpftrace 버전은 최신이라는 주장이 아니라 예제의 문서 기준입니다. simpleperf와 Linux 문서는 현재 공식 문서를 참고했으며 실제 대상 버전과 기능은 별도로 확인합니다. 링크가 외부 사이트로 열리므로 질의응답에서 필요할 때만 이동합니다.''')
 
-def clock(sec):
-    return f'{sec//60:02d}:{sec%60:02d}'
-
 parts=[]
 for i,s in enumerate(slides):
-    time = '부록' if s['start'] is None else f'{clock(s["start"])}–{clock(s["end"])}'
     title = '' if s['kind']=='cover' else f'<h2 class="slide-title">{escape(s["title"])}</h2>'
     source = f'<div class="slide-source">출처: {s["source"]}</div>' if s['source'] else ''
     parts.append(f'''<section class="slide {s['kind']}" id="slide-{i+1}" aria-label="{i+1}. {escape(s['title'])}" data-title="{escape(s['title'],quote=True)}" data-section="{escape(s['section'],quote=True)}" data-start="{s['start'] if s['start'] is not None else ''}" data-end="{s['end'] if s['end'] is not None else ''}">
-      <header class="slide-header"><span>{escape(s['section'])}</span><span>{time}</span></header>{title}
+      <header class="slide-header"><span>{escape(s['section'])}</span></header>{title}
       <div class="slide-body">{s['body']}</div>{source}
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>{i+1:02d} / {len(slides):02d}</span></footer>
       <aside class="speaker-notes">{escape(s['notes'])}</aside></section>''')
