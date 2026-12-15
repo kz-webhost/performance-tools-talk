@@ -54,6 +54,7 @@
     const slide = slides[current];
     $('notes-title').textContent = slide.dataset.title;
     $('notes-copy').textContent = slide.querySelector('.speaker-notes').textContent;
+    $('notes-panel').scrollTop = 0;
     $('notes-time').textContent = slide.dataset.start === '' ? '부록 · 본 발표 시간에 포함하지 않음' : stamp(Number(slide.dataset.start)) + '–' + stamp(Number(slide.dataset.end)) + ' / 배정 ' + stamp(Number(slide.dataset.end) - Number(slide.dataset.start));
     $('next-title').textContent = slides[current + 1]?.dataset.title || '마지막 슬라이드입니다.';
     document.querySelectorAll('#overview-list button').forEach((b, i) => {

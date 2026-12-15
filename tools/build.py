@@ -68,7 +68,11 @@ add('질문으로 고르는 도구', '도구 선택', 180, 240, '''
 <tr><td>조건별로 직접 세고 싶다</td><td class="bt"><b>bpftrace</b></td><td>횟수 · 합계 · 분포</td></tr>
 </tbody></table><p class="support">기능에는 겹치는 부분이 있습니다. 반드시 이 순서로 사용할 필요는 없습니다.</p>
 <div class="takeaway">“어떤 툴이 더 좋은가?”보다 “어떤 증거가 필요한가?”</div>''',
-'''이 표는 “이 질문에 보통 무엇부터 쓰면 편한가”를 보여주는 입문용 선택 기준입니다. 각 도구만 할 수 있는 기능을 나눈 표는 아닙니다.
+'''발표 핵심 · 1분
+“CPU에서 많이 실행한 경로는 simpleperf, 실행과 대기의 순서는 ftrace, 특정 조건의 집계는 bpftrace부터 봅니다. CPU 스택은 simpleperf와 bpftrace 모두 관측할 수 있습니다. 이 표는 기능의 경계가 아니라 첫 도구를 고르는 기준입니다.”
+
+아래는 질문 대응용 참고입니다. 본 발표에서는 겹치는 기능의 예를 1~2개만 설명합니다.
+이 표는 “이 질문에 보통 무엇부터 쓰면 편한가”를 보여주는 입문용 선택 기준입니다. 각 도구만 할 수 있는 기능을 나눈 표는 아닙니다.
 
 무엇이 겹치나요?
 
@@ -100,16 +104,21 @@ add('simpleperf: CPU 사용의 집중점을 찾기', 'simpleperf', 300, 360, '''
 <div class="flow"><div><b>대상 선택</b><span>프로세스 / 스레드</span></div><i>→</i><div><b>record</b><span>perf.data 저장</span></div><i>→</i><div><b>report</b><span>함수 · 호출 경로</span></div></div>
 <div class="split"><div><h3>이럴 때 시작합니다</h3><p>CPU 사용량이 높은 동작<br>반복 계산·복사·파싱의 후보 찾기</p></div><div><h3>처음 볼 세 가지</h3><p>대상과 재현 구간이 맞는가?<br>심볼·스택이 읽히는가?<br>어떤 경로의 비중이 큰가?</p></div></div>
 <div class="takeaway">큰 비중의 호출 경로는 추가 조사할 후보입니다.</div>''',
-'''simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. stat은 이벤트 총량, record는 샘플, report는 보고서라는 정도만 짚습니다. 오늘은 record와 report에 집중합니다. 높은 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">명령어</a>')
+'''simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. 프로파일링은 여러 실행 위치의 샘플을 모아 자원 사용이 어디에 집중됐는지 요약하는 작업입니다. 호출 스택은 현재 함수까지 어떤 함수들을 거쳐 왔는지 나타내는 경로입니다.
+stat은 이벤트 총량, record는 샘플 수집, report는 보고서라는 정도만 짚습니다. 오늘은 record와 report에 집중합니다. 높은 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">명령어</a>')
 
 add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 360, 450, '''
 <p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
 '''+code('''simpleperf record -p 1234 --call-graph fp --duration 10 -o perf.data
-simpleperf report -i perf.data''')+'''
-<div class="option-row" style="grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;gap:20px"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>--call-graph fp</code><span>FP로 호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p><p><code>-o perf.data</code><span>수집 결과 저장</span></p><p><code>-i perf.data</code><span>보고서 입력 파일</span></p></div>
+simpleperf report -g -i perf.data''')+'''
+<div class="option-row" style="grid-template-columns:1fr 1.4fr 1.15fr 1.15fr 1.4fr;gap:20px"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>--call-graph fp</code><span>FP로 호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p><p><code>-o perf.data</code><span>수집 결과 저장</span></p><p><code>-g / -i perf.data</code><span>경로 표시 / 입력 파일</span></p></div>
 <div class="callout"><b>FP는 연결을 따라가고, DWARF는 복원 규칙을 읽습니다.</b><p>FP는 대체로 수집 부담이 작지만, 대상 코드에 프레임 포인터가 보존되어야 합니다.</p></div>
 <div class="takeaway">수집 중 문제를 재현하고, 스택 끊김·심볼 누락·샘플 유실을 확인합니다.</div>''',
-'''명령의 흐름
+'''발표 핵심 · 1분 30초
+“PID 1234를 대상으로 10초 동안 재현하며 FP 방식으로 호출 스택을 수집합니다. -o로 저장한 perf.data를 report의 -i로 읽습니다. report -g는 이미 수집한 호출 경로를 보여주는 옵션이며 수집 방식을 바꾸지 않습니다. FP는 수집 부담이 작지만 코드에 프레임 포인터가 보존되어야 합니다.”
+옵션 5칸을 짚은 뒤 다음 장의 결과 해석으로 넘어갑니다. 아래 FP/DWARF와 환경 설명은 질문 대응용 참고입니다.
+
+명령의 흐름
 record로 수집한 뒤 report가 그 파일을 읽어 보고서를 만듭니다. report는 새로 수집하는 명령이 아닙니다.
 
 옵션 설명
@@ -118,6 +127,7 @@ record로 수집한 뒤 report가 그 파일을 읽어 보고서를 만듭니다
 • --duration 10: 수집 시간을 초 단위로 지정합니다. 수집 중 10초 안에 문제 동작을 재현합니다.
 • record의 -o perf.data: 수집 결과를 쓸 출력 파일입니다. 텍스트 보고서가 아니라 프로파일 데이터 파일입니다.
 • report의 -i perf.data: 읽어 분석할 입력 파일을 지정합니다. 바로 위 record가 저장한 파일을 읽습니다.
+• report의 -g: 수집해 둔 호출 경로를 보고서에 표시합니다. 마지막 칸은 report의 -g와 -i를 순서대로 설명하며, 슬래시는 두 설명을 나누는 기호로 명령에 입력하지 않습니다.
 • 이 예제에서 -o와 -i를 생략하면 둘 다 현재 작업 디렉터리의 perf.data를 기본으로 사용합니다. 파일명을 바꾸었다면 두 명령에서 같은 경로를 지정해야 합니다.
 
 FP와 DWARF의 차이
@@ -126,9 +136,10 @@ FP와 DWARF의 차이
 • simpleperf record의 -g는 --call-graph dwarf와 같은 선택입니다. 오늘 사용하는 것은 --call-graph fp이므로 -g를 대신 쓰지 않습니다.
 • 반면 simpleperf report -g는 수집된 호출 경로를 보고서에 표시하는 옵션입니다. report -g -i perf.data로 FP 수집 결과를 호출 경로 형태로 볼 수 있으며, 이 -g가 수집 방식을 DWARF로 바꾸는 것은 아닙니다.
 • FP 방식도 함수 이름을 표시하려면 심볼 정보가 필요합니다. 스택을 주소로 복원하는 작업과 주소에 함수 이름을 붙이는 작업을 구분합니다.
-• FP 보존 여부는 대상 바이너리의 빌드 설정에서 확인합니다. -fno-omit-frame-pointer는 프레임 포인터 생략을 억제하는 컴파일 옵션입니다. 라이브러리와 대상 아키텍처의 leaf 함수 설정도 따로 확인해야 하며, 이 옵션 하나로 모든 프레임 보존을 보장하지는 않습니다.
+• FP 보존 여부는 대상 바이너리의 빌드 설정에서 확인합니다. -fno-omit-frame-pointer는 프레임 포인터 생략을 억제하는 컴파일 옵션입니다. 라이브러리와 대상 아키텍처의 leaf 함수(다른 함수를 호출하지 않는 함수) 설정도 따로 확인해야 하며, 이 옵션 하나로 모든 프레임 보존을 보장하지는 않습니다.
 • DWARF에 필요한 언와인드 정보는 .eh_frame 등에 남을 수 있습니다. 소스 줄 번호까지 포함한 모든 디버그 정보가 반드시 필요하다는 뜻은 아닙니다.
 • ARM64 네이티브 코드처럼 FP 연결이 유지되는 대상에서 FP는 유용합니다. Java/ART나 32비트 ARM/Thumb에서는 같은 수준의 복원을 가정하지 않습니다. 인라인·꼬리 호출로 물리 프레임이 없는 호출까지 모두 보인다고 약속하지 않습니다.
+• ART는 Android Runtime입니다. 인라인은 함수 본문을 호출 위치에 합치는 최적화이며, 꼬리 호출 최적화는 함수 끝의 호출에서 기존 프레임을 재사용할 수 있습니다. 그래서 소스의 논리적 호출과 실제 스택 프레임이 항상 일치하지는 않습니다.
 
 실행 환경
 Android 기기 셸 예시입니다. 대상에 대한 권한과 쓰기 가능한 작업 디렉터리가 필요합니다. 호출 스택과 이벤트 지원은 기기에서 확인합니다. 비루팅 앱은 debuggable/profileable 설정과 --app(앱 패키지명으로 대상 지정) 또는 app_profiler.py(앱 수집을 돕는 스크립트) 흐름을 따릅니다. 이 자료는 macOS에서 제작했으며 실제 Android 수집 결과가 아닙니다.''', 'tool-slide sp-slide', f'<a href="{SP}">record / report / 권한</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md#comparing-dwarf-based-and-stack-frame-based-call-graphs">FP / DWARF 비교</a> · <a href="https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fomit-frame-pointer">FP 보존 빌드 옵션</a>')
@@ -168,39 +179,59 @@ add('ftrace: 켜기 전에 범위를 제한하기', 'ftrace', 600, 690, '''
 <div class="split code-split"><div><h3>별도 인스턴스와 필터</h3>'''+code('''cd /sys/kernel/tracing
 mkdir instances/talk-demo
 cd instances/talk-demo
+E=events/sched
 echo 0 > tracing_on
+echo global > trace_clock
 echo 'prev_pid == 1234 || next_pid == 1234' \\
-  > events/sched/sched_switch/filter
-echo 1 > events/sched/sched_switch/enable''')+'''</div><div><h3>짧게 수집하고 정리</h3>'''+code('''echo 1 > tracing_on
+  > "$E/sched_switch/filter"
+echo 'pid == 1234' > "$E/sched_wakeup/filter"
+echo 1 > "$E/sched_switch/enable"
+echo 1 > "$E/sched_wakeup/enable"''')+'''</div><div><h3>짧게 수집하고 정리</h3>'''+code('''echo 1 > tracing_on
 sleep 3  # 이 동안 다른 터미널에서 재현
 echo 0 > tracing_on
 cat trace
-echo 0 > events/sched/sched_switch/enable
+echo 0 > "$E/sched_switch/enable"
+echo 0 > "$E/sched_wakeup/enable"
 cd ../..
 rmdir instances/talk-demo''')+'''</div></div>
-<div class="takeaway">이 예제는 전환 이벤트만 기록합니다. wakeup 시점은 다음 도해의 가정입니다.</div>''',
-'''Linux root 셸에서 사용하는 교육용 예제이며 실제 실행 결과가 아닙니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다.
+<div class="takeaway">같은 스레드의 switch와 wakeup을 모아, 다음 장에서 시간 구간을 나눕니다.</div>''',
+'''발표 핵심 · 1분 30초
+“새 인스턴스에서 대상 TID의 전환과 깨움만 수집합니다. switch의 필터는 prev_pid/next_pid, wakeup의 필터는 pid입니다. 기록을 켠 동안 문제를 재현하고, 끈 뒤 trace를 읽습니다. 수집 후에는 두 이벤트도 해제합니다.”
+발표에서는 필터 두 줄과 tracing_on의 1/0만 짚고, 나머지는 준비·정리 과정이라고 설명합니다. 긴 명령을 현장에서 타이핑하지 않습니다. 아래는 질문 대응용 참고입니다.
+
+Linux root 셸에서 사용하는 교육용 예제이며 실제 실행 결과가 아닙니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다.
 
 셸 표기
 • cd는 작업 디렉터리를 바꾸고, mkdir는 추적 인스턴스를 만들며, 마지막 rmdir는 이 인스턴스를 제거합니다. cd ../..는 두 단계 위인 /sys/kernel/tracing으로 돌아갑니다.
 • echo 값 > 파일은 값을 제어 파일에 쓰는 명령입니다. >는 셸의 출력 리디렉션이고, cat trace는 결과를 읽어 화면에 출력합니다.
 • 줄 끝의 역슬래시는 긴 명령을 다음 줄로 이어 쓰는 표기입니다. 따옴표는 필터 전체를 하나의 문자열로 전달합니다.
+• E=events/sched는 반복되는 상대 경로를 E라는 셸 변수에 저장합니다. $E가 그 값으로 바뀌므로 "$E/sched_wakeup/filter"는 events/sched/sched_wakeup/filter입니다. 두 코드 블록은 같은 셸에서 순서대로 실행합니다.
 
 설정과 정리
 • instances/talk-demo: 전역 추적 설정과 구분한 별도 버퍼·설정 공간입니다.
+• echo global > trace_clock: CPU 사이에서 비교 가능한 global 시계를 선택합니다. trace_clock 파일에 global이 지원되는지 확인하고 사용합니다. 서로 다른 CPU의 시각을 연결할 때 시계 기준이 맞아야 합니다.
 • tracing_on의 1/0: 이 인스턴스 버퍼에 기록 시작/중지. 0만 써서는 이벤트 계측까지 해제되지 않습니다.
 • events/sched/sched_switch/filter: 이 이벤트에 적용할 필터입니다. prev_pid는 실행에서 내려오는 스레드, next_pid는 새로 실행되는 스레드의 TID입니다.
 • ==는 같은 값인지 비교하고 ||는 둘 중 하나라도 참이면 선택한다는 뜻입니다. 1234가 전환의 어느 쪽에 있든 기록합니다. common_pid만 필터링하면 원하는 전환의 한쪽을 놓칠 수 있습니다.
+• sched_wakeup/filter의 pid는 깨워지는 대상 스레드의 TID입니다. 이벤트를 발생시킨 스레드의 common_pid와 다릅니다. 대상은 이미 존재하는 스레드라고 가정합니다. 새 스레드 생성까지 조사하려면 sched_wakeup_new 등도 별도 검토합니다.
 • enable의 1/0: 해당 이벤트의 활성화/해제입니다. 수집 후 0을 써 계측을 해제하고 인스턴스를 정리합니다.
 • sleep 3은 수집 셸이 3초 기다리는 동안 다른 터미널에서 재현할 시간을 줍니다. 대상 스레드를 3초 재우는 명령이 아닙니다.
-중간 명령이 실패하면 지원 여부와 권한을 확인한 후 진행합니다.''', 'tool-slide ft-slide', f'<a href="{EV}">이벤트 필터</a> · <a href="{FT}">인스턴스 / tracing_on</a>')
+중간 명령이 실패하면 지원 여부와 권한을 확인한 후 진행합니다.''', 'tool-slide ft-slide ftrace-command', f'<a href="{EV}">이벤트 필터</a> · <a href="{FT}">인스턴스 / 시계 / tracing_on</a>')
 
 add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 690, 780, '''
-<p class="example-tag">교육용 타임라인 · 같은 스레드, 비교 가능한 시계를 가정</p>
+<p class="example-tag">교육용 가정: 같은 스레드가 잠든 뒤 깨워짐 · 공통 시계 사용</p>
 <div class="schedule-figure"><div class="time-points"><span>100ms<br><b>switch out</b></span><span>105ms<br><b>wakeup</b></span><span>108ms<br><b>switch in</b></span></div><div class="schedule-bars"><div>잠든 구간 5ms</div><div>실행 대기 3ms</div></div><div class="timeline-label">CPU 밖에 있던 시간 8ms</div></div>
 <div class="split"><div><h3>전환 기록만 있다면</h3><p>100 → 108ms 사이의<br>off-CPU 구간을 확인합니다.</p></div><div><h3>wakeup까지 있다면</h3><p>깨우기 이전과 이후를 나눠<br>다음 조사 범위를 좁힙니다.</p></div></div>
 <div class="takeaway">빈 구간 전체를 I/O 대기라고 단정하지 않습니다.</div>''',
-'''100ms에 잠든 스레드가 105ms에 깨워지고 108ms에 실행된다고 가정한 단순 도해입니다. 잠든 구간의 원인은 이 데이터만으로 특정하지 못합니다. I/O, 락, 타이머 등 추가 증거가 필요합니다. 앞 슬라이드의 명령은 sched_switch만 수집하므로 105ms 시점을 알려주지 않습니다. 실제 wakeup 분석은 sched_wakeup을 추가하고 pid 필터, 스레드 상태, CPU 이동, trace_clock, 유실을 확인합니다. function_graph로 본 진입-복귀 시간도 옵션과 스케줄링에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
+'''100ms에 잠든 스레드가 105ms에 깨워지고 108ms에 실행된다고 가정한 교육용 도해입니다. 앞 명령은 sched_switch와 sched_wakeup을 둘 다 수집하므로, 이 도해에 필요한 두 종류의 이벤트를 관측할 수 있습니다. 도해 수치 자체는 실제 수집 결과가 아닙니다.
+
+계산과 읽는 순서
+• 대상 TID가 prev_pid로 나타난 switch out이 100ms, next_pid로 나타난 switch in이 108ms라면 off-CPU 구간은 108−100=8ms입니다.
+• 원시 trace의 이벤트 시각은 초 단위 표기일 수 있습니다. 여기서는 설명을 위해 ms로 환산했습니다. 함수 그래프의 duration 등 다른 출력과도 단위를 구분합니다.
+• 대상이 잠든 상태로 전환됐고 105ms에 wakeup이 관측됐다면, 이 단순 사례의 수면 구간은 105−100=5ms, 실행 가능해진 뒤 CPU를 기다린 구간은 108−105=3ms입니다.
+• switch out 때 이미 runnable(실행 가능한 상태)이었다면 5ms를 잠든 구간이라고 부르면 안 됩니다. sched_switch의 prev_state와 관련 이벤트를 확인합니다.
+• I/O는 입출력, 락은 공유 자원 사용을 조절하는 동기화 수단입니다. 잠든 원인이 I/O·락·타이머 중 무엇인지는 이 데이터만으로 특정하지 못합니다.
+실제 분석은 동일 TID·시계 기준·CPU 이동·유실·수집 구간 경계를 확인합니다. function_graph의 진입-복귀 시간도 스케줄링 시간 포함 옵션 등에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
 
 add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840, '''
 <p class="lead">관측 지점 · 조건 · 액션을 조합합니다.</p>
@@ -222,7 +253,7 @@ tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함�
 add('bpftrace: 특정 프로세스의 read 진입 세기', 'bpftrace', 840, 930, '''
 <div class="split code-split"><div><h3>지원부터 확인</h3>'''+code('''sudo bpftrace --info
 sudo bpftrace -l \\
-  'tracepoint:syscalls:sys_enter_read' ''')+'''<p class="support">Linux 예시 · bpftrace 0.24 문서 기준<br>PID 1234는 실제 대상의 PID로 변경</p></div><div><h3>read-count.bt</h3>'''+code('''tracepoint:syscalls:sys_enter_read
+  'tracepoint:syscalls:sys_enter_read' ''')+'''<p class="support">Linux 예시 · bpftrace 0.24 문서 기준<br>PID 1234는 실제 대상의 PID로 변경</p></div><div><h3>파일로 저장: read-count.bt</h3>'''+code('''tracepoint:syscalls:sys_enter_read
 /pid == 1234/
 {
   @reads[tid] = count();
@@ -230,7 +261,11 @@ sudo bpftrace -l \\
 '''+code('''sudo bpftrace read-count.bt
 # 다른 터미널에서 문제를 재현하고 Ctrl+C로 종료''')+'''
 <div class="takeaway">프로세스로 범위를 좁히고, 스레드별 read 호출 진입 횟수를 집계합니다.</div>''',
-'''명령어와 옵션
+'''발표 핵심 · 1분 30초
+“먼저 관측 지점이 지원되는지 확인합니다. 오른쪽 코드를 read-count.bt 파일로 저장하고 PID를 바꾼 뒤, 파일이 있는 디렉터리에서 실행합니다. 프로세스로 범위를 좁히고 스레드별 read 진입 횟수를 집계합니다. 다른 터미널에서 재현한 뒤 Ctrl+C를 누르면 다음 장처럼 맵이 출력됩니다.”
+아래는 문법과 옵션을 물을 때 참고합니다.
+
+명령어와 옵션
 • sudo: 이어지는 명령을 관리자 권한으로 실행하는 셸 도구입니다. 권한과 커널 정책을 확인한 실습 환경을 전제로 합니다.
 • --info: 현재 커널과 bpftrace 빌드가 지원하는 기능 정보를 출력합니다.
 • -l 'tracepoint:syscalls:sys_enter_read': 지정한 이름·패턴에 맞는 사용 가능한 프로브를 나열합니다. 이 명령 자체가 read 호출을 수집하는 것은 아닙니다. 작은따옴표는 프로브 문자열을 그대로 전달하며, 줄 끝 역슬래시는 다음 줄로 명령을 이어 씁니다.
@@ -238,6 +273,7 @@ sudo bpftrace -l \\
 
 코드 읽기
 • tracepoint:syscalls:sys_enter_read는 tracepoint 종류, syscalls 범주, read 진입 이벤트의 조합입니다. 목록에 실제로 있는지 확인합니다.
+• read는 파일이나 소켓 등의 데이터를 읽는 시스템 호출입니다. 시스템 호출은 사용자 프로그램이 커널에 작업을 요청하는 경계이며, sys_enter_read는 그 요청에 들어가는 시점입니다.
 • /pid == 1234/는 해당 프로세스의 이벤트만 통과시키는 조건입니다. pid는 프로세스 ID, tid는 스레드 ID입니다.
 • 중괄호 안은 조건이 맞는 이벤트마다 수행할 액션입니다. @reads는 이름 붙인 맵, [tid]는 스레드별 키, count()는 이벤트 횟수 집계입니다. 세미콜론은 문장을 끝냅니다.
 • PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. 종료는 Ctrl+C이며 기본 동작으로 채워진 맵이 출력됩니다.
@@ -256,7 +292,7 @@ add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 930, 102
 • hist(값): 값을 구간별로 묶어 빈도를 표시하는 로그 스케일 히스토그램입니다. 지연처럼 대부분 짧지만 일부 긴 값이 있는 분포를 보기 좋습니다. 값의 단위가 자동으로 시간이 되는 것은 아니므로, 입력을 ns에서 μs로 바꿨다면 그 단위를 명시합니다.
 
 질문에 맞는 이벤트
-호출 진입은 요청을 관측한 것이므로 성공이나 처리량을 알려주지 않습니다. 반환 바이트는 sys_exit_read의 반환값을 봐야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리도 필요합니다. 진입-복귀의 경과 시간은 그 사이 대기가 포함될 수 있으므로 CPU 실행 시간과 구분합니다.''', 'tool-slide bt-slide', f'<a href="{BS}">집계 함수</a> · <a href="{BT}">tracepoint</a>')
+호출 진입은 요청을 관측한 것이므로 성공이나 처리량을 알려주지 않습니다. 90회가 10회보다 많다는 사실만으로 해당 스레드가 더 느리거나 병목이라고 결론내릴 수는 없습니다. 반환 바이트는 sys_exit_read의 반환값을 봐야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리도 필요합니다. 진입-복귀의 경과 시간은 그 사이 대기가 포함될 수 있으므로 CPU 실행 시간과 구분합니다.''', 'tool-slide bt-slide', f'<a href="{BS}">집계 함수</a> · <a href="{BT}">tracepoint</a>')
 
 add('웹페이지 소개: 어떤 작업이 쉬워지나요?', '웹 시연 · 작성 예정', 1020, 1080, '''
 <div class="author-guide"><b>작성 가이드</b><span>실제 웹페이지 이름·접속 주소와 대표 화면을 넣고, 줄어드는 작업을 한 문장으로 설명하세요.</span></div>

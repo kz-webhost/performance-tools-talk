@@ -100,6 +100,8 @@ pre code{font-size:26px}
 .code-split{gap:30px}
 .code-split pre{padding:24px}
 .code-split pre code{font-size:20px;line-height:1.65}
+.ftrace-command .code-split pre{padding:20px;font-size:19px;line-height:1.45}
+.ftrace-command .code-split pre code{font-size:19px;line-height:1.45}
 .code-split .support{font-size:22px;margin-top:20px}
 .option-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:4px 0}
 .option-row p{display:flex;flex-direction:column;gap:9px}
