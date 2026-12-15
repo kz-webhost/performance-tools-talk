@@ -349,7 +349,7 @@ add('부록: 실행 전에 확인할 것', '부록 · 시간 외', None, None, '
 <tr><td class="sp">simpleperf</td><td>Android 대상 · 앱 권한<br>이벤트 · 호출 스택 지원</td><td>대상·재현 구간 · 심볼 누락<br>스택 복원 실패 · 샘플 유실</td></tr>
 <tr><td class="ft">ftrace</td><td>커널 설정 · tracefs · 권한<br>이벤트와 필드 · TID 필터</td><td>이벤트 enable · 시계 설정<br>잘못된 필터 · 버퍼 유실</td></tr>
 <tr><td class="bt">bpftrace</td><td><code>--info</code> · <code>-l</code> · <code>-lv</code><br>권한 · 프로브와 타입</td><td>대상 PID · 조건 · 이벤트 발생<br>지원 기능 · 맵·출력 유실</td></tr></tbody></table>
-<div class="callout"><b>예제 명령은 환경에 맞춰 확인해야 합니다.</b><p>이 자료는 macOS에서 제작했습니다. Linux/Android 실제 수집 결과로 표시한 예시는 없습니다.</p></div>''',
+''',
 '''이 표는 실행 전 확인이나 질문 대응용입니다. simpleperf는 앱과 기기 정책, ftrace와 bpftrace는 커널 설정과 권한에 영향을 받습니다.
 
 bpftrace 확인 옵션
