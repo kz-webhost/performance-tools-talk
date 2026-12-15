@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex"><meta name="color-scheme" content="light">
+<title>느린 이유를 찾는 세 가지 시선 | 30분 발표</title>
+<style>:root{--ink:#17233d;--muted:#53627b;--line:#dce3ef;--sp:#6944c6;--ft:#087e83;--bt:#235ed0;--scale:1;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#e8edf5;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--bt);outline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+a{color:var(--bt);text-underline-offset:4px}
+.skip-link{position:fixed;top:-60px;left:16px;z-index:20;background:#fff;padding:12px}
+.skip-link:focus{top:12px}
+#workspace{position:fixed;inset:0 0 74px;display:flex;align-items:center;justify-content:center;padding:22px;gap:20px}
+#deck{position:relative;flex:none;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));outline:none}
+.slide{position:absolute;inset:0;width:1600px;height:900px;padding:56px 76px 64px;background:#fff;overflow:hidden;transform:scale(var(--scale));transform-origin:top left;box-shadow:0 4px 32px #17233d0b;display:none}
+.slide.active{display:flex;flex-direction:column}
+.slide-header{display:flex;justify-content:space-between;font-size:22px;color:var(--muted);line-height:1.4;padding-bottom:24px}
+.slide-header>span:first-child:before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent,var(--ink));margin-right:12px;border-radius:50%}
+.slide-title{font-size:55px;letter-spacing:-2px;line-height:1.25;font-weight:750;margin:0 0 30px}
+.slide-body{min-height:0;flex:1;position:relative;display:flex;flex-direction:column;gap:24px;font-size:28px;line-height:1.55;letter-spacing:-.45px}
+.slide p{margin:0}
+.slide h3{font-size:29px;line-height:1.35;margin:0 0 16px;font-weight:700}
+.slide strong{font-weight:750}
+.slide ul{padding-left:30px;margin:0}
+.slide li{margin:12px 0}
+.slide-footer{position:absolute;bottom:26px;left:76px;right:76px;display:flex;justify-content:space-between;color:#65738b;font-size:18px;letter-spacing:.15px}
+.slide-source{font-size:17px;line-height:1.4;margin-top:8px;padding-top:8px;color:#65738b}
+.slide-source a{color:inherit}
+.speaker-notes{display:none}
+.lead{font-size:30px;line-height:1.45}
+.support{font-size:23px;line-height:1.5;color:var(--muted)}
+.takeaway{border-left:6px solid var(--accent,var(--ink));padding:15px 24px;background:#f0f4fa;font-size:28px;font-weight:650;line-height:1.5;margin-top:auto}
+.sp{color:var(--sp)}
+.ft{color:var(--ft)}
+.bt{color:var(--bt)}
+.sp-slide{--accent:var(--sp)}
+.ft-slide{--accent:var(--ft)}
+.bt-slide{--accent:var(--bt)}
+.tool{display:inline-block;font-weight:750;width:240px;flex:none}
+.question-stack{display:flex;flex-direction:column;margin:14px 0}
+.question-stack>div{display:flex;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);font-size:36px}
+.question-stack>div:last-child{border:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.split>div{min-width:0}
+.split p{font-size:27px;line-height:1.6}
+.split h3{color:var(--accent,var(--ink))}
+.cover .slide-body{display:block}
+.cover-copy{padding-top:40px}
+.cover h1{font-size:90px;line-height:1.18;letter-spacing:-5px;margin:28px 0 25px;font-weight:800}
+.cover .subtitle{font-size:32px;color:var(--muted)}
+.cover-tracks{position:absolute;right:0;top:54px;width:435px;display:flex;flex-direction:column;gap:36px}
+.cover-track{padding-left:24px;border-left:4px solid currentColor;display:grid;grid-template-columns:1fr;gap:8px}
+.cover-track b{font-size:30px}
+.cover-track>span{font-size:23px;color:var(--muted)}
+.sample-dots{font-size:35px;font-family:monospace;letter-spacing:-2px;white-space:nowrap;height:50px}
+.event-track{height:50px;display:flex;justify-content:space-between;align-items:center;position:relative;padding:0 14px}
+.event-track:before{content:"";height:3px;background:currentColor;position:absolute;left:0;right:0}
+.event-track i{position:relative;width:16px;height:16px;background:currentColor;border:4px solid #fff;outline:2px solid currentColor;border-radius:50%}
+.map-bars{height:50px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 0}
+.map-bars i{height:9px;background:currentColor;width:88%}
+.map-bars i:nth-child(2){width:58%}
+.map-bars i:nth-child(3){width:27%}
+.cover-foot{position:absolute;left:0;bottom:18px;font-size:24px;color:var(--muted)}
+.agenda{display:flex;height:200px;gap:8px;margin:30px 0}
+.agenda>div{flex:var(--part);background:#edf1f8;padding:28px 12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;border-top:5px solid currentColor}
+.agenda b{font-size:24px;white-space:nowrap}
+.agenda span{font-size:21px;color:var(--muted)}
+.agenda .sp{background:#f2edfa}
+.agenda .ft{background:#e9f5f4}
+.agenda .bt{background:#edf2ff}
+.three-goals{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 20px;gap:40px}
+.three-goals p{border-top:1px solid var(--line);padding-top:22px}
+.three-goals b{display:block;font-size:36px;margin-bottom:8px}
+.three-goals span{font-size:26px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{font-size:23px;color:var(--muted);font-weight:550;padding:16px 20px;border-bottom:2px solid var(--ink)}
+td{padding:28px 20px;border-bottom:1px solid var(--line);font-size:29px;line-height:1.5}
+.choice-table{margin-top:18px}
+.choice-table td:first-child{width:43%}
+.compare-rows{display:flex;flex-direction:column;gap:36px;padding-top:12px}
+.compare-rows>div{display:grid;grid-template-columns:330px 1fr;gap:50px}
+.compare-rows p{font-size:25px;color:var(--muted)}
+.execution{display:flex;height:75px}
+.execution span{display:flex;align-items:center;justify-content:center;background:#e7e0f6;border-right:4px solid #fff;font-size:27px;flex:3;color:var(--sp)}
+.execution span:nth-child(2){flex:1;background:#d7e5fb;color:var(--bt)}
+.execution span:last-child{flex:2}
+.ticks{font-size:32px;color:var(--sp);letter-spacing:8px;white-space:nowrap;line-height:1.6}
+.event-line{display:flex;justify-content:space-between;align-items:center;margin-top:28px;margin-bottom:38px;position:relative}
+.event-line:before{content:"";position:absolute;top:20px;left:20px;right:20px;background:var(--ft);height:3px}
+.event-line span{background:#fff;padding:0 14px;position:relative;color:var(--ft)}
+.flow{display:flex;align-items:center;margin:20px 0;gap:26px}
+.flow>div{flex:1;min-width:0;border-top:4px solid var(--accent,var(--ink));background:#f4f6fa;padding:30px 24px}
+.flow b{display:block;font-size:36px;margin-bottom:10px}
+.flow span{color:var(--muted);font-size:25px}
+.flow i{font-style:normal;font-size:32px;color:var(--muted)}
+.flow.compact{margin:8px 0}
+.flow.compact>div{padding:20px 24px}
+.flow.compact b{font-size:31px}
+pre{margin:0;padding:28px 32px;background:#eef2f8;color:#152c50;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;letter-spacing:0;tab-size:2}
+code{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.87em;letter-spacing:0}
+pre code{font-size:26px}
+.code-split{gap:30px}
+.code-split pre{padding:24px}
+.code-split pre code{font-size:20px;line-height:1.65}
+.code-split .support{font-size:22px;margin-top:20px}
+.option-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:4px 0}
+.option-row p{display:flex;flex-direction:column;gap:9px}
+.option-row code{font-size:29px;color:var(--accent)}
+.option-row span{font-size:26px;color:var(--muted)}
+.callout{background:#f1f4f9;padding:24px 30px;margin-top:auto;line-height:1.5}
+.callout b{font-size:30px}
+.callout p{font-size:24px;color:var(--muted);margin-top:8px}
+.example-tag{font-size:20px!important;color:var(--muted);margin-bottom:20px!important}
+.result-split{padding-top:8px}
+.bar-chart{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+.bar-chart>div{display:grid;grid-template-columns:190px 1fr 70px;gap:14px;align-items:center;font-size:22px}
+.bar-chart i{height:36px;background:var(--sp);width:calc(var(--w)*1.65);max-width:100%}
+.bar-chart b{text-align:right;font-size:25px}
+.call-tree{font-family:SFMono-Regular,Consolas,monospace;font-size:28px;line-height:1.8;background:#f4f1fa;padding:24px;margin-bottom:20px;color:var(--sp)}
+.two-modes{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin:10px 0}
+.two-modes>div{border-left:4px solid var(--ft);padding-left:26px}
+.two-modes p{font-size:31px;line-height:1.5}
+.two-modes span{font-size:23px;color:var(--muted);display:block;margin-top:12px}
+.schedule-figure{margin:8px 24px 10px}
+.time-points{display:grid;grid-template-columns:5fr 3fr 0fr;position:relative;left:0;white-space:nowrap;font-size:25px;line-height:1.35}
+.time-points span:last-child{transform:translateX(-100%)}
+.time-points b{font-weight:500;color:var(--ft)}
+.schedule-bars{display:flex;margin-top:22px;height:80px;border-left:3px solid var(--ft);border-right:3px solid var(--ft)}
+.schedule-bars div{flex:5;background:#dce8ed;display:flex;align-items:center;justify-content:center;font-size:32px}
+.schedule-bars div+div{flex:3;background:#b7deda;border-left:3px solid var(--ft)}
+.timeline-label{border-bottom:2px solid var(--ft);text-align:center;padding:12px 0;font-size:24px;color:var(--ft)}
+.probe-grammar{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:24px;margin:16px 0}
+.probe-grammar>div{border-top:5px solid var(--bt);background:#edf2ff;padding:28px 24px;display:flex;flex-direction:column;gap:20px}
+.probe-grammar b{font-size:34px}
+.probe-grammar code{font-size:26px;color:var(--bt);white-space:nowrap}
+.probe-grammar span{font-size:24px;color:var(--muted)}
+.measure-menu{display:flex;gap:45px;border-top:1px solid var(--line);padding-top:25px;font-size:29px;color:var(--bt);margin:20px 0}
+.measure-menu code{font-weight:700}
+.author-guide{padding:18px 22px;background:#fff8e5;border-left:5px solid #b58a27;display:flex;gap:22px;font-size:23px;line-height:1.5;flex:none}
+.author-guide b{white-space:nowrap;color:#785709}
+.author-guide span{color:#635537}
+.placeholder .slide-body{gap:24px}
+.placeholder-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;flex:1;min-height:0;padding-bottom:12px}
+.slot-wrap{position:relative;display:flex;flex-direction:column;min-height:0;gap:10px}
+.slot-label{font-size:22px;color:var(--muted)}
+.draft-slot{border:2px dashed #bcc8d9;background:#fcfdff;position:relative;flex:1;min-height:100px;padding:26px;font-size:29px;line-height:1.6;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.draft-slot:empty:before{content:attr(data-hint);position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;color:#8593a8;font-size:24px;pointer-events:none}
+.draft-slot img{width:100%;height:100%;object-fit:contain;display:block}
+.draft-slot:has(img){padding:8px;overflow:hidden}
+.image-insert{display:none;position:absolute;bottom:12px;right:12px;border:1px solid #b2c0d3;background:#fff;padding:8px 12px;color:var(--ink);font-size:18px}
+.editing .image-insert{display:block}
+.editing .draft-slot{border-color:var(--bt);background:#f5f8ff}
+.editing .draft-slot:focus{outline-offset:-4px}
+.onboarding-slots{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0;padding-bottom:10px}
+.onboarding-slots>.slot-wrap:first-child{grid-column:1/-1}
+.closing-lines{margin-top:24px}
+.closing-lines p{display:flex;align-items:baseline;gap:50px;padding:28px 0;border-bottom:1px solid var(--line);font-size:38px}
+.closing-lines span{width:245px;font-size:32px;font-weight:700}
+.closing-lines strong{font-weight:650}
+.qa{display:flex;align-items:center;gap:95px;flex:1;padding:0 40px}
+.qa-mark{font-size:310px;font-weight:250;line-height:1;color:#becce1}
+.qa h2{font-size:57px;line-height:1.4;margin:20px 0 24px;letter-spacing:-2px}
+.qa>div>p:last-child{font-size:26px;color:var(--muted)}
+.env-table td{font-size:25px;padding:22px 20px}
+.env-table th{font-size:22px}
+.env-table td:first-child{font-weight:700;width:18%}
+.source-list{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:28px 0}
+.source-list>div{border-top:4px solid var(--line);padding-top:24px}
+.source-list a{display:block;font-size:25px;line-height:1.5;margin:16px 0}
+.resource-links{display:flex;flex-direction:column;gap:16px;font-size:25px;margin-top:20px}
+.toolbar{position:fixed;bottom:5px;left:0;right:0;min-height:64px;padding:9px 22px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;z-index:3;box-shadow:0 -1px 0 #dce3ef}
+.toolbar>div{display:flex;align-items:center;gap:7px}
+.toolbar button,.panel-heading button,.dialog-head button{border:1px solid transparent;background:transparent;border-radius:5px;padding:8px 10px;font-size:14px;color:var(--ink);white-space:nowrap}
+.toolbar button:hover,.panel-heading button:hover,.dialog-head button:hover{background:#eef2f8}
+.toolbar button[aria-pressed=true]{color:var(--bt);background:#edf2ff;border-color:#cbdaf6}
+#counter{font-size:14px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+#timer{font-variant-numeric:tabular-nums;min-width:88px}
+#timer.running{color:var(--ft)}
+#timer.overtime{color:#ad3a27}
+#schedule{font-size:12px;color:var(--muted);white-space:nowrap}
+#progress{position:fixed;bottom:0;height:5px;left:0;right:0;background:#dce3ef;z-index:5}
+#progress>div{height:100%;background:var(--bt);width:0}
+#notes-panel{width:330px;flex:none;align-self:stretch;overflow:auto;padding:22px;background:#fff;border-radius:8px;font-size:15px;line-height:1.7}
+#notes-panel[hidden]{display:none}
+#notes-panel h2{font-size:18px;margin:0}
+#notes-panel h3{font-size:16px;margin:26px 0 10px}
+#notes-time{font-size:13px;color:var(--bt)}
+#notes-copy{white-space:pre-line}
+#next-title{color:var(--muted)}
+.panel-heading,.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.panel-heading button,.dialog-head button{font-size:24px}
+.panel-help{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+dialog{border:1px solid #c5cede;border-radius:10px;color:var(--ink);padding:25px;max-width:min(900px,calc(100vw - 32px));max-height:85vh;box-shadow:0 25px 100px #17233d33}
+dialog::backdrop{background:#17233d77}
+dialog h2{font-size:22px;margin:0}
+dialog p{font-size:14px;line-height:1.7;color:var(--muted)}
+#overview-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+#overview-list button{border:1px solid var(--line);background:#fff;text-align:left;padding:13px 15px;border-radius:5px;font-size:14px;line-height:1.4;color:var(--ink)}
+#overview-list button.current{border-color:var(--bt);background:#edf2ff}
+#overview-list button span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+#help{max-width:600px}
+#help dl{display:grid;grid-template-columns:1fr 1.2fr;gap:13px;font-size:14px}
+#help dt{font-weight:650}
+#help dd{margin:0}
+#status{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;line-height:1.5;padding:12px 18px;border-radius:6px;z-index:20;max-width:90vw;text-align:center}
+#status[hidden]{display:none}
+@media(max-width:1100px){.toolbar{padding:8px 10px;gap:7px}
+.toolbar button{padding:8px 7px;font-size:12px}
+.toolbar>div{gap:2px}
+#schedule{display:none}
+#notes-panel{width:290px;padding:16px}
+}
+@media(max-width:760px){#workspace{padding:10px;bottom:112px}
+.toolbar{min-height:104px;flex-wrap:wrap;justify-content:space-between;gap:2px}
+.view-controls{justify-content:center;width:100%}
+.toolbar button{font-size:12px;padding:7px}
+#notes-panel{position:fixed;right:10px;left:10px;bottom:122px;top:20%;width:auto;z-index:8;box-shadow:0 0 0 100vmax #17233d44;max-height:70vh}
+.toolbar #counter{min-width:48px}
+#overview-list{grid-template-columns:1fr}
+.timer-controls{margin-left:auto}
+.slide{box-shadow:none}
+.skip-link{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+}
+@page{size:1600px 900px;margin:0}
+@media print{:root{--scale:1!important;background:#fff}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#workspace{position:static;display:block;padding:0}
+#deck{position:static;width:1600px;height:auto}
+.slide,.slide.active{display:flex!important;position:relative;inset:auto;transform:none!important;box-shadow:none;break-after:page;page-break-after:always;width:1600px;height:900px}
+.slide:last-child{break-after:auto;page-break-after:auto}
+.toolbar,#progress,#notes-panel,dialog,#status,.skip-link,.image-insert{display:none!important}
+.editing .draft-slot{background:#fcfdff;border-color:#bcc8d9}
+.draft-slot{overflow:hidden}
+}
+
+</style></head><body>
+<a class="skip-link" href="#deck">슬라이드로 이동</a>
+<main id="workspace"><div id="deck" tabindex="-1"><section class="slide cover" id="slide-1" aria-label="1. 느린 이유를 찾는 세 가지 시선" data-title="느린 이유를 찾는 세 가지 시선" data-section="시작" data-start="0" data-end="60">
+      <header class="slide-header"><span>시작</span><span>00:00–01:00</span></header>
+      <div class="slide-body">
+<div class="cover-copy"><p class="lead">bpftrace · simpleperf · ftrace</p>
+<h1>느린 이유를 찾는<br>세 가지 시선</h1>
+<p class="subtitle">도구의 선택부터 웹페이지 활용까지</p></div>
+<div class="cover-tracks" aria-label="세 도구의 관측 방식">
+ <div class="cover-track sp"><b>simpleperf</b><div class="sample-dots">▏ ▏ ▏ ▏ ▏ ▏ ▏ ▏</div><span>어디에 집중됐나</span></div>
+ <div class="cover-track ft"><b>ftrace</b><div class="event-track"><i></i><i></i><i></i><i></i></div><span>어떤 순서로 일어났나</span></div>
+ <div class="cover-track bt"><b>bpftrace</b><div class="map-bars"><i></i><i></i><i></i></div><span>무엇을 따로 측정할까</span></div>
+</div><p class="cover-foot">30분 / 개념 · 기본 사용법 · 웹페이지 시연</p></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>01 / 23</span></footer>
+      <aside class="speaker-notes">오늘 목표는 세 도구의 모든 옵션을 외우는 것이 아닙니다. 성능 문제를 만났을 때 어떤 질문을 하고, 어떤 도구를 골라 첫 측정을 시작할지 공유하려고 합니다. 마지막에는 이 과정을 쉽게 실행하도록 감싼 웹페이지를 소개합니다. 청중이 Linux/Android 기본 개념은 알고 있지만 성능 도구는 처음 접할 수 있다고 가정합니다.</aside></section><section class="slide " id="slide-2" aria-label="2. “느리다”를 측정 가능한 질문으로" data-title="“느리다”를 측정 가능한 질문으로" data-section="시작" data-start="60" data-end="120">
+      <header class="slide-header"><span>시작</span><span>01:00–02:00</span></header><h2 class="slide-title">“느리다”를 측정 가능한 질문으로</h2>
+      <div class="slide-body">
+<p class="lead">같은 증상이어도 필요한 증거는 다릅니다.</p>
+<div class="question-stack">
+ <div><span class="tool sp">simpleperf</span><p>CPU에서 <strong>어떤 코드</strong>를 많이 실행했을까?</p></div>
+ <div><span class="tool ft">ftrace</span><p>스레드가 <strong>언제 실행되고 멈췄을까?</strong></p></div>
+ <div><span class="tool bt">bpftrace</span><p>특정 이벤트가 <strong>누구에게, 얼마나</strong> 발생할까?</p></div>
+</div><div class="takeaway">먼저 질문을 정하고, 그 질문에 필요한 데이터를 수집합니다.</div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>02 / 23</span></footer>
+      <aside class="speaker-notes">예를 들어 버튼 반응이 늦다는 증상만으로 CPU 병목인지, 실행을 기다리는지, 특정 요청이 반복되는지 알 수 없습니다. 세 질문은 시작점을 정하기 위한 구분이며 도구 기능의 절대적인 경계가 아닙니다. 래핑 웹페이지도 질문과 결과를 연결하는 흐름으로 소개합니다.</aside></section><section class="slide " id="slide-3" aria-label="3. 오늘의 30분" data-title="오늘의 30분" data-section="도구 선택" data-start="120" data-end="180">
+      <header class="slide-header"><span>도구 선택</span><span>02:00–03:00</span></header><h2 class="slide-title">오늘의 30분</h2>
+      <div class="slide-body">
+<div class="agenda">
+ <div style="--part:2"><b>도입</b><span>0–2분</span></div>
+ <div style="--part:3"><b>선택 기준</b><span>2–5분</span></div>
+ <div class="sp" style="--part:4"><b>simpleperf</b><span>5–9분</span></div>
+ <div class="ft" style="--part:4"><b>ftrace</b><span>9–13분</span></div>
+ <div class="bt" style="--part:4"><b>bpftrace</b><span>13–17분</span></div>
+ <div style="--part:8"><b>웹 시연</b><span>17–25분</span></div>
+ <div style="--part:2"><b>첫 사용·정리</b><span>25–27분</span></div>
+ <div style="--part:3"><b>질문</b><span>27–30분</span></div>
+</div>
+<div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
+<div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>03 / 23</span></footer>
+      <aside class="speaker-notes">질의응답을 포함한 30분입니다. 각 도구는 4분씩 설명하고, 개념·실행·해석에 집중합니다. 웹 시연은 대표 문제 하나로 끝까지 진행합니다. 부록은 시간에 포함하지 않으며 질문이 나올 때만 사용합니다.</aside></section><section class="slide " id="slide-4" aria-label="4. 질문으로 고르는 도구" data-title="질문으로 고르는 도구" data-section="도구 선택" data-start="180" data-end="240">
+      <header class="slide-header"><span>도구 선택</span><span>03:00–04:00</span></header><h2 class="slide-title">질문으로 고르는 도구</h2>
+      <div class="slide-body">
+<table class="choice-table"><thead><tr><th>이 질문이라면</th><th>먼저 볼 도구</th><th>주로 읽을 결과</th></tr></thead><tbody>
+<tr><td>CPU를 쓰는 코드가 궁금하다</td><td class="sp"><b>simpleperf</b></td><td>샘플 비중 · 호출 경로</td></tr>
+<tr><td>실행·대기의 순서가 궁금하다</td><td class="ft"><b>ftrace</b></td><td>이벤트 시각 · 스레드 전환</td></tr>
+<tr><td>조건별로 직접 세고 싶다</td><td class="bt"><b>bpftrace</b></td><td>횟수 · 합계 · 분포</td></tr>
+</tbody></table><p class="support">기능에는 겹치는 부분이 있습니다. 반드시 이 순서로 사용할 필요는 없습니다.</p>
+<div class="takeaway">“어떤 툴이 더 좋은가?”보다 “어떤 증거가 필요한가?”</div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">simpleperf</a> · <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://bpftrace.org/docs/release_024/language">bpftrace</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>04 / 23</span></footer>
+      <aside class="speaker-notes">simpleperf는 Android CPU 프로파일링의 대표적인 시작점입니다. ftrace는 커널 이벤트와 함수 추적을 포함하는 프레임워크입니다. bpftrace는 관측 지점과 조건, 집계를 직접 조합할 수 있습니다. simpleperf의 off-CPU 기능이나 bpftrace의 profile 프로브처럼 기능이 겹치므로, 이 표는 입문용 선택 기준이라고 설명합니다.</aside></section><section class="slide " id="slide-5" aria-label="5. 샘플링은 분포를, 추적은 사건을 봅니다" data-title="샘플링은 분포를, 추적은 사건을 봅니다" data-section="도구 선택" data-start="240" data-end="300">
+      <header class="slide-header"><span>도구 선택</span><span>04:00–05:00</span></header><h2 class="slide-title">샘플링은 분포를, 추적은 사건을 봅니다</h2>
+      <div class="slide-body">
+<div class="compare-rows">
+ <div><div><h3>샘플링</h3><p>간헐적으로 실행 위치와<br>호출 스택을 기록</p></div><div class="sampling-figure"><div class="execution"><span>A 함수</span><span>B 함수</span><span>A 함수</span></div><div class="ticks">↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓</div><p>관측된 분포로 자주 보이는 코드를 찾기</p></div></div>
+ <div><div><h3>이벤트 추적</h3><p>선택한 이벤트가 발생할 때<br>시각과 값을 기록</p></div><div class="tracing-figure"><div class="event-line"><span>진입</span><span>전환</span><span>복귀</span></div><p>무슨 일이 언제 일어났는지 연결하기</p></div></div>
+</div><div class="takeaway">샘플에 없었다고 미실행은 아닙니다. 추적도 유실·범위를 확인해야 합니다.</div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">simpleperf 수집 방식</a> · <a href="https://docs.kernel.org/trace/events.html">Event tracing</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>05 / 23</span></footer>
+      <aside class="speaker-notes">샘플링은 매 함수 호출을 기록하지 않습니다. 수집 이벤트와 주기에 따라 일부 실행 위치를 관측합니다. 추적은 선택한 사건을 기록하므로 순서와 간격을 보기 좋지만 필터 바깥의 사건은 보이지 않고 버퍼 유실도 가능합니다. 샘플링은 항상 저비용, 추적은 항상 고비용처럼 단정하지 않습니다.</aside></section><section class="slide tool-slide sp-slide" id="slide-6" aria-label="6. simpleperf: CPU 사용의 집중점을 찾기" data-title="simpleperf: CPU 사용의 집중점을 찾기" data-section="simpleperf" data-start="300" data-end="360">
+      <header class="slide-header"><span>simpleperf</span><span>05:00–06:00</span></header><h2 class="slide-title">simpleperf: CPU 사용의 집중점을 찾기</h2>
+      <div class="slide-body">
+<p class="lead">실행 중인 코드와 호출 스택을 샘플로 모읍니다.</p>
+<div class="flow"><div><b>대상 선택</b><span>프로세스 / 스레드</span></div><i>→</i><div><b>record</b><span>perf.data 저장</span></div><i>→</i><div><b>report</b><span>함수 · 호출 경로</span></div></div>
+<div class="split"><div><h3>이럴 때 시작합니다</h3><p>CPU 사용량이 높은 동작<br>반복 계산·복사·파싱의 후보 찾기</p></div><div><h3>처음 볼 세 가지</h3><p>대상과 재현 구간이 맞는가?<br>심볼·스택이 읽히는가?<br>어떤 경로의 비중이 큰가?</p></div></div>
+<div class="takeaway">큰 비중의 호출 경로는 추가 조사할 후보입니다.</div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">명령어</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>06 / 23</span></footer>
+      <aside class="speaker-notes">simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. stat은 이벤트 총량, record는 샘플, report는 보고서라는 정도만 짚습니다. 오늘은 record와 report에 집중합니다. 높은 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다.</aside></section><section class="slide tool-slide sp-slide" id="slide-7" aria-label="7. simpleperf: 대상 · 시간 · 스택" data-title="simpleperf: 대상 · 시간 · 스택" data-section="simpleperf" data-start="360" data-end="450">
+      <header class="slide-header"><span>simpleperf</span><span>06:00–07:30</span></header><h2 class="slide-title">simpleperf: 대상 · 시간 · 스택</h2>
+      <div class="slide-body">
+<p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
+<pre><code>simpleperf record -p 1234 -g --duration 10 -o perf.data
+simpleperf report -i perf.data</code></pre>
+<div class="option-row"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>-g</code><span>호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p></div>
+<div class="callout"><b>수집 중에 문제 동작을 재현합니다.</b><p>루팅 여부, 앱의 debuggable/profileable 설정, 기기 정책에 따라 권한이 달라집니다.</p></div>
+<div class="takeaway">수집 성공 후에는 심볼 누락과 샘플 유실도 확인합니다.</div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">record / report / 권한</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>07 / 23</span></footer>
+      <aside class="speaker-notes">명령은 Android 기기의 셸에서 실행하는 예시입니다. 권한이 있는 대상과 쓰기 가능한 작업 디렉터리가 필요합니다. -g는 DWARF 기반 호출 스택 수집입니다. 호출 스택 옵션과 사용 가능한 이벤트는 기기에서 확인합니다. 비루팅 일반 앱 프로파일링은 앱 설정과 --app 또는 app_profiler.py 흐름을 따릅니다. 이 명령이 모든 기기에서 그대로 실행된다고 설명하지 않습니다. 발표 환경은 macOS이며 실제 Android에서 실행 검증한 명령 결과를 보여주는 슬라이드가 아닙니다.</aside></section><section class="slide tool-slide sp-slide" id="slide-8" aria-label="8. simpleperf: 비중을 읽고 경로를 좁히기" data-title="simpleperf: 비중을 읽고 경로를 좁히기" data-section="simpleperf" data-start="450" data-end="540">
+      <header class="slide-header"><span>simpleperf</span><span>07:30–09:00</span></header><h2 class="slide-title">simpleperf: 비중을 읽고 경로를 좁히기</h2>
+      <div class="slide-body">
+<div class="split result-split"><div><p class="example-tag">교육용 수치 · 실제 측정 결과 아님</p><h3>자기 함수에 귀속된 비중</h3><div class="bar-chart"><div><span>parsePayload</span><i style="--w:52%"></i><b>52%</b></div><div><span>copyBuffer</span><i style="--w:28%"></i><b>28%</b></div><div><span>그 외</span><i style="--w:20%"></i><b>20%</b></div></div></div>
+<div><h3>호출 경로와 함께 보기</h3><div class="call-tree">handleRequest<br>　└ decodeMessage<br>　　 └ <strong>parsePayload</strong></div><p>왜 자주 호출되는가?<br>입력 크기·중복 작업과 관련 있는가?</p></div></div>
+<div class="callout"><b>52% ≠ 한 번 호출에 52ms</b><p>선택한 이벤트의 샘플 가중치 비중입니다. 자식 포함 비중과 자기 함수 비중도 구분합니다.</p></div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">report와 샘플</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>08 / 23</span></footer>
+      <aside class="speaker-notes">수치는 이해를 돕기 위해 만든 값이며 원시 simpleperf 출력이 아닙니다. report의 비중은 이벤트 period를 반영할 수 있으므로 단순 표본 개수 비율이라고만 설명하지 않습니다. 기본 cpu-cycles를 썼다면 CPU 시간과 완전히 동일한 단위라고 단정하지 않습니다. 자식 포함 비중은 여러 함수에서 중복될 수 있으므로 더해서 100%라고 계산하면 안 됩니다. 여기의 막대는 자기 함수 기준의 교육용 분포입니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-9" aria-label="9. ftrace: 커널에서 일어난 순서를 보기" data-title="ftrace: 커널에서 일어난 순서를 보기" data-section="ftrace" data-start="540" data-end="600">
+      <header class="slide-header"><span>ftrace</span><span>09:00–10:00</span></header><h2 class="slide-title">ftrace: 커널에서 일어난 순서를 보기</h2>
+      <div class="slide-body">
+<p class="lead">커널 추적 프레임워크. 오늘은 스케줄링 이벤트부터 봅니다.</p>
+<div class="two-modes"><div><h3>이벤트 추적</h3><p><code>sched_switch</code><br><code>sched_wakeup</code></p><span>실행 전환 · 깨움의 시점</span></div><div><h3>함수 추적</h3><p><code>function</code><br><code>function_graph</code></p><span>커널 함수 진입 · 호출 흐름</span></div></div>
+<div class="flow compact"><div><b>관측 범위</b><span>이벤트 / 필터</span></div><i>→</i><div><b>수집</b><span>tracefs 버퍼</span></div><i>→</i><div><b>시간순 해석</b><span>시각 / CPU / TID</span></div></div>
+<div class="takeaway">“무엇이 느렸나?”를 실행·대기 구간으로 나눠봅니다.</div></div><div class="slide-source">출처: <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://docs.kernel.org/trace/events.html">이벤트 추적</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>09 / 23</span></footer>
+      <aside class="speaker-notes">이름은 function tracer지만 ftrace는 함수 추적만을 뜻하지 않습니다. 커널에 준비된 이벤트를 추적할 수 있습니다. tracefs가 제어와 결과 인터페이스이며 일반적으로 /sys/kernel/tracing에서 접근합니다. 함수 추적과 이벤트 추적은 다른 설정이라는 점만 짚고 오늘의 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-10" aria-label="10. ftrace: 켜기 전에 범위를 제한하기" data-title="ftrace: 켜기 전에 범위를 제한하기" data-section="ftrace" data-start="600" data-end="690">
+      <header class="slide-header"><span>ftrace</span><span>10:00–11:30</span></header><h2 class="slide-title">ftrace: 켜기 전에 범위를 제한하기</h2>
+      <div class="slide-body">
+<p class="support">Linux root 셸 예시 · tracefs 마운트 필요 · 1234는 대상 <b>TID</b> · 새 인스턴스 이름 사용</p>
+<div class="split code-split"><div><h3>별도 인스턴스와 필터</h3><pre><code>cd /sys/kernel/tracing
+mkdir instances/talk-demo
+cd instances/talk-demo
+echo 0 &gt; tracing_on
+echo &#x27;prev_pid == 1234 || next_pid == 1234&#x27; \
+  &gt; events/sched/sched_switch/filter
+echo 1 &gt; events/sched/sched_switch/enable</code></pre></div><div><h3>짧게 수집하고 정리</h3><pre><code>echo 1 &gt; tracing_on
+sleep 3  # 이 동안 다른 터미널에서 재현
+echo 0 &gt; tracing_on
+cat trace
+echo 0 &gt; events/sched/sched_switch/enable
+cd ../..
+rmdir instances/talk-demo</code></pre></div></div>
+<div class="takeaway">이 예제는 전환 이벤트만 기록합니다. wakeup 시점은 다음 도해의 가정입니다.</div></div><div class="slide-source">출처: <a href="https://docs.kernel.org/trace/events.html">이벤트 필터</a> · <a href="https://docs.kernel.org/trace/ftrace.html">인스턴스 / tracing_on</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>10 / 23</span></footer>
+      <aside class="speaker-notes">root 셸에서 동작하는 교육용 예제입니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다. filter의 prev_pid와 next_pid는 전환되는 스레드 ID입니다. 이벤트가 발생한 문맥의 common_pid만 필터링하면 원하는 전환의 한쪽을 놓칠 수 있습니다. tracing_on=0은 기록을 멈추는 설정이므로 이벤트 enable도 해제하고 인스턴스를 정리합니다. 셸 중간 명령이 실패하면 그대로 계속 진행하지 말고 지원 여부와 권한을 확인합니다. 실제 Linux에서 실행한 결과는 아닙니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-11" aria-label="11. ftrace: 기다린 시간을 더 나눠보기" data-title="ftrace: 기다린 시간을 더 나눠보기" data-section="ftrace" data-start="690" data-end="780">
+      <header class="slide-header"><span>ftrace</span><span>11:30–13:00</span></header><h2 class="slide-title">ftrace: 기다린 시간을 더 나눠보기</h2>
+      <div class="slide-body">
+<p class="example-tag">교육용 타임라인 · 같은 스레드, 비교 가능한 시계를 가정</p>
+<div class="schedule-figure"><div class="time-points"><span>100ms<br><b>switch out</b></span><span>105ms<br><b>wakeup</b></span><span>108ms<br><b>switch in</b></span></div><div class="schedule-bars"><div>잠든 구간 5ms</div><div>실행 대기 3ms</div></div><div class="timeline-label">CPU 밖에 있던 시간 8ms</div></div>
+<div class="split"><div><h3>전환 기록만 있다면</h3><p>100 → 108ms 사이의<br>off-CPU 구간을 확인합니다.</p></div><div><h3>wakeup까지 있다면</h3><p>깨우기 이전과 이후를 나눠<br>다음 조사 범위를 좁힙니다.</p></div></div>
+<div class="takeaway">빈 구간 전체를 I/O 대기라고 단정하지 않습니다.</div></div><div class="slide-source">출처: <a href="https://docs.kernel.org/trace/ftrace.html">스케줄링·시간 해석</a> · <a href="https://docs.kernel.org/trace/events.html">이벤트 필드</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>11 / 23</span></footer>
+      <aside class="speaker-notes">100ms에 잠든 스레드가 105ms에 깨워지고 108ms에 실행된다고 가정한 단순 도해입니다. 잠든 구간의 원인은 이 데이터만으로 특정하지 못합니다. I/O, 락, 타이머 등 추가 증거가 필요합니다. 앞 슬라이드의 명령은 sched_switch만 수집하므로 105ms 시점을 알려주지 않습니다. 실제 wakeup 분석은 sched_wakeup을 추가하고 pid 필터, 스레드 상태, CPU 이동, trace_clock, 유실을 확인합니다. function_graph로 본 진입-복귀 시간도 옵션과 스케줄링에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-12" aria-label="12. bpftrace: 질문을 짧은 관측 프로그램으로" data-title="bpftrace: 질문을 짧은 관측 프로그램으로" data-section="bpftrace" data-start="780" data-end="840">
+      <header class="slide-header"><span>bpftrace</span><span>13:00–14:00</span></header><h2 class="slide-title">bpftrace: 질문을 짧은 관측 프로그램으로</h2>
+      <div class="slide-body">
+<p class="lead">관측 지점 · 조건 · 액션을 조합합니다.</p>
+<div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
+<div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
+<div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/language">언어와 프로브</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>12 / 23</span></footer>
+      <aside class="speaker-notes">bpftrace는 고수준 언어로 관측 로직을 작성하고 eBPF 프로그램으로 실행하는 도구입니다. 내부 컴파일 과정은 오늘 범위에서 제외합니다. tracepoint는 이벤트 이름과 필드의 실제 지원 여부를 확인해야 하며, 동적 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다. kprobe와 uprobe의 모든 차이를 설명하기보다 관측 위치가 다르다는 정도만 전달합니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-13" aria-label="13. bpftrace: 특정 프로세스의 read 진입 세기" data-title="bpftrace: 특정 프로세스의 read 진입 세기" data-section="bpftrace" data-start="840" data-end="930">
+      <header class="slide-header"><span>bpftrace</span><span>14:00–15:30</span></header><h2 class="slide-title">bpftrace: 특정 프로세스의 read 진입 세기</h2>
+      <div class="slide-body">
+<div class="split code-split"><div><h3>지원부터 확인</h3><pre><code>sudo bpftrace --info
+sudo bpftrace -l \
+  &#x27;tracepoint:syscalls:sys_enter_read&#x27;</code></pre><p class="support">Linux 예시 · bpftrace 0.24 문서 기준<br>PID 1234는 실제 대상의 PID로 변경</p></div><div><h3>read-count.bt</h3><pre><code>tracepoint:syscalls:sys_enter_read
+/pid == 1234/
+{
+  @reads[tid] = count();
+}</code></pre></div></div>
+<pre><code>sudo bpftrace read-count.bt
+# 다른 터미널에서 문제를 재현하고 Ctrl+C로 종료</code></pre>
+<div class="takeaway">프로세스로 범위를 좁히고, 스레드별 read 호출 진입 횟수를 집계합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/cli">--info / -l / 종료</a> · <a href="https://bpftrace.org/docs/release_024/stdlib">pid / tid / count</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>13 / 23</span></footer>
+      <aside class="speaker-notes">이벤트가 목록에 나오는지 먼저 확인합니다. pid는 프로세스 ID, tid는 스레드 ID입니다. PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. @reads는 맵이며 count()를 사용합니다. Ctrl+C로 정상 종료하면 맵이 출력됩니다. 프로세스 이름으로 필터링할 수도 있지만 이름은 중복되거나 길이 제한이 있어 이 예시는 PID를 사용합니다. read-count.bt 파일은 부록 링크에서 내려받을 수 있습니다. 실제 Linux 실행 검증 결과는 아닙니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-14" aria-label="14. bpftrace: 집계가 답하는 질문을 확인하기" data-title="bpftrace: 집계가 답하는 질문을 확인하기" data-section="bpftrace" data-start="930" data-end="1020">
+      <header class="slide-header"><span>bpftrace</span><span>15:30–17:00</span></header><h2 class="slide-title">bpftrace: 집계가 답하는 질문을 확인하기</h2>
+      <div class="slide-body">
+<div class="split"><div><p class="example-tag">교육용 출력 예시</p><pre><code>@reads[1234]: 90
+@reads[1240]: 10</code></pre><p>“어느 스레드에서 read 진입을 많이 봤나?”<br>이 관측 구간에서는 TID 1234입니다.</p></div><div><h3>이 결과로 알 수 없는 것</h3><ul><li>read가 성공했는지</li><li>실제로 읽은 바이트 수</li><li>한 호출에 걸린 시간</li></ul></div></div>
+<div class="measure-menu"><span><code>count()</code> 횟수</span><span><code>sum(값)</code> 합계</span><span><code>hist(값)</code> 분포</span></div>
+<div class="takeaway">성공 여부·바이트는 반환값을, 지연은 진입과 복귀의 연결을 추가합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/stdlib">집계 함수</a> · <a href="https://bpftrace.org/docs/release_024/language">tracepoint</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>14 / 23</span></footer>
+      <aside class="speaker-notes">이 출력은 스크립트를 실제로 실행해서 얻은 값이 아니라 교육용 가정입니다. 호출 진입은 요청을 관측한 것이므로 성공이나 처리량이 아닙니다. 반환 바이트는 sys_exit_read의 반환값을 확인하고 음수 오류를 구분해야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리가 필요하고 평균뿐 아니라 히스토그램으로 긴 꼬리를 확인할 수 있다는 정도로 설명합니다.</aside></section><section class="slide placeholder" id="slide-15" aria-label="15. 웹페이지 소개: 어떤 작업이 쉬워지나요?" data-title="웹페이지 소개: 어떤 작업이 쉬워지나요?" data-section="웹 시연 · 작성 예정" data-start="1020" data-end="1080">
+      <header class="slide-header"><span>웹 시연 · 작성 예정</span><span>17:00–18:00</span></header><h2 class="slide-title">웹페이지 소개: 어떤 작업이 쉬워지나요?</h2>
+      <div class="slide-body">
+<div class="author-guide"><b>작성 가이드</b><span>실제 웹페이지 이름·접속 주소와 대표 화면을 넣고, 줄어드는 작업을 한 문장으로 설명하세요.</span></div>
+<div class="placeholder-grid"><div class="slot-wrap tall"><span class="slot-label">대표 화면</span>
+      <div class="draft-slot" data-key="wrapper-intro-screen" data-hint="웹페이지 화면을 넣으세요" aria-label="대표 화면"></div>
+      <button class="image-insert" data-slot="wrapper-intro-screen" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">소개 문장 · 주소</span>
+      <div class="draft-slot" data-key="wrapper-intro-text" data-hint="실제 내용 작성" aria-label="소개 문장 · 주소"></div>
+      <button class="image-insert" data-slot="wrapper-intro-text" type="button">이미지 넣기</button></div></div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>15 / 23</span></footer>
+      <aside class="speaker-notes">이 슬라이드는 의도적으로 비워 두었습니다. 웹페이지의 실제 첫 화면과 주소를 넣습니다. 기존 작업과 웹페이지 작업을 비교할 때는 확인된 기능만 설명합니다. E를 눌러 빈 영역에 텍스트를 적거나 이미지를 넣을 수 있습니다. 이 파트는 1분이며 기능을 전부 열거하지 말고 오늘 시연할 흐름으로 연결합니다.</aside></section><section class="slide placeholder" id="slide-16" aria-label="16. 시연 준비: 대상과 수집 조건" data-title="시연 준비: 대상과 수집 조건" data-section="웹 시연 · 작성 예정" data-start="1080" data-end="1200">
+      <header class="slide-header"><span>웹 시연 · 작성 예정</span><span>18:00–20:00</span></header><h2 class="slide-title">시연 준비: 대상과 수집 조건</h2>
+      <div class="slide-body">
+<div class="author-guide"><b>작성 가이드</b><span>대표 문제 하나를 정하고 실제 도구 선택·대상·수집 시간 입력 화면과 선택 이유를 넣으세요.</span></div>
+<div class="placeholder-grid"><div class="slot-wrap tall"><span class="slot-label">설정 화면</span>
+      <div class="draft-slot" data-key="wrapper-setup-screen" data-hint="실제 화면 캡처" aria-label="설정 화면"></div>
+      <button class="image-insert" data-slot="wrapper-setup-screen" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">대상 · 재현 동작 · 수집 조건</span>
+      <div class="draft-slot" data-key="wrapper-setup-text" data-hint="실제 내용 작성" aria-label="대상 · 재현 동작 · 수집 조건"></div>
+      <button class="image-insert" data-slot="wrapper-setup-text" type="button">이미지 넣기</button></div></div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>16 / 23</span></footer>
+      <aside class="speaker-notes">이 슬라이드는 사용법을 추측해서 채우지 않았습니다. 실제 UI의 명칭과 순서를 사용합니다. 준비할 내용: 재현할 증상, 사용할 도구와 이유, 대상 프로세스 또는 스레드, 수집 시간, 필요한 권한. 화면 입력과 앞서 설명한 원시 도구 옵션이 어떻게 대응되는지 하나만 짚습니다. 예상 2분.</aside></section><section class="slide placeholder" id="slide-17" aria-label="17. 시연 실행: 수집하고 재현하기" data-title="시연 실행: 수집하고 재현하기" data-section="웹 시연 · 작성 예정" data-start="1200" data-end="1320">
+      <header class="slide-header"><span>웹 시연 · 작성 예정</span><span>20:00–22:00</span></header><h2 class="slide-title">시연 실행: 수집하고 재현하기</h2>
+      <div class="slide-body">
+<div class="author-guide"><b>작성 가이드</b><span>실제 시작·종료 절차와 수집 중 재현할 동작을 넣으세요. 현장 시연이 막힐 때 쓸 캡처도 준비하세요.</span></div>
+<div class="placeholder-grid"><div class="slot-wrap tall"><span class="slot-label">수집 화면</span>
+      <div class="draft-slot" data-key="wrapper-run-screen" data-hint="실제 화면 캡처" aria-label="수집 화면"></div>
+      <button class="image-insert" data-slot="wrapper-run-screen" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">실행 순서 · 완료 확인</span>
+      <div class="draft-slot" data-key="wrapper-run-text" data-hint="실제 내용 작성" aria-label="실행 순서 · 완료 확인"></div>
+      <button class="image-insert" data-slot="wrapper-run-text" type="button">이미지 넣기</button></div></div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>17 / 23</span></footer>
+      <aside class="speaker-notes">실제 래핑툴의 수집 시작 버튼이나 명령, 재현 동작, 종료와 저장 확인을 채웁니다. 아직 알려지지 않은 버튼명이나 자동화 기능은 적지 않았습니다. 현장에서는 짧은 수집 한 번만 하고, 지연 또는 연결 문제가 있으면 준비된 캡처로 전환합니다. 예상 2분.</aside></section><section class="slide placeholder" id="slide-18" aria-label="18. 시연 해석: 결과에서 다음 행동까지" data-title="시연 해석: 결과에서 다음 행동까지" data-section="웹 시연 · 작성 예정" data-start="1320" data-end="1500">
+      <header class="slide-header"><span>웹 시연 · 작성 예정</span><span>22:00–25:00</span></header><h2 class="slide-title">시연 해석: 결과에서 다음 행동까지</h2>
+      <div class="slide-body">
+<div class="author-guide"><b>작성 가이드</b><span>실제 결과 화면에서 볼 지점 하나를 표시하고, 확인한 사실·아직 모르는 점·다음 측정을 구분하세요.</span></div>
+<div class="placeholder-grid"><div class="slot-wrap tall"><span class="slot-label">결과 화면</span>
+      <div class="draft-slot" data-key="wrapper-result-screen" data-hint="실제 결과 캡처" aria-label="결과 화면"></div>
+      <button class="image-insert" data-slot="wrapper-result-screen" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">관측 사실 · 해석 · 다음 행동</span>
+      <div class="draft-slot" data-key="wrapper-result-text" data-hint="실제 내용 작성" aria-label="관측 사실 · 해석 · 다음 행동"></div>
+      <button class="image-insert" data-slot="wrapper-result-text" type="button">이미지 넣기</button></div></div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>18 / 23</span></footer>
+      <aside class="speaker-notes">실제 결과가 들어갈 빈 슬라이드입니다. 원인이라고 단정하기 전에 관측 사실을 먼저 말합니다. 예를 들어 높은 비중의 경로, 특정 off-CPU 구간, 특정 조건의 집계 같은 증거 하나에 집중합니다. 샘플·이벤트 유실이나 심볼 누락이 있으면 해석 범위를 함께 말합니다. 세 도구를 모두 반복 실행하기보다는 대표 문제 하나를 마무리합니다. 예상 3분.</aside></section><section class="slide placeholder" id="slide-19" aria-label="19. 첫 사용: 여기서 시작하세요" data-title="첫 사용: 여기서 시작하세요" data-section="첫 사용 · 작성 예정" data-start="1500" data-end="1560">
+      <header class="slide-header"><span>첫 사용 · 작성 예정</span><span>25:00–26:00</span></header><h2 class="slide-title">첫 사용: 여기서 시작하세요</h2>
+      <div class="slide-body">
+<div class="author-guide"><b>작성 가이드</b><span>실제 접속 주소, 지원 환경·권한, 따라 할 예제 하나, 실패 시 확인할 곳을 넣으세요.</span></div>
+<div class="onboarding-slots"><div class="slot-wrap "><span class="slot-label">접속 주소</span>
+      <div class="draft-slot" data-key="wrapper-first-url" data-hint="실제 주소 작성" aria-label="접속 주소"></div>
+      <button class="image-insert" data-slot="wrapper-first-url" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">지원 환경 · 필요한 권한</span>
+      <div class="draft-slot" data-key="wrapper-first-env" data-hint="실제 내용 작성" aria-label="지원 환경 · 필요한 권한"></div>
+      <button class="image-insert" data-slot="wrapper-first-env" type="button">이미지 넣기</button></div><div class="slot-wrap "><span class="slot-label">첫 예제 · 문제 확인 경로</span>
+      <div class="draft-slot" data-key="wrapper-first-example" data-hint="실제 내용 작성" aria-label="첫 예제 · 문제 확인 경로"></div>
+      <button class="image-insert" data-slot="wrapper-first-example" type="button">이미지 넣기</button></div></div></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>19 / 23</span></footer>
+      <aside class="speaker-notes">실제 접속 주소와 지원 환경을 확인한 후 작성합니다. 청중이 바로 따라 할 예제 하나와 오류·지원 안내의 위치를 넣습니다. 연락처나 접근 권한을 공개해도 되는지 확인하고 공개 가능한 정보만 사용합니다. 래핑툴의 실제 기능과 사용법은 비워 둔 상태입니다. 예상 1분.</aside></section><section class="slide " id="slide-20" aria-label="20. 첫 측정은 작게, 해석은 질문에 맞게" data-title="첫 측정은 작게, 해석은 질문에 맞게" data-section="정리" data-start="1560" data-end="1620">
+      <header class="slide-header"><span>정리</span><span>26:00–27:00</span></header><h2 class="slide-title">첫 측정은 작게, 해석은 질문에 맞게</h2>
+      <div class="slide-body">
+<div class="closing-lines"><p><span class="sp">simpleperf</span><strong>CPU 사용이 집중된 경로</strong></p><p><span class="ft">ftrace</span><strong>이벤트의 순서와 시간 구간</strong></p><p><span class="bt">bpftrace</span><strong>내 조건에 맞춘 관측과 집계</strong></p></div>
+<div class="takeaway">질문 하나 → 짧은 수집 → 결과 확인 → 다음 질문</div>
+<p class="support">비교할 때는 같은 대상·부하·구간을 사용하고, 수집 설정과 유실 여부를 남깁니다.</p></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>20 / 23</span></footer>
+      <aside class="speaker-notes">청중에게 기억해 달라는 것은 도구별 옵션이 아니라 질문과 증거의 연결입니다. 처음에는 짧게 측정하고 범위를 좁힙니다. 결과에 따라 다음 질문이 생기면 필요한 도구나 이벤트를 추가합니다. 웹페이지 사용법은 직전 시연과 첫 사용 안내에 연결합니다. 27분에 이 슬라이드를 마치면 질의응답 3분이 남습니다.</aside></section><section class="slide qa-slide" id="slide-21" aria-label="21. 어떤 문제에 써보고 싶으신가요?" data-title="어떤 문제에 써보고 싶으신가요?" data-section="질의응답" data-start="1620" data-end="1800">
+      <header class="slide-header"><span>질의응답</span><span>27:00–30:00</span></header><h2 class="slide-title">어떤 문제에 써보고 싶으신가요?</h2>
+      <div class="slide-body">
+<div class="qa"><p class="qa-mark">?</p><div><p class="lead">지금 겪는 증상에서 시작해봅시다.</p><h2>무엇이 느린가요?<br>어떤 증거가 필요할까요?</h2><p>도구 선택 · 적용 환경 · 결과 해석</p></div></div>
+<p class="support">환경과 출처는 뒤의 부록에 정리했습니다.</p></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>21 / 23</span></footer>
+      <aside class="speaker-notes">질문이 없으면 어떤 증상에 먼저 써보고 싶은지 물어봅니다. CPU가 높지 않은데 느리면 무엇을 볼지, 높은 샘플 비중만으로 원인을 확정할 수 있는지처럼 본문과 연결된 질문을 받아도 좋습니다. 실제 환경의 지원 여부는 부록 체크리스트로 확인합니다. 30분이 되면 마무리하고 부록은 필요할 때만 엽니다.</aside></section><section class="slide " id="slide-22" aria-label="22. 부록: 실행 전에 확인할 것" data-title="부록: 실행 전에 확인할 것" data-section="부록 · 시간 외" data-start="" data-end="">
+      <header class="slide-header"><span>부록 · 시간 외</span><span>부록</span></header><h2 class="slide-title">부록: 실행 전에 확인할 것</h2>
+      <div class="slide-body">
+<table class="env-table"><thead><tr><th>도구</th><th>먼저 확인</th><th>결과가 안 보일 때</th></tr></thead><tbody>
+<tr><td class="sp">simpleperf</td><td>Android 대상 · 앱 권한<br>이벤트 · 호출 스택 지원</td><td>대상·재현 구간 · 심볼 누락<br>스택 복원 실패 · 샘플 유실</td></tr>
+<tr><td class="ft">ftrace</td><td>커널 설정 · tracefs · 권한<br>이벤트와 필드 · TID 필터</td><td>이벤트 enable · 시계 설정<br>잘못된 필터 · 버퍼 유실</td></tr>
+<tr><td class="bt">bpftrace</td><td><code>--info</code> · <code>-l</code> · <code>-lv</code><br>권한 · 프로브와 타입</td><td>대상 PID · 조건 · 이벤트 발생<br>지원 기능 · 맵·출력 유실</td></tr></tbody></table>
+<div class="callout"><b>예제 명령은 환경에 맞춰 확인해야 합니다.</b><p>이 자료는 macOS에서 제작했습니다. Linux/Android 실제 수집 결과로 표시한 예시는 없습니다.</p></div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">simpleperf</a> · <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://bpftrace.org/docs/release_024/cli">bpftrace</a></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>22 / 23</span></footer>
+      <aside class="speaker-notes">이 표는 배포 전 확인이나 질문 대응용입니다. simpleperf는 앱과 기기 정책, ftrace와 bpftrace는 커널 설정과 권한에 영향을 받습니다. 모든 기기에서 루트만 있으면 된다고 설명하지 않습니다. 공식 문서와 실제 지원 출력이 우선합니다. 본문 수치와 도해는 모두 교육용입니다.</aside></section><section class="slide " id="slide-23" aria-label="23. 부록: 더 읽기와 예제" data-title="부록: 더 읽기와 예제" data-section="부록 · 시간 외" data-start="" data-end="">
+      <header class="slide-header"><span>부록 · 시간 외</span><span>부록</span></header><h2 class="slide-title">부록: 더 읽기와 예제</h2>
+      <div class="slide-body">
+<div class="source-list"><div><h3>simpleperf</h3><a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md" target="_blank" rel="noreferrer">AOSP 명령어와 결과 해석</a><a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/android_application_profiling.md" target="_blank" rel="noreferrer">Android 앱 프로파일링</a></div>
+<div><h3>ftrace</h3><a href="https://docs.kernel.org/trace/ftrace.html" target="_blank" rel="noreferrer">Linux ftrace 문서</a><a href="https://docs.kernel.org/trace/events.html" target="_blank" rel="noreferrer">이벤트 설정·필드·필터</a></div>
+<div><h3>bpftrace</h3><a href="https://bpftrace.org/docs/release_024/language" target="_blank" rel="noreferrer">0.24 언어</a><a href="https://bpftrace.org/docs/release_024/cli" target="_blank" rel="noreferrer">0.24 명령행</a><a href="https://bpftrace.org/docs/release_024/stdlib" target="_blank" rel="noreferrer">0.24 표준 라이브러리</a></div></div>
+<div class="resource-links"><a href="read-count.bt" download>read-count.bt 내려받기</a><a href="https://kz-webhost.github.io/bpftrace-study/" target="_blank" rel="noreferrer">bpftrace 한국어 학습 노트</a><a href="https://kz-webhost.github.io/simpleperf-study/" target="_blank" rel="noreferrer">simpleperf 한국어 학습 노트</a></div>
+<p class="support">문서 확인: 2026-12-15 · bpftrace 예제는 0.24 문서 기준 · 최신 버전이라는 뜻은 아닙니다.</p></div>
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>23 / 23</span></footer>
+      <aside class="speaker-notes">슬라이드 하단의 출처 링크와 이 부록에서 상세 문서로 이동할 수 있습니다. bpftrace 버전은 최신이라는 주장이 아니라 예제의 문서 기준입니다. simpleperf와 Linux 문서는 현재 공식 문서를 참고했으며 실제 대상 버전과 기능은 별도로 확인합니다. 링크가 외부 사이트로 열리므로 질의응답에서 필요할 때만 이동합니다.</aside></section></div>
+<aside id="notes-panel" hidden aria-label="발표자 노트"><div class="panel-heading"><h2>발표자 노트</h2><button id="close-notes" aria-label="노트 닫기">×</button></div><p id="notes-time"></p><h3 id="notes-title"></h3><div id="notes-copy"></div><h3>다음 슬라이드</h3><p id="next-title"></p><p class="panel-help">N으로 노트 닫기 · 화면 공유 전에는 노트를 숨기세요.</p></aside></main>
+<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button><span id="schedule"></span></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="edit-button" aria-pressed="false" title="빈 영역 편집 (E)">편집</button><button id="export-button" title="작성한 내용이 포함된 단일 HTML 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
+<div id="progress" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="23"><div></div></div>
+<dialog id="overview"><div class="dialog-head"><h2>발표 목차</h2><button data-close="overview" aria-label="목차 닫기">×</button></div><p>본 발표 21장 / 부록 2장 · 30분</p><div id="overview-list"></div></dialog>
+<dialog id="help"><div class="dialog-head"><h2>발표 조작</h2><button data-close="help" aria-label="도움말 닫기">×</button></div><dl><dt>→ / Space / Page Down</dt><dd>다음 슬라이드</dd><dt>← / Page Up</dt><dd>이전 슬라이드</dd><dt>Home / End</dt><dd>처음 / 마지막</dd><dt>F / N / O</dt><dd>전체 화면 / 발표자 노트 / 목차</dd><dt>E / P</dt><dd>빈 영역 편집 / 인쇄</dd></dl><p>편집을 켜면 래핑툴의 빈 영역에 글이나 이미지를 넣을 수 있습니다. 이 브라우저에 자동 저장되며, HTML 저장으로 작성 내용을 포함한 파일을 받을 수 있습니다.</p><p>타이머는 눌러서 시작·일시 정지합니다. 자동으로 슬라이드를 넘기지 않습니다.</p></dialog>
+<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<p id="status" role="status" hidden></p><script id="saved-draft" type="application/json">{}</script>
+<script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slots = Array.from(document.querySelectorAll('.draft-slot'));
+  const draftKey = 'performance-tools-talk-draft-v1';
+  let current = 0, editing = false, startTime = null, elapsed = 0, imageTarget = null, statusTimeout;
+  document.body.classList.remove('editing');
+  $('notes-panel').hidden = true;
+  document.querySelectorAll('dialog').forEach(d => d.removeAttribute('open'));
+
+  function say(text) {
+    $('status').textContent = text;
+    $('status').hidden = false;
+    clearTimeout(statusTimeout);
+    statusTimeout = setTimeout(() => { $('status').hidden = true; }, 5000);
+  }
+  function stamp(seconds) {
+    seconds = Math.max(0, Math.floor(seconds));
+    return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  function resize() {
+    const bounds = $('workspace').getBoundingClientRect();
+    const small = window.innerWidth <= 760;
+    const notesWidth = !$('notes-panel').hidden && !small ? $('notes-panel').getBoundingClientRect().width + 20 : 0;
+    const pad = small ? 20 : 44;
+    const scale = Math.max(.1, Math.min((bounds.width - notesWidth - pad) / 1600, (bounds.height - pad) / 900));
+    document.documentElement.style.setProperty('--scale', String(scale));
+  }
+  function updateTimer() {
+    const total = elapsed + (startTime === null ? 0 : (performance.now() - startTime) / 1000);
+    $('timer').textContent = (startTime === null ? '▶ ' : 'Ⅱ ') + stamp(total);
+    $('timer').classList.toggle('running', startTime !== null);
+    $('timer').classList.toggle('overtime', total >= 1800);
+    $('timer').setAttribute('aria-label', '발표 타이머 ' + stamp(total) + (startTime === null ? ', 시작' : ', 일시 정지'));
+    const s = slides[current];
+    $('schedule').textContent = s.dataset.start === '' ? '부록 · 시간 외' : '계획 ' + stamp(Number(s.dataset.start)) + '–' + stamp(Number(s.dataset.end));
+  }
+  function go(index, updateHash = true) {
+    current = Math.min(slides.length - 1, Math.max(0, index));
+    slides.forEach((s, i) => {
+      const active = i === current;
+      s.classList.toggle('active', active);
+      s.setAttribute('aria-hidden', String(!active));
+      s.inert = !active;
+    });
+    if (updateHash) history.replaceState(null, '', '#slide-' + (current + 1));
+    $('counter').textContent = (current + 1) + ' / ' + slides.length;
+    $('prev').disabled = current === 0;
+    $('next').disabled = current === slides.length - 1;
+    $('progress').setAttribute('aria-valuenow', String(current + 1));
+    $('progress').setAttribute('aria-valuemax', String(slides.length));
+    $('progress').firstElementChild.style.width = ((current + 1) / slides.length * 100) + '%';
+    const slide = slides[current];
+    $('notes-title').textContent = slide.dataset.title;
+    $('notes-copy').textContent = slide.querySelector('.speaker-notes').textContent;
+    $('notes-time').textContent = slide.dataset.start === '' ? '부록 · 본 발표 시간에 포함하지 않음' : stamp(Number(slide.dataset.start)) + '–' + stamp(Number(slide.dataset.end)) + ' / 배정 ' + stamp(Number(slide.dataset.end) - Number(slide.dataset.start));
+    $('next-title').textContent = slides[current + 1]?.dataset.title || '마지막 슬라이드입니다.';
+    document.querySelectorAll('#overview-list button').forEach((b, i) => {
+      b.classList.toggle('current', i === current);
+      if (i === current) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    document.title = (current + 1) + '. ' + slide.dataset.title + ' | 성능 관측 발표';
+    updateTimer();
+  }
+  function toggleNotes() {
+    $('notes-panel').hidden = !$('notes-panel').hidden;
+    $('notes-button').setAttribute('aria-pressed', String(!$('notes-panel').hidden));
+    resize();
+  }
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+      else say('이 브라우저에서는 브라우저 메뉴의 전체 화면을 사용하세요.');
+    } catch { say('브라우저 메뉴의 전체 화면을 사용하세요.'); }
+  }
+  function draftData() {
+    const data = {};
+    slots.forEach(slot => {
+      const img = slot.querySelector('img');
+      if (img) data[slot.dataset.key] = { image: img.src };
+      else if (slot.textContent.trim()) data[slot.dataset.key] = { text: slot.textContent };
+    });
+    return data;
+  }
+  function persist() {
+    try { localStorage.setItem(draftKey, JSON.stringify(draftData())); }
+    catch { say('브라우저 저장 공간이 부족합니다. HTML 저장으로 내용을 보관하세요.'); }
+  }
+  function applyDraft(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+    slots.forEach(slot => {
+      slot.replaceChildren();
+      const value = data[slot.dataset.key];
+      if (value && typeof value.image === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(value.image)) {
+        const img = document.createElement('img');
+        img.src = value.image;
+        img.alt = slot.getAttribute('aria-label');
+        slot.append(img);
+      } else if (value && typeof value.text === 'string') slot.textContent = value.text;
+    });
+  }
+  function toggleEdit() {
+    editing = !editing;
+    document.body.classList.toggle('editing', editing);
+    $('edit-button').setAttribute('aria-pressed', String(editing));
+    slots.forEach(slot => { slot.contentEditable = String(editing); });
+    if (editing) say('래핑툴 슬라이드의 빈 영역을 편집할 수 있습니다. 텍스트는 자동 저장됩니다.');
+  }
+  function exportHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('#saved-draft').textContent = JSON.stringify(draftData()).replace(/</g, '\\u003c');
+    clone.querySelector('body').classList.remove('editing');
+    clone.querySelectorAll('.draft-slot').forEach(slot => slot.setAttribute('contenteditable', 'false'));
+    clone.querySelectorAll('dialog').forEach(d => d.removeAttribute('open'));
+    clone.querySelector('#notes-panel').hidden = true;
+    clone.querySelector('#status').hidden = true;
+    clone.querySelector('#notes-button').setAttribute('aria-pressed', 'false');
+    clone.querySelector('#edit-button').setAttribute('aria-pressed', 'false');
+    const blob = new Blob(['<!doctype html>\n' + clone.outerHTML], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'performance-tools-talk.html'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say('작성 내용을 포함한 HTML을 저장했습니다. 게시된 원본은 바뀌지 않습니다.');
+  }
+
+  slots.forEach(slot => {
+    slot.contentEditable = 'false';
+    slot.addEventListener('input', persist);
+    slot.addEventListener('paste', event => {
+      if (!editing) return;
+      event.preventDefault();
+      const text = event.clipboardData.getData('text/plain');
+      const selection = window.getSelection();
+      if (selection.rangeCount && slot.contains(selection.anchorNode) && slot.contains(selection.focusNode)) {
+        const range = selection.getRangeAt(0); range.deleteContents();
+        const node = document.createTextNode(text); range.insertNode(node);
+        range.setStartAfter(node); range.collapse(true); selection.removeAllRanges(); selection.addRange(range);
+      }
+      persist();
+    });
+  });
+  try {
+    const embedded = JSON.parse($('saved-draft').textContent);
+    if (Object.keys(embedded).length) applyDraft(embedded);
+    else {
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem(draftKey) || '{}'); } catch { /* Storage is optional. */ }
+      applyDraft(local);
+    }
+  } catch { /* Empty draft remains usable without storage. */ }
+  document.querySelectorAll('.image-insert').forEach(button => button.addEventListener('click', () => {
+    imageTarget = slots.find(s => s.dataset.key === button.dataset.slot);
+    $('image-file').value = ''; $('image-file').click();
+  }));
+  $('image-file').addEventListener('change', () => {
+    const file = $('image-file').files[0];
+    if (!file || !imageTarget) return;
+    if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) return say('PNG, JPEG, WebP, GIF 파일을 선택하세요.');
+    if (file.size > 5 * 1024 * 1024) return say('이미지는 5MB 이하로 줄여서 넣어주세요.');
+    const target = imageTarget;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = document.createElement('img'); img.src = reader.result; img.alt = target.getAttribute('aria-label');
+      target.replaceChildren(img); persist();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = String(i + 1).padStart(2, '0') + '  ' + s.dataset.title;
+    const meta = document.createElement('span');
+    meta.textContent = s.dataset.start === '' ? s.dataset.section : s.dataset.section + ' / ' + stamp(Number(s.dataset.start));
+    b.append(meta); b.addEventListener('click', () => { go(i); $('overview').close(); });
+    $('overview-list').append(b);
+  });
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).close()));
+  $('prev').addEventListener('click', () => go(current - 1));
+  $('next').addEventListener('click', () => go(current + 1));
+  $('notes-button').addEventListener('click', toggleNotes);
+  $('close-notes').addEventListener('click', toggleNotes);
+  $('overview-button').addEventListener('click', () => $('overview').showModal());
+  $('help-button').addEventListener('click', () => $('help').showModal());
+  $('edit-button').addEventListener('click', toggleEdit);
+  $('export-button').addEventListener('click', exportHtml);
+  $('print-button').addEventListener('click', () => window.print());
+  $('fullscreen-button').addEventListener('click', fullscreen);
+  $('timer').addEventListener('click', () => {
+    if (startTime === null) startTime = performance.now();
+    else { elapsed += (performance.now() - startTime) / 1000; startTime = null; }
+    updateTimer();
+  });
+  $('timer-reset').addEventListener('click', () => { elapsed = 0; startTime = null; updateTimer(); });
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.target.isContentEditable || event.target.closest('input,textarea,select') || document.querySelector('dialog[open]')) return;
+    if (event.target.closest('button,a') && ['Enter',' '].includes(event.key)) return;
+    const key = event.key.toLowerCase();
+    const actions = {
+      arrowright: () => go(current + 1), arrowdown: () => go(current + 1), pagedown: () => go(current + 1), ' ': () => go(current + 1),
+      arrowleft: () => go(current - 1), arrowup: () => go(current - 1), pageup: () => go(current - 1),
+      home: () => go(0), end: () => go(slides.length - 1), f: fullscreen, n: toggleNotes,
+      o: () => $('overview').showModal(), e: toggleEdit, p: () => window.print(), '?': () => $('help').showModal()
+    };
+    if (actions[key]) { event.preventDefault(); actions[key](); }
+  });
+  let touchStart = null;
+  $('deck').addEventListener('touchstart', e => {
+    if (editing || e.target.closest('a,button,[contenteditable=true]')) return;
+    touchStart = {x:e.changedTouches[0].clientX, y:e.changedTouches[0].clientY};
+  }, {passive:true});
+  $('deck').addEventListener('touchend', e => {
+    if (!touchStart || editing) return;
+    const dx = e.changedTouches[0].clientX - touchStart.x, dy = e.changedTouches[0].clientY - touchStart.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+    touchStart = null;
+  }, {passive:true});
+  window.addEventListener('hashchange', () => { const n = Number(location.hash.replace('#slide-', '')); if (Number.isInteger(n) && n > 0) go(n - 1, false); });
+  window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', resize);
+  // Include all slides in print accessibility trees, then restore the current view.
+  window.addEventListener('beforeprint', () => slides.forEach(s => { s.inert = false; s.removeAttribute('aria-hidden'); }));
+  window.addEventListener('afterprint', () => go(current, false));
+  setInterval(updateTimer, 1000);
+  const initial = Number(location.hash.replace('#slide-', ''));
+  go(Number.isInteger(initial) && initial >= 1 ? initial - 1 : 0, false);
+  resize();
+})();
+</script></body></html>

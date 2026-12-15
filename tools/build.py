@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Generate an offline-ready Korean presentation. No external assets."""
+from pathlib import Path
+from html import escape
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+slides = []
+
+def add(title, section, start, end, body, notes, kind='', source=''):
+    slides.append(dict(title=title, section=section, start=start, end=end,
+                       body=body, notes=notes, kind=kind, source=source))
+
+def code(text):
+    return '<pre><code>' + escape(text.strip()) + '</code></pre>'
+
+def blank(key, label, hint, tall=False):
+    return f'''<div class="slot-wrap {'tall' if tall else ''}"><span class="slot-label">{label}</span>
+      <div class="draft-slot" data-key="{key}" data-hint="{hint}" aria-label="{label}"></div>
+      <button class="image-insert" data-slot="{key}" type="button">이미지 넣기</button></div>'''
+
+SP='https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md'
+FT='https://docs.kernel.org/trace/ftrace.html'
+EV='https://docs.kernel.org/trace/events.html'
+BT='https://bpftrace.org/docs/release_024/language'
+BC='https://bpftrace.org/docs/release_024/cli'
+BS='https://bpftrace.org/docs/release_024/stdlib'
+
+add('느린 이유를 찾는 세 가지 시선', '시작', 0, 60, '''
+<div class="cover-copy"><p class="lead">bpftrace · simpleperf · ftrace</p>
+<h1>느린 이유를 찾는<br>세 가지 시선</h1>
+<p class="subtitle">도구의 선택부터 웹페이지 활용까지</p></div>
+<div class="cover-tracks" aria-label="세 도구의 관측 방식">
+ <div class="cover-track sp"><b>simpleperf</b><div class="sample-dots">▏ ▏ ▏ ▏ ▏ ▏ ▏ ▏</div><span>어디에 집중됐나</span></div>
+ <div class="cover-track ft"><b>ftrace</b><div class="event-track"><i></i><i></i><i></i><i></i></div><span>어떤 순서로 일어났나</span></div>
+ <div class="cover-track bt"><b>bpftrace</b><div class="map-bars"><i></i><i></i><i></i></div><span>무엇을 따로 측정할까</span></div>
+</div><p class="cover-foot">30분 / 개념 · 기본 사용법 · 웹페이지 시연</p>''',
+'''오늘 목표는 세 도구의 모든 옵션을 외우는 것이 아닙니다. 성능 문제를 만났을 때 어떤 질문을 하고, 어떤 도구를 골라 첫 측정을 시작할지 공유하려고 합니다. 마지막에는 이 과정을 쉽게 실행하도록 감싼 웹페이지를 소개합니다. 청중이 Linux/Android 기본 개념은 알고 있지만 성능 도구는 처음 접할 수 있다고 가정합니다.''', 'cover')
+
+add('“느리다”를 측정 가능한 질문으로', '시작', 60, 120, '''
+<p class="lead">같은 증상이어도 필요한 증거는 다릅니다.</p>
+<div class="question-stack">
+ <div><span class="tool sp">simpleperf</span><p>CPU에서 <strong>어떤 코드</strong>를 많이 실행했을까?</p></div>
+ <div><span class="tool ft">ftrace</span><p>스레드가 <strong>언제 실행되고 멈췄을까?</strong></p></div>
+ <div><span class="tool bt">bpftrace</span><p>특정 이벤트가 <strong>누구에게, 얼마나</strong> 발생할까?</p></div>
+</div><div class="takeaway">먼저 질문을 정하고, 그 질문에 필요한 데이터를 수집합니다.</div>''',
+'''예를 들어 버튼 반응이 늦다는 증상만으로 CPU 병목인지, 실행을 기다리는지, 특정 요청이 반복되는지 알 수 없습니다. 세 질문은 시작점을 정하기 위한 구분이며 도구 기능의 절대적인 경계가 아닙니다. 래핑 웹페이지도 질문과 결과를 연결하는 흐름으로 소개합니다.''')
+
+add('오늘의 30분', '도구 선택', 120, 180, '''
+<div class="agenda">
+ <div style="--part:2"><b>도입</b><span>0–2분</span></div>
+ <div style="--part:3"><b>선택 기준</b><span>2–5분</span></div>
+ <div class="sp" style="--part:4"><b>simpleperf</b><span>5–9분</span></div>
+ <div class="ft" style="--part:4"><b>ftrace</b><span>9–13분</span></div>
+ <div class="bt" style="--part:4"><b>bpftrace</b><span>13–17분</span></div>
+ <div style="--part:8"><b>웹 시연</b><span>17–25분</span></div>
+ <div style="--part:2"><b>첫 사용·정리</b><span>25–27분</span></div>
+ <div style="--part:3"><b>질문</b><span>27–30분</span></div>
+</div>
+<div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
+<div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
+'''질의응답을 포함한 30분입니다. 각 도구는 4분씩 설명하고, 개념·실행·해석에 집중합니다. 웹 시연은 대표 문제 하나로 끝까지 진행합니다. 부록은 시간에 포함하지 않으며 질문이 나올 때만 사용합니다.''')
+
+add('질문으로 고르는 도구', '도구 선택', 180, 240, '''
+<table class="choice-table"><thead><tr><th>이 질문이라면</th><th>먼저 볼 도구</th><th>주로 읽을 결과</th></tr></thead><tbody>
+<tr><td>CPU를 쓰는 코드가 궁금하다</td><td class="sp"><b>simpleperf</b></td><td>샘플 비중 · 호출 경로</td></tr>
+<tr><td>실행·대기의 순서가 궁금하다</td><td class="ft"><b>ftrace</b></td><td>이벤트 시각 · 스레드 전환</td></tr>
+<tr><td>조건별로 직접 세고 싶다</td><td class="bt"><b>bpftrace</b></td><td>횟수 · 합계 · 분포</td></tr>
+</tbody></table><p class="support">기능에는 겹치는 부분이 있습니다. 반드시 이 순서로 사용할 필요는 없습니다.</p>
+<div class="takeaway">“어떤 툴이 더 좋은가?”보다 “어떤 증거가 필요한가?”</div>''',
+'''simpleperf는 Android CPU 프로파일링의 대표적인 시작점입니다. ftrace는 커널 이벤트와 함수 추적을 포함하는 프레임워크입니다. bpftrace는 관측 지점과 조건, 집계를 직접 조합할 수 있습니다. simpleperf의 off-CPU 기능이나 bpftrace의 profile 프로브처럼 기능이 겹치므로, 이 표는 입문용 선택 기준이라고 설명합니다.''', source=f'<a href="{SP}">simpleperf</a> · <a href="{FT}">ftrace</a> · <a href="{BT}">bpftrace</a>')
+
+add('샘플링은 분포를, 추적은 사건을 봅니다', '도구 선택', 240, 300, '''
+<div class="compare-rows">
+ <div><div><h3>샘플링</h3><p>간헐적으로 실행 위치와<br>호출 스택을 기록</p></div><div class="sampling-figure"><div class="execution"><span>A 함수</span><span>B 함수</span><span>A 함수</span></div><div class="ticks">↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓</div><p>관측된 분포로 자주 보이는 코드를 찾기</p></div></div>
+ <div><div><h3>이벤트 추적</h3><p>선택한 이벤트가 발생할 때<br>시각과 값을 기록</p></div><div class="tracing-figure"><div class="event-line"><span>진입</span><span>전환</span><span>복귀</span></div><p>무슨 일이 언제 일어났는지 연결하기</p></div></div>
+</div><div class="takeaway">샘플에 없었다고 미실행은 아닙니다. 추적도 유실·범위를 확인해야 합니다.</div>''',
+'''샘플링은 매 함수 호출을 기록하지 않습니다. 수집 이벤트와 주기에 따라 일부 실행 위치를 관측합니다. 추적은 선택한 사건을 기록하므로 순서와 간격을 보기 좋지만 필터 바깥의 사건은 보이지 않고 버퍼 유실도 가능합니다. 샘플링은 항상 저비용, 추적은 항상 고비용처럼 단정하지 않습니다.''', source=f'<a href="{SP}">simpleperf 수집 방식</a> · <a href="{EV}">Event tracing</a>')
+
+add('simpleperf: CPU 사용의 집중점을 찾기', 'simpleperf', 300, 360, '''
+<p class="lead">실행 중인 코드와 호출 스택을 샘플로 모읍니다.</p>
+<div class="flow"><div><b>대상 선택</b><span>프로세스 / 스레드</span></div><i>→</i><div><b>record</b><span>perf.data 저장</span></div><i>→</i><div><b>report</b><span>함수 · 호출 경로</span></div></div>
+<div class="split"><div><h3>이럴 때 시작합니다</h3><p>CPU 사용량이 높은 동작<br>반복 계산·복사·파싱의 후보 찾기</p></div><div><h3>처음 볼 세 가지</h3><p>대상과 재현 구간이 맞는가?<br>심볼·스택이 읽히는가?<br>어떤 경로의 비중이 큰가?</p></div></div>
+<div class="takeaway">큰 비중의 호출 경로는 추가 조사할 후보입니다.</div>''',
+'''simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. stat은 이벤트 총량, record는 샘플, report는 보고서라는 정도만 짚습니다. 오늘은 record와 report에 집중합니다. 높은 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">명령어</a>')
+
+add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 360, 450, '''
+<p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
+'''+code('''simpleperf record -p 1234 -g --duration 10 -o perf.data
+simpleperf report -i perf.data''')+'''
+<div class="option-row"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>-g</code><span>호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p></div>
+<div class="callout"><b>수집 중에 문제 동작을 재현합니다.</b><p>루팅 여부, 앱의 debuggable/profileable 설정, 기기 정책에 따라 권한이 달라집니다.</p></div>
+<div class="takeaway">수집 성공 후에는 심볼 누락과 샘플 유실도 확인합니다.</div>''',
+'''명령은 Android 기기의 셸에서 실행하는 예시입니다. 권한이 있는 대상과 쓰기 가능한 작업 디렉터리가 필요합니다. -g는 DWARF 기반 호출 스택 수집입니다. 호출 스택 옵션과 사용 가능한 이벤트는 기기에서 확인합니다. 비루팅 일반 앱 프로파일링은 앱 설정과 --app 또는 app_profiler.py 흐름을 따릅니다. 이 명령이 모든 기기에서 그대로 실행된다고 설명하지 않습니다. 발표 환경은 macOS이며 실제 Android에서 실행 검증한 명령 결과를 보여주는 슬라이드가 아닙니다.''', 'tool-slide sp-slide', f'<a href="{SP}">record / report / 권한</a>')
+
+add('simpleperf: 비중을 읽고 경로를 좁히기', 'simpleperf', 450, 540, '''
+<div class="split result-split"><div><p class="example-tag">교육용 수치 · 실제 측정 결과 아님</p><h3>자기 함수에 귀속된 비중</h3><div class="bar-chart"><div><span>parsePayload</span><i style="--w:52%"></i><b>52%</b></div><div><span>copyBuffer</span><i style="--w:28%"></i><b>28%</b></div><div><span>그 외</span><i style="--w:20%"></i><b>20%</b></div></div></div>
+<div><h3>호출 경로와 함께 보기</h3><div class="call-tree">handleRequest<br>　└ decodeMessage<br>　　 └ <strong>parsePayload</strong></div><p>왜 자주 호출되는가?<br>입력 크기·중복 작업과 관련 있는가?</p></div></div>
+<div class="callout"><b>52% ≠ 한 번 호출에 52ms</b><p>선택한 이벤트의 샘플 가중치 비중입니다. 자식 포함 비중과 자기 함수 비중도 구분합니다.</p></div>''',
+'''수치는 이해를 돕기 위해 만든 값이며 원시 simpleperf 출력이 아닙니다. report의 비중은 이벤트 period를 반영할 수 있으므로 단순 표본 개수 비율이라고만 설명하지 않습니다. 기본 cpu-cycles를 썼다면 CPU 시간과 완전히 동일한 단위라고 단정하지 않습니다. 자식 포함 비중은 여러 함수에서 중복될 수 있으므로 더해서 100%라고 계산하면 안 됩니다. 여기의 막대는 자기 함수 기준의 교육용 분포입니다.''', 'tool-slide sp-slide', f'<a href="{SP}">report와 샘플</a>')
+
+add('ftrace: 커널에서 일어난 순서를 보기', 'ftrace', 540, 600, '''
+<p class="lead">커널 추적 프레임워크. 오늘은 스케줄링 이벤트부터 봅니다.</p>
+<div class="two-modes"><div><h3>이벤트 추적</h3><p><code>sched_switch</code><br><code>sched_wakeup</code></p><span>실행 전환 · 깨움의 시점</span></div><div><h3>함수 추적</h3><p><code>function</code><br><code>function_graph</code></p><span>커널 함수 진입 · 호출 흐름</span></div></div>
+<div class="flow compact"><div><b>관측 범위</b><span>이벤트 / 필터</span></div><i>→</i><div><b>수집</b><span>tracefs 버퍼</span></div><i>→</i><div><b>시간순 해석</b><span>시각 / CPU / TID</span></div></div>
+<div class="takeaway">“무엇이 느렸나?”를 실행·대기 구간으로 나눠봅니다.</div>''',
+'''이름은 function tracer지만 ftrace는 함수 추적만을 뜻하지 않습니다. 커널에 준비된 이벤트를 추적할 수 있습니다. tracefs가 제어와 결과 인터페이스이며 일반적으로 /sys/kernel/tracing에서 접근합니다. 함수 추적과 이벤트 추적은 다른 설정이라는 점만 짚고 오늘의 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">ftrace</a> · <a href="{EV}">이벤트 추적</a>')
+
+add('ftrace: 켜기 전에 범위를 제한하기', 'ftrace', 600, 690, '''
+<p class="support">Linux root 셸 예시 · tracefs 마운트 필요 · 1234는 대상 <b>TID</b> · 새 인스턴스 이름 사용</p>
+<div class="split code-split"><div><h3>별도 인스턴스와 필터</h3>'''+code('''cd /sys/kernel/tracing
+mkdir instances/talk-demo
+cd instances/talk-demo
+echo 0 > tracing_on
+echo 'prev_pid == 1234 || next_pid == 1234' \\
+  > events/sched/sched_switch/filter
+echo 1 > events/sched/sched_switch/enable''')+'''</div><div><h3>짧게 수집하고 정리</h3>'''+code('''echo 1 > tracing_on
+sleep 3  # 이 동안 다른 터미널에서 재현
+echo 0 > tracing_on
+cat trace
+echo 0 > events/sched/sched_switch/enable
+cd ../..
+rmdir instances/talk-demo''')+'''</div></div>
+<div class="takeaway">이 예제는 전환 이벤트만 기록합니다. wakeup 시점은 다음 도해의 가정입니다.</div>''',
+'''root 셸에서 동작하는 교육용 예제입니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다. filter의 prev_pid와 next_pid는 전환되는 스레드 ID입니다. 이벤트가 발생한 문맥의 common_pid만 필터링하면 원하는 전환의 한쪽을 놓칠 수 있습니다. tracing_on=0은 기록을 멈추는 설정이므로 이벤트 enable도 해제하고 인스턴스를 정리합니다. 셸 중간 명령이 실패하면 그대로 계속 진행하지 말고 지원 여부와 권한을 확인합니다. 실제 Linux에서 실행한 결과는 아닙니다.''', 'tool-slide ft-slide', f'<a href="{EV}">이벤트 필터</a> · <a href="{FT}">인스턴스 / tracing_on</a>')
+
+add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 690, 780, '''
+<p class="example-tag">교육용 타임라인 · 같은 스레드, 비교 가능한 시계를 가정</p>
+<div class="schedule-figure"><div class="time-points"><span>100ms<br><b>switch out</b></span><span>105ms<br><b>wakeup</b></span><span>108ms<br><b>switch in</b></span></div><div class="schedule-bars"><div>잠든 구간 5ms</div><div>실행 대기 3ms</div></div><div class="timeline-label">CPU 밖에 있던 시간 8ms</div></div>
+<div class="split"><div><h3>전환 기록만 있다면</h3><p>100 → 108ms 사이의<br>off-CPU 구간을 확인합니다.</p></div><div><h3>wakeup까지 있다면</h3><p>깨우기 이전과 이후를 나눠<br>다음 조사 범위를 좁힙니다.</p></div></div>
+<div class="takeaway">빈 구간 전체를 I/O 대기라고 단정하지 않습니다.</div>''',
+'''100ms에 잠든 스레드가 105ms에 깨워지고 108ms에 실행된다고 가정한 단순 도해입니다. 잠든 구간의 원인은 이 데이터만으로 특정하지 못합니다. I/O, 락, 타이머 등 추가 증거가 필요합니다. 앞 슬라이드의 명령은 sched_switch만 수집하므로 105ms 시점을 알려주지 않습니다. 실제 wakeup 분석은 sched_wakeup을 추가하고 pid 필터, 스레드 상태, CPU 이동, trace_clock, 유실을 확인합니다. function_graph로 본 진입-복귀 시간도 옵션과 스케줄링에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
+
+add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840, '''
+<p class="lead">관측 지점 · 조건 · 액션을 조합합니다.</p>
+<div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
+<div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
+<div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div>''',
+'''bpftrace는 고수준 언어로 관측 로직을 작성하고 eBPF 프로그램으로 실행하는 도구입니다. 내부 컴파일 과정은 오늘 범위에서 제외합니다. tracepoint는 이벤트 이름과 필드의 실제 지원 여부를 확인해야 하며, 동적 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다. kprobe와 uprobe의 모든 차이를 설명하기보다 관측 위치가 다르다는 정도만 전달합니다.''', 'tool-slide bt-slide', f'<a href="{BT}">언어와 프로브</a>')
+
+add('bpftrace: 특정 프로세스의 read 진입 세기', 'bpftrace', 840, 930, '''
+<div class="split code-split"><div><h3>지원부터 확인</h3>'''+code('''sudo bpftrace --info
+sudo bpftrace -l \\
+  'tracepoint:syscalls:sys_enter_read' ''')+'''<p class="support">Linux 예시 · bpftrace 0.24 문서 기준<br>PID 1234는 실제 대상의 PID로 변경</p></div><div><h3>read-count.bt</h3>'''+code('''tracepoint:syscalls:sys_enter_read
+/pid == 1234/
+{
+  @reads[tid] = count();
+}''')+'''</div></div>
+'''+code('''sudo bpftrace read-count.bt
+# 다른 터미널에서 문제를 재현하고 Ctrl+C로 종료''')+'''
+<div class="takeaway">프로세스로 범위를 좁히고, 스레드별 read 호출 진입 횟수를 집계합니다.</div>''',
+'''이벤트가 목록에 나오는지 먼저 확인합니다. pid는 프로세스 ID, tid는 스레드 ID입니다. PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. @reads는 맵이며 count()를 사용합니다. Ctrl+C로 정상 종료하면 맵이 출력됩니다. 프로세스 이름으로 필터링할 수도 있지만 이름은 중복되거나 길이 제한이 있어 이 예시는 PID를 사용합니다. read-count.bt 파일은 부록 링크에서 내려받을 수 있습니다. 실제 Linux 실행 검증 결과는 아닙니다.''', 'tool-slide bt-slide', f'<a href="{BC}">--info / -l / 종료</a> · <a href="{BS}">pid / tid / count</a>')
+
+add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 930, 1020, '''
+<div class="split"><div><p class="example-tag">교육용 출력 예시</p>'''+code('''@reads[1234]: 90
+@reads[1240]: 10''')+'''<p>“어느 스레드에서 read 진입을 많이 봤나?”<br>이 관측 구간에서는 TID 1234입니다.</p></div><div><h3>이 결과로 알 수 없는 것</h3><ul><li>read가 성공했는지</li><li>실제로 읽은 바이트 수</li><li>한 호출에 걸린 시간</li></ul></div></div>
+<div class="measure-menu"><span><code>count()</code> 횟수</span><span><code>sum(값)</code> 합계</span><span><code>hist(값)</code> 분포</span></div>
+<div class="takeaway">성공 여부·바이트는 반환값을, 지연은 진입과 복귀의 연결을 추가합니다.</div>''',
+'''이 출력은 스크립트를 실제로 실행해서 얻은 값이 아니라 교육용 가정입니다. 호출 진입은 요청을 관측한 것이므로 성공이나 처리량이 아닙니다. 반환 바이트는 sys_exit_read의 반환값을 확인하고 음수 오류를 구분해야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리가 필요하고 평균뿐 아니라 히스토그램으로 긴 꼬리를 확인할 수 있다는 정도로 설명합니다.''', 'tool-slide bt-slide', f'<a href="{BS}">집계 함수</a> · <a href="{BT}">tracepoint</a>')
+
+add('웹페이지 소개: 어떤 작업이 쉬워지나요?', '웹 시연 · 작성 예정', 1020, 1080, '''
+<div class="author-guide"><b>작성 가이드</b><span>실제 웹페이지 이름·접속 주소와 대표 화면을 넣고, 줄어드는 작업을 한 문장으로 설명하세요.</span></div>
+<div class="placeholder-grid">'''+blank('wrapper-intro-screen','대표 화면','웹페이지 화면을 넣으세요',True)+blank('wrapper-intro-text','소개 문장 · 주소','실제 내용 작성')+'''</div>''',
+'''이 슬라이드는 의도적으로 비워 두었습니다. 웹페이지의 실제 첫 화면과 주소를 넣습니다. 기존 작업과 웹페이지 작업을 비교할 때는 확인된 기능만 설명합니다. E를 눌러 빈 영역에 텍스트를 적거나 이미지를 넣을 수 있습니다. 이 파트는 1분이며 기능을 전부 열거하지 말고 오늘 시연할 흐름으로 연결합니다.''', 'placeholder')
+
+add('시연 준비: 대상과 수집 조건', '웹 시연 · 작성 예정', 1080, 1200, '''
+<div class="author-guide"><b>작성 가이드</b><span>대표 문제 하나를 정하고 실제 도구 선택·대상·수집 시간 입력 화면과 선택 이유를 넣으세요.</span></div>
+<div class="placeholder-grid">'''+blank('wrapper-setup-screen','설정 화면','실제 화면 캡처',True)+blank('wrapper-setup-text','대상 · 재현 동작 · 수집 조건','실제 내용 작성')+'''</div>''',
+'''이 슬라이드는 사용법을 추측해서 채우지 않았습니다. 실제 UI의 명칭과 순서를 사용합니다. 준비할 내용: 재현할 증상, 사용할 도구와 이유, 대상 프로세스 또는 스레드, 수집 시간, 필요한 권한. 화면 입력과 앞서 설명한 원시 도구 옵션이 어떻게 대응되는지 하나만 짚습니다. 예상 2분.''', 'placeholder')
+
+add('시연 실행: 수집하고 재현하기', '웹 시연 · 작성 예정', 1200, 1320, '''
+<div class="author-guide"><b>작성 가이드</b><span>실제 시작·종료 절차와 수집 중 재현할 동작을 넣으세요. 현장 시연이 막힐 때 쓸 캡처도 준비하세요.</span></div>
+<div class="placeholder-grid">'''+blank('wrapper-run-screen','수집 화면','실제 화면 캡처',True)+blank('wrapper-run-text','실행 순서 · 완료 확인','실제 내용 작성')+'''</div>''',
+'''실제 래핑툴의 수집 시작 버튼이나 명령, 재현 동작, 종료와 저장 확인을 채웁니다. 아직 알려지지 않은 버튼명이나 자동화 기능은 적지 않았습니다. 현장에서는 짧은 수집 한 번만 하고, 지연 또는 연결 문제가 있으면 준비된 캡처로 전환합니다. 예상 2분.''', 'placeholder')
+
+add('시연 해석: 결과에서 다음 행동까지', '웹 시연 · 작성 예정', 1320, 1500, '''
+<div class="author-guide"><b>작성 가이드</b><span>실제 결과 화면에서 볼 지점 하나를 표시하고, 확인한 사실·아직 모르는 점·다음 측정을 구분하세요.</span></div>
+<div class="placeholder-grid">'''+blank('wrapper-result-screen','결과 화면','실제 결과 캡처',True)+blank('wrapper-result-text','관측 사실 · 해석 · 다음 행동','실제 내용 작성')+'''</div>''',
+'''실제 결과가 들어갈 빈 슬라이드입니다. 원인이라고 단정하기 전에 관측 사실을 먼저 말합니다. 예를 들어 높은 비중의 경로, 특정 off-CPU 구간, 특정 조건의 집계 같은 증거 하나에 집중합니다. 샘플·이벤트 유실이나 심볼 누락이 있으면 해석 범위를 함께 말합니다. 세 도구를 모두 반복 실행하기보다는 대표 문제 하나를 마무리합니다. 예상 3분.''', 'placeholder')
+
+add('첫 사용: 여기서 시작하세요', '첫 사용 · 작성 예정', 1500, 1560, '''
+<div class="author-guide"><b>작성 가이드</b><span>실제 접속 주소, 지원 환경·권한, 따라 할 예제 하나, 실패 시 확인할 곳을 넣으세요.</span></div>
+<div class="onboarding-slots">'''+blank('wrapper-first-url','접속 주소','실제 주소 작성')+blank('wrapper-first-env','지원 환경 · 필요한 권한','실제 내용 작성')+blank('wrapper-first-example','첫 예제 · 문제 확인 경로','실제 내용 작성')+'''</div>''',
+'''실제 접속 주소와 지원 환경을 확인한 후 작성합니다. 청중이 바로 따라 할 예제 하나와 오류·지원 안내의 위치를 넣습니다. 연락처나 접근 권한을 공개해도 되는지 확인하고 공개 가능한 정보만 사용합니다. 래핑툴의 실제 기능과 사용법은 비워 둔 상태입니다. 예상 1분.''', 'placeholder')
+
+add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1560, 1620, '''
+<div class="closing-lines"><p><span class="sp">simpleperf</span><strong>CPU 사용이 집중된 경로</strong></p><p><span class="ft">ftrace</span><strong>이벤트의 순서와 시간 구간</strong></p><p><span class="bt">bpftrace</span><strong>내 조건에 맞춘 관측과 집계</strong></p></div>
+<div class="takeaway">질문 하나 → 짧은 수집 → 결과 확인 → 다음 질문</div>
+<p class="support">비교할 때는 같은 대상·부하·구간을 사용하고, 수집 설정과 유실 여부를 남깁니다.</p>''',
+'''청중에게 기억해 달라는 것은 도구별 옵션이 아니라 질문과 증거의 연결입니다. 처음에는 짧게 측정하고 범위를 좁힙니다. 결과에 따라 다음 질문이 생기면 필요한 도구나 이벤트를 추가합니다. 웹페이지 사용법은 직전 시연과 첫 사용 안내에 연결합니다. 27분에 이 슬라이드를 마치면 질의응답 3분이 남습니다.''')
+
+add('어떤 문제에 써보고 싶으신가요?', '질의응답', 1620, 1800, '''
+<div class="qa"><p class="qa-mark">?</p><div><p class="lead">지금 겪는 증상에서 시작해봅시다.</p><h2>무엇이 느린가요?<br>어떤 증거가 필요할까요?</h2><p>도구 선택 · 적용 환경 · 결과 해석</p></div></div>
+<p class="support">환경과 출처는 뒤의 부록에 정리했습니다.</p>''',
+'''질문이 없으면 어떤 증상에 먼저 써보고 싶은지 물어봅니다. CPU가 높지 않은데 느리면 무엇을 볼지, 높은 샘플 비중만으로 원인을 확정할 수 있는지처럼 본문과 연결된 질문을 받아도 좋습니다. 실제 환경의 지원 여부는 부록 체크리스트로 확인합니다. 30분이 되면 마무리하고 부록은 필요할 때만 엽니다.''', 'qa-slide')
+
+add('부록: 실행 전에 확인할 것', '부록 · 시간 외', None, None, '''
+<table class="env-table"><thead><tr><th>도구</th><th>먼저 확인</th><th>결과가 안 보일 때</th></tr></thead><tbody>
+<tr><td class="sp">simpleperf</td><td>Android 대상 · 앱 권한<br>이벤트 · 호출 스택 지원</td><td>대상·재현 구간 · 심볼 누락<br>스택 복원 실패 · 샘플 유실</td></tr>
+<tr><td class="ft">ftrace</td><td>커널 설정 · tracefs · 권한<br>이벤트와 필드 · TID 필터</td><td>이벤트 enable · 시계 설정<br>잘못된 필터 · 버퍼 유실</td></tr>
+<tr><td class="bt">bpftrace</td><td><code>--info</code> · <code>-l</code> · <code>-lv</code><br>권한 · 프로브와 타입</td><td>대상 PID · 조건 · 이벤트 발생<br>지원 기능 · 맵·출력 유실</td></tr></tbody></table>
+<div class="callout"><b>예제 명령은 환경에 맞춰 확인해야 합니다.</b><p>이 자료는 macOS에서 제작했습니다. Linux/Android 실제 수집 결과로 표시한 예시는 없습니다.</p></div>''',
+'''이 표는 배포 전 확인이나 질문 대응용입니다. simpleperf는 앱과 기기 정책, ftrace와 bpftrace는 커널 설정과 권한에 영향을 받습니다. 모든 기기에서 루트만 있으면 된다고 설명하지 않습니다. 공식 문서와 실제 지원 출력이 우선합니다. 본문 수치와 도해는 모두 교육용입니다.''', source=f'<a href="{SP}">simpleperf</a> · <a href="{FT}">ftrace</a> · <a href="{BC}">bpftrace</a>')
+
+add('부록: 더 읽기와 예제', '부록 · 시간 외', None, None, f'''
+<div class="source-list"><div><h3>simpleperf</h3><a href="{SP}" target="_blank" rel="noreferrer">AOSP 명령어와 결과 해석</a><a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/android_application_profiling.md" target="_blank" rel="noreferrer">Android 앱 프로파일링</a></div>
+<div><h3>ftrace</h3><a href="{FT}" target="_blank" rel="noreferrer">Linux ftrace 문서</a><a href="{EV}" target="_blank" rel="noreferrer">이벤트 설정·필드·필터</a></div>
+<div><h3>bpftrace</h3><a href="{BT}" target="_blank" rel="noreferrer">0.24 언어</a><a href="{BC}" target="_blank" rel="noreferrer">0.24 명령행</a><a href="{BS}" target="_blank" rel="noreferrer">0.24 표준 라이브러리</a></div></div>
+<div class="resource-links"><a href="read-count.bt" download>read-count.bt 내려받기</a><a href="https://kz-webhost.github.io/bpftrace-study/" target="_blank" rel="noreferrer">bpftrace 한국어 학습 노트</a><a href="https://kz-webhost.github.io/simpleperf-study/" target="_blank" rel="noreferrer">simpleperf 한국어 학습 노트</a></div>
+<p class="support">문서 확인: 2026-12-15 · bpftrace 예제는 0.24 문서 기준 · 최신 버전이라는 뜻은 아닙니다.</p>''',
+'''슬라이드 하단의 출처 링크와 이 부록에서 상세 문서로 이동할 수 있습니다. bpftrace 버전은 최신이라는 주장이 아니라 예제의 문서 기준입니다. simpleperf와 Linux 문서는 현재 공식 문서를 참고했으며 실제 대상 버전과 기능은 별도로 확인합니다. 링크가 외부 사이트로 열리므로 질의응답에서 필요할 때만 이동합니다.''')
+
+def clock(sec):
+    return f'{sec//60:02d}:{sec%60:02d}'
+
+parts=[]
+for i,s in enumerate(slides):
+    time = '부록' if s['start'] is None else f'{clock(s["start"])}–{clock(s["end"])}'
+    title = '' if s['kind']=='cover' else f'<h2 class="slide-title">{escape(s["title"])}</h2>'
+    source = f'<div class="slide-source">출처: {s["source"]}</div>' if s['source'] else ''
+    parts.append(f'''<section class="slide {s['kind']}" id="slide-{i+1}" aria-label="{i+1}. {escape(s['title'])}" data-title="{escape(s['title'],quote=True)}" data-section="{escape(s['section'],quote=True)}" data-start="{s['start'] if s['start'] is not None else ''}" data-end="{s['end'] if s['end'] is not None else ''}">
+      <header class="slide-header"><span>{escape(s['section'])}</span><span>{time}</span></header>{title}
+      <div class="slide-body">{s['body']}</div>{source}
+      <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>{i+1:02d} / {len(slides):02d}</span></footer>
+      <aside class="speaker-notes">{escape(s['notes'])}</aside></section>''')
+
+css=(ROOT/'assets/style.css').read_text()
+js=(ROOT/'assets/app.js').read_text()
+html='''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex"><meta name="color-scheme" content="light">
+<title>느린 이유를 찾는 세 가지 시선 | 30분 발표</title>
+<style>'''+css+'''</style></head><body>
+<a class="skip-link" href="#deck">슬라이드로 이동</a>
+<main id="workspace"><div id="deck" tabindex="-1">'''+''.join(parts)+'''</div>
+<aside id="notes-panel" hidden aria-label="발표자 노트"><div class="panel-heading"><h2>발표자 노트</h2><button id="close-notes" aria-label="노트 닫기">×</button></div><p id="notes-time"></p><h3 id="notes-title"></h3><div id="notes-copy"></div><h3>다음 슬라이드</h3><p id="next-title"></p><p class="panel-help">N으로 노트 닫기 · 화면 공유 전에는 노트를 숨기세요.</p></aside></main>
+<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button><span id="schedule"></span></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="edit-button" aria-pressed="false" title="빈 영역 편집 (E)">편집</button><button id="export-button" title="작성한 내용이 포함된 단일 HTML 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
+<div id="progress" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="23"><div></div></div>
+<dialog id="overview"><div class="dialog-head"><h2>발표 목차</h2><button data-close="overview" aria-label="목차 닫기">×</button></div><p>본 발표 21장 / 부록 2장 · 30분</p><div id="overview-list"></div></dialog>
+<dialog id="help"><div class="dialog-head"><h2>발표 조작</h2><button data-close="help" aria-label="도움말 닫기">×</button></div><dl><dt>→ / Space / Page Down</dt><dd>다음 슬라이드</dd><dt>← / Page Up</dt><dd>이전 슬라이드</dd><dt>Home / End</dt><dd>처음 / 마지막</dd><dt>F / N / O</dt><dd>전체 화면 / 발표자 노트 / 목차</dd><dt>E / P</dt><dd>빈 영역 편집 / 인쇄</dd></dl><p>편집을 켜면 래핑툴의 빈 영역에 글이나 이미지를 넣을 수 있습니다. 이 브라우저에 자동 저장되며, HTML 저장으로 작성 내용을 포함한 파일을 받을 수 있습니다.</p><p>타이머는 눌러서 시작·일시 정지합니다. 자동으로 슬라이드를 넘기지 않습니다.</p></dialog>
+<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<p id="status" role="status" hidden></p><script id="saved-draft" type="application/json">{}</script>
+<script>'''+js+'''</script></body></html>'''
+(ROOT/'index.html').write_text(html)
+(ROOT/'404.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noimageindex"><title>페이지를 찾을 수 없습니다</title></head><body><h1>페이지를 찾을 수 없습니다</h1><p><a href="./">발표로 돌아가기</a></p></body></html>''')
+(ROOT/'read-count.bt').write_text('''// bpftrace 0.24 문서 기준. 1234는 실제 대상 프로세스의 PID로 변경하세요.
+// 실제 환경에서 --info와 -l로 지원을 확인한 후 실행합니다.
+// 실행: sudo bpftrace read-count.bt / 종료: Ctrl+C
+tracepoint:syscalls:sys_enter_read
+/pid == 1234/
+{
+  @reads[tid] = count();
+}
+''')
+(ROOT/'slides.json').write_text(json.dumps([{k:v for k,v in s.items() if k not in ('body','source')} for s in slides],ensure_ascii=False,indent=2)+'\n')
+print(f'Built {len(slides)} slides; main talk ends at 30:00; wrapper slides are blank.')

@@ -1,0 +1,8 @@
+// bpftrace 0.24 문서 기준. 1234는 실제 대상 프로세스의 PID로 변경하세요.
+// 실제 환경에서 --info와 -l로 지원을 확인한 후 실행합니다.
+// 실행: sudo bpftrace read-count.bt / 종료: Ctrl+C
+tracepoint:syscalls:sys_enter_read
+/pid == 1234/
+{
+  @reads[tid] = count();
+}
