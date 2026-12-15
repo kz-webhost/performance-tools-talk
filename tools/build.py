@@ -48,13 +48,16 @@ add('“느리다”를 측정 가능한 질문으로', '시작', 60, 120, '''
 
 add('목차', '발표 흐름', 120, 180, '''
 <div class="agenda">
- <a href="#slide-4"><b>관측의 기본</b><span>질문으로 도구 고르기 · 샘플링과 추적</span></a>
- <a href="#slide-6" class="sp"><b>simpleperf</b><span>CPU 사용의 집중점과 호출 경로</span></a>
- <a href="#slide-9" class="ft"><b>ftrace</b><span>커널 이벤트와 실행·대기 구간</span></a>
- <a href="#slide-12" class="bt"><b>bpftrace</b><span>관측 지점·조건·집계</span></a>
- <a href="#slide-15"><b>웹페이지 활용</b><span>소개 · 설정 · 수집 · 결과 해석</span></a>
- <a href="#slide-20"><b>정리와 질문</b><span>첫 측정의 핵심과 질의응답</span></a>
+ <a href="#slide-1" style="--part:2"><b>도입</b></a>
+ <a href="#slide-4" style="--part:3"><b>선택 기준</b></a>
+ <a href="#slide-6" class="sp" style="--part:4"><b>simpleperf</b></a>
+ <a href="#slide-9" class="ft" style="--part:4"><b>ftrace</b></a>
+ <a href="#slide-12" class="bt" style="--part:4"><b>bpftrace</b></a>
+ <a href="#slide-15" style="--part:8"><b>웹페이지 시연</b></a>
+ <a href="#slide-19" style="--part:2"><b>첫 사용<br>정리</b></a>
+ <a href="#slide-21" style="--part:3"><b>질문</b></a>
 </div>
+<div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
 <div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
 '''질문에 맞는 도구를 고르는 기준부터 살펴본 뒤, simpleperf·ftrace·bpftrace의 개념과 기본 사용법을 설명합니다. 웹페이지에서는 대표 문제 하나를 수집하고 해석하는 과정을 연결합니다. 마지막으로 핵심을 정리하고 질의응답을 진행합니다. 각 항목을 누르면 해당 장으로 이동합니다. 부록은 질문이 나올 때 참고합니다.''')
 
