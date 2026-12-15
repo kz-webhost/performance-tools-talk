@@ -1,6 +1,6 @@
 # 느린 이유를 찾는 세 가지 시선
 
-bpftrace, simpleperf, ftrace와 래핑 웹페이지를 소개하는 한국어 30분 발표 HTML.
+bpftrace, simpleperf, ftrace와 래핑 웹페이지를 소개하는 한국어 발표 HTML.
 
 게시 주소: https://kz-webhost.github.io/performance-tools-talk/
 

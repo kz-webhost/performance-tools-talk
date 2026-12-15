@@ -31,10 +31,7 @@
     const total = elapsed + (startTime === null ? 0 : (performance.now() - startTime) / 1000);
     $('timer').textContent = (startTime === null ? '▶ ' : 'Ⅱ ') + stamp(total);
     $('timer').classList.toggle('running', startTime !== null);
-    $('timer').classList.toggle('overtime', total >= 1800);
     $('timer').setAttribute('aria-label', '발표 타이머 ' + stamp(total) + (startTime === null ? ', 시작' : ', 일시 정지'));
-    const s = slides[current];
-    $('schedule').textContent = s.dataset.start === '' ? '부록 · 시간 외' : '계획 ' + stamp(Number(s.dataset.start)) + '–' + stamp(Number(s.dataset.end));
   }
   function go(index, updateHash = true) {
     current = Math.min(slides.length - 1, Math.max(0, index));
@@ -55,7 +52,6 @@
     $('notes-title').textContent = slide.dataset.title;
     $('notes-copy').textContent = slide.querySelector('.speaker-notes').textContent;
     $('notes-panel').scrollTop = 0;
-    $('notes-time').textContent = slide.dataset.start === '' ? '부록 · 본 발표 시간에 포함하지 않음' : stamp(Number(slide.dataset.start)) + '–' + stamp(Number(slide.dataset.end)) + ' / 배정 ' + stamp(Number(slide.dataset.end) - Number(slide.dataset.start));
     $('next-title').textContent = slides[current + 1]?.dataset.title || '마지막 슬라이드입니다.';
     document.querySelectorAll('#overview-list button').forEach((b, i) => {
       b.classList.toggle('current', i === current);
@@ -174,7 +170,7 @@
     const b = document.createElement('button');
     b.textContent = String(i + 1).padStart(2, '0') + '  ' + s.dataset.title;
     const meta = document.createElement('span');
-    meta.textContent = s.dataset.start === '' ? s.dataset.section : s.dataset.section + ' / ' + stamp(Number(s.dataset.start));
+    meta.textContent = s.dataset.section;
     b.append(meta); b.addEventListener('click', () => { go(i); $('overview').close(); });
     $('overview-list').append(b);
   });

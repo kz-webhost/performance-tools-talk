@@ -34,7 +34,7 @@ add('느린 이유를 찾는 세 가지 시선', '시작', 0, 60, '''
  <div class="cover-track sp"><b>simpleperf</b><div class="sample-dots">▏ ▏ ▏ ▏ ▏ ▏ ▏ ▏</div><span>어디에 집중됐나</span></div>
  <div class="cover-track ft"><b>ftrace</b><div class="event-track"><i></i><i></i><i></i><i></i></div><span>어떤 순서로 일어났나</span></div>
  <div class="cover-track bt"><b>bpftrace</b><div class="map-bars"><i></i><i></i><i></i></div><span>무엇을 따로 측정할까</span></div>
-</div><p class="cover-foot">30분 / 개념 · 기본 사용법 · 웹페이지 시연</p>''',
+</div><p class="cover-foot">개념 · 기본 사용법 · 웹페이지 시연</p>''',
 '''오늘 목표는 세 도구의 모든 옵션을 외우는 것이 아닙니다. 성능 문제를 만났을 때 어떤 질문을 하고, 어떤 도구를 골라 첫 측정을 시작할지 공유하려고 합니다. 마지막에는 이 과정을 쉽게 실행하도록 감싼 웹페이지를 소개합니다. 청중이 Linux/Android 기본 개념은 알고 있지만 성능 도구는 처음 접할 수 있다고 가정합니다.''', 'cover')
 
 add('“느리다”를 측정 가능한 질문으로', '시작', 60, 120, '''
@@ -46,20 +46,17 @@ add('“느리다”를 측정 가능한 질문으로', '시작', 60, 120, '''
 </div><div class="takeaway">먼저 질문을 정하고, 그 질문에 필요한 데이터를 수집합니다.</div>''',
 '''예를 들어 버튼 반응이 늦다는 증상만으로 CPU 병목인지, 실행을 기다리는지, 특정 요청이 반복되는지 알 수 없습니다. 세 질문은 시작점을 정하기 위한 구분이며 도구 기능의 절대적인 경계가 아닙니다. 래핑 웹페이지도 질문과 결과를 연결하는 흐름으로 소개합니다.''')
 
-add('오늘의 30분', '도구 선택', 120, 180, '''
+add('목차', '발표 흐름', 120, 180, '''
 <div class="agenda">
- <div style="--part:2"><b>도입</b><span>0–2분</span></div>
- <div style="--part:3"><b>선택 기준</b><span>2–5분</span></div>
- <div class="sp" style="--part:4"><b>simpleperf</b><span>5–9분</span></div>
- <div class="ft" style="--part:4"><b>ftrace</b><span>9–13분</span></div>
- <div class="bt" style="--part:4"><b>bpftrace</b><span>13–17분</span></div>
- <div style="--part:8"><b>웹 시연</b><span>17–25분</span></div>
- <div style="--part:2"><b>첫 사용·정리</b><span>25–27분</span></div>
- <div style="--part:3"><b>질문</b><span>27–30분</span></div>
+ <a href="#slide-4"><b>관측의 기본</b><span>질문으로 도구 고르기 · 샘플링과 추적</span></a>
+ <a href="#slide-6" class="sp"><b>simpleperf</b><span>CPU 사용의 집중점과 호출 경로</span></a>
+ <a href="#slide-9" class="ft"><b>ftrace</b><span>커널 이벤트와 실행·대기 구간</span></a>
+ <a href="#slide-12" class="bt"><b>bpftrace</b><span>관측 지점·조건·집계</span></a>
+ <a href="#slide-15"><b>웹페이지 활용</b><span>소개 · 설정 · 수집 · 결과 해석</span></a>
+ <a href="#slide-20"><b>정리와 질문</b><span>첫 측정의 핵심과 질의응답</span></a>
 </div>
-<div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
 <div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
-'''질의응답을 포함한 30분입니다. 각 도구는 4분씩 설명하고, 개념·실행·해석에 집중합니다. 웹 시연은 대표 문제 하나로 끝까지 진행합니다. 부록은 시간에 포함하지 않으며 질문이 나올 때만 사용합니다.''')
+'''질문에 맞는 도구를 고르는 기준부터 살펴본 뒤, simpleperf·ftrace·bpftrace의 개념과 기본 사용법을 설명합니다. 웹페이지에서는 대표 문제 하나를 수집하고 해석하는 과정을 연결합니다. 마지막으로 핵심을 정리하고 질의응답을 진행합니다. 각 항목을 누르면 해당 장으로 이동합니다. 부록은 질문이 나올 때 참고합니다.''')
 
 add('질문으로 고르는 도구', '도구 선택', 180, 240, '''
 <table class="choice-table"><thead><tr><th>이 질문이라면</th><th>먼저 볼 도구</th><th>주로 읽을 결과</th></tr></thead><tbody>
@@ -337,12 +334,12 @@ add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1560, 1620, ''
 <div class="closing-lines"><p><span class="sp">simpleperf</span><strong>CPU 사용이 집중된 경로</strong></p><p><span class="ft">ftrace</span><strong>이벤트의 순서와 시간 구간</strong></p><p><span class="bt">bpftrace</span><strong>내 조건에 맞춘 관측과 집계</strong></p></div>
 <div class="takeaway">질문 하나 → 짧은 수집 → 결과 확인 → 다음 질문</div>
 <p class="support">비교할 때는 같은 대상·부하·구간을 사용하고, 수집 설정과 유실 여부를 남깁니다.</p>''',
-'''청중에게 기억해 달라는 것은 도구별 옵션이 아니라 질문과 증거의 연결입니다. 처음에는 짧게 측정하고 범위를 좁힙니다. 결과에 따라 다음 질문이 생기면 필요한 도구나 이벤트를 추가합니다. 웹페이지 사용법은 직전 시연과 첫 사용 안내에 연결합니다. 27분에 이 슬라이드를 마치면 질의응답 3분이 남습니다.''')
+'''청중에게 기억해 달라는 것은 도구별 옵션이 아니라 질문과 증거의 연결입니다. 처음에는 짧게 측정하고 범위를 좁힙니다. 결과에 따라 다음 질문이 생기면 필요한 도구나 이벤트를 추가합니다. 웹페이지 사용법은 직전 시연과 첫 사용 안내에 연결합니다. 핵심을 정리한 뒤 질의응답으로 넘어갑니다.''')
 
 add('어떤 문제에 써보고 싶으신가요?', '질의응답', 1620, 1800, '''
 <div class="qa"><p class="qa-mark">?</p><div><p class="lead">지금 겪는 증상에서 시작해봅시다.</p><h2>무엇이 느린가요?<br>어떤 증거가 필요할까요?</h2><p>도구 선택 · 적용 환경 · 결과 해석</p></div></div>
 <p class="support">환경과 출처는 뒤의 부록에 정리했습니다.</p>''',
-'''질문이 없으면 어떤 증상에 먼저 써보고 싶은지 물어봅니다. CPU가 높지 않은데 느리면 무엇을 볼지, 높은 샘플 비중만으로 원인을 확정할 수 있는지처럼 본문과 연결된 질문을 받아도 좋습니다. 실제 환경의 지원 여부는 부록 체크리스트로 확인합니다. 30분이 되면 마무리하고 부록은 필요할 때만 엽니다.''', 'qa-slide')
+'''질문이 없으면 어떤 증상에 먼저 써보고 싶은지 물어봅니다. CPU가 높지 않은데 느리면 무엇을 볼지, 높은 샘플 비중만으로 원인을 확정할 수 있는지처럼 본문과 연결된 질문을 받아도 좋습니다. 실제 환경의 지원 여부는 부록 체크리스트로 확인합니다. 질의응답을 마무리하고 부록은 필요할 때만 엽니다.''', 'qa-slide')
 
 add('부록: 실행 전에 확인할 것', '부록 · 시간 외', None, None, '''
 <table class="env-table"><thead><tr><th>도구</th><th>먼저 확인</th><th>결과가 안 보일 때</th></tr></thead><tbody>
@@ -382,14 +379,14 @@ js=(ROOT/'assets/app.js').read_text()
 html='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex"><meta name="color-scheme" content="light">
-<title>느린 이유를 찾는 세 가지 시선 | 30분 발표</title>
+<title>느린 이유를 찾는 세 가지 시선 | 성능 관측 발표</title>
 <style>'''+css+'''</style></head><body>
 <a class="skip-link" href="#deck">슬라이드로 이동</a>
 <main id="workspace"><div id="deck" tabindex="-1">'''+''.join(parts)+'''</div>
-<aside id="notes-panel" hidden aria-label="발표자 노트"><div class="panel-heading"><h2>발표자 노트</h2><button id="close-notes" aria-label="노트 닫기">×</button></div><p id="notes-time"></p><h3 id="notes-title"></h3><div id="notes-copy"></div><h3>다음 슬라이드</h3><p id="next-title"></p><p class="panel-help">N으로 노트 닫기 · 화면 공유 전에는 노트를 숨기세요.</p></aside></main>
-<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button><span id="schedule"></span></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="edit-button" aria-pressed="false" title="빈 영역 편집 (E)">편집</button><button id="export-button" title="작성한 내용이 포함된 단일 HTML 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
+<aside id="notes-panel" hidden aria-label="발표자 노트"><div class="panel-heading"><h2>발표자 노트</h2><button id="close-notes" aria-label="노트 닫기">×</button></div><h3 id="notes-title"></h3><div id="notes-copy"></div><h3>다음 슬라이드</h3><p id="next-title"></p><p class="panel-help">N으로 노트 닫기 · 화면 공유 전에는 노트를 숨기세요.</p></aside></main>
+<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="edit-button" aria-pressed="false" title="빈 영역 편집 (E)">편집</button><button id="export-button" title="작성한 내용이 포함된 단일 HTML 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
 <div id="progress" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="23"><div></div></div>
-<dialog id="overview"><div class="dialog-head"><h2>발표 목차</h2><button data-close="overview" aria-label="목차 닫기">×</button></div><p>본 발표 21장 / 부록 2장 · 30분</p><div id="overview-list"></div></dialog>
+<dialog id="overview"><div class="dialog-head"><h2>발표 목차</h2><button data-close="overview" aria-label="목차 닫기">×</button></div><p>본 발표 21장 / 부록 2장</p><div id="overview-list"></div></dialog>
 <dialog id="help"><div class="dialog-head"><h2>발표 조작</h2><button data-close="help" aria-label="도움말 닫기">×</button></div><dl><dt>→ / Space / Page Down</dt><dd>다음 슬라이드</dd><dt>← / Page Up</dt><dd>이전 슬라이드</dd><dt>Home / End</dt><dd>처음 / 마지막</dd><dt>F / N / O</dt><dd>전체 화면 / 발표자 노트 / 목차</dd><dt>E / P</dt><dd>빈 영역 편집 / 인쇄</dd></dl><p>편집을 켜면 래핑툴의 빈 영역에 글이나 이미지를 넣을 수 있습니다. 이 브라우저에 자동 저장되며, HTML 저장으로 작성 내용을 포함한 파일을 받을 수 있습니다.</p><p>타이머는 눌러서 시작·일시 정지합니다. 자동으로 슬라이드를 넘기지 않습니다.</p></dialog>
 <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <p id="status" role="status" hidden></p><script id="saved-draft" type="application/json">{}</script>
