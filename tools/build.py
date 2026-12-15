@@ -100,12 +100,26 @@ add('샘플링은 분포를, 추적은 사건을 봅니다', '도구 선택', 24
 '''샘플링은 매 함수 호출을 기록하지 않습니다. 수집 이벤트와 주기에 따라 일부 실행 위치를 관측합니다. 추적은 선택한 사건을 기록하므로 순서와 간격을 보기 좋지만 필터 바깥의 사건은 보이지 않고 버퍼 유실도 가능합니다. 샘플링은 항상 저비용, 추적은 항상 고비용처럼 단정하지 않습니다.''', source=f'<a href="{SP}">simpleperf 수집 방식</a> · <a href="{EV}">Event tracing</a>')
 
 add('simpleperf: CPU 사용의 집중점을 찾기', 'simpleperf', 300, 360, '''
-<p class="lead">실행 중인 코드와 호출 스택을 샘플로 모읍니다.</p>
+<p class="lead">stat은 이벤트 총량, record는 실행 위치·호출 스택을 봅니다.</p>
 <div class="flow"><div><b>대상 선택</b><span>프로세스 / 스레드</span></div><i>→</i><div><b>record</b><span>perf.data 저장</span></div><i>→</i><div><b>report</b><span>함수 · 호출 경로</span></div></div>
 <div class="split"><div><h3>이럴 때 시작합니다</h3><p>CPU 사용량이 높은 동작<br>반복 계산·복사·파싱의 후보 찾기</p></div><div><h3>처음 볼 세 가지</h3><p>대상과 재현 구간이 맞는가?<br>심볼·스택이 읽히는가?<br>어떤 경로의 비중이 큰가?</p></div></div>
 <div class="takeaway">큰 비중의 호출 경로는 추가 조사할 후보입니다.</div>''',
-'''simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. 프로파일링은 여러 실행 위치의 샘플을 모아 자원 사용이 어디에 집중됐는지 요약하는 작업입니다. 호출 스택은 현재 함수까지 어떤 함수들을 거쳐 왔는지 나타내는 경로입니다.
-stat은 이벤트 총량, record는 샘플 수집, report는 보고서라는 정도만 짚습니다. 오늘은 record와 report에 집중합니다. 높은 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">명령어</a>')
+'''발표 핵심 · 1분
+“stat은 측정 구간의 이벤트 총량을 요약하고, record는 어느 코드를 실행했는지 샘플로 남깁니다. 예를 들어 CPU 사이클이 얼마나 발생했는지는 stat, 어느 함수·호출 경로에 집중됐는지는 record로 봅니다. report는 record가 저장한 파일을 읽어 보여줍니다. 오늘은 record → report 흐름에 집중합니다.”
+
+stat과 record의 차이 · 질문 대응용 참고
+• stat: 대상이 실행되는 동안 선택한 이벤트의 카운터를 읽어 총량과 비율을 요약합니다. cpu-cycles(발생한 CPU 사이클 수), instructions(실행한 명령어 수), task-clock(CPU에서 실행한 시간) 등이 예입니다. 기본 동작으로는 실행 위치·호출 스택 샘플을 남기지 않으므로 어떤 함수에서 많이 발생했는지 알 수 없습니다.
+• record: 이벤트가 일정량 발생할 때 등의 조건으로 실행 위치(프로그램 카운터)와 시각 등을 샘플로 기록합니다. --call-graph fp를 추가하면 FP 방식의 호출 스택도 수집합니다. 결과를 perf.data 같은 프로파일 파일에 저장하고 report로 함수·호출 경로별 비중을 분석합니다. 모든 함수 호출을 기록하는 것은 아닙니다.
+• report: 저장된 record 결과를 읽는 명령이며 새로 측정하지 않습니다. stat의 화면 요약을 report에 넣어 함수별 보고서로 바꿀 수는 없습니다.
+
+stat 명령 예시
+simpleperf stat -p 1234 -e cpu-cycles --duration 10
+-p 1234는 대상 프로세스, -e cpu-cycles는 셀 이벤트, --duration 10은 10초의 측정 구간입니다. record도 같은 -p·-e·--duration 옵션을 사용할 수 있지만, stat은 총량을 세고 record는 실행 위치를 샘플링한다는 수집 목적이 다릅니다.
+교육용 예로 stat의 “CPU 사이클 10억 회”는 총량이고, record 보고서의 “parsePayload 비중 52%”는 선택 이벤트의 샘플 가중치가 그 함수에 얼마나 귀속됐는지를 나타냅니다. 두 숫자는 단위와 질문이 다릅니다. 실제 실행 결과가 아닙니다.
+stat을 먼저 실행해야 record를 쓸 수 있는 것은 아닙니다. 필요한 질문에 맞게 선택합니다.
+
+용어와 해석
+simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. 호출 스택은 현재 함수까지 어떤 함수들을 거쳐 왔는지 나타내는 경로입니다. 프로파일링은 카운터나 샘플로 자원 사용을 조사하는 작업입니다. 높은 함수 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다. 이벤트 지원·권한·카운터 공유와 샘플 유실 여부는 실제 환경에서 확인합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">stat / record / report</a>')
 
 add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 360, 450, '''
 <p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
