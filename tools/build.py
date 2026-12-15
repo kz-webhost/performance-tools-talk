@@ -127,7 +127,7 @@ add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 360, 450, '''
 simpleperf report -g -i perf.data''')+'''
 <div class="option-row" style="grid-template-columns:1fr 1.4fr 1.15fr 1.15fr 1.4fr;gap:20px"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>--call-graph fp</code><span>FP로 호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p><p><code>-o perf.data</code><span>수집 결과 저장</span></p><p><code>-g / -i perf.data</code><span>경로 표시 / 입력 파일</span></p></div>
 <div class="callout"><b>FP는 연결을 따라가고, DWARF는 복원 규칙을 읽습니다.</b><p>FP는 대체로 수집 부담이 작지만, 대상 코드에 프레임 포인터가 보존되어야 합니다.</p></div>
-<div class="takeaway">수집 중 문제를 재현하고, 스택 끊김·심볼 누락·샘플 유실을 확인합니다.</div>''',
+<div class="takeaway">수집하는 10초 동안 느린 동작을 재현한 뒤, report로 함수별 비중과 호출 경로를 확인합니다.</div>''',
 '''발표 핵심 · 1분 30초
 “PID 1234를 대상으로 10초 동안 재현하며 FP 방식으로 호출 스택을 수집합니다. -o로 저장한 perf.data를 report의 -i로 읽습니다. report -g는 이미 수집한 호출 경로를 보여주는 옵션이며 수집 방식을 바꾸지 않습니다. FP는 수집 부담이 작지만 코드에 프레임 포인터가 보존되어야 합니다.”
 옵션 5칸을 짚은 뒤 다음 장의 결과 해석으로 넘어갑니다. 아래 FP/DWARF와 환경 설명은 질문 대응용 참고입니다.
