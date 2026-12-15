@@ -309,18 +309,37 @@ body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adju
 <p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
 <pre><code>simpleperf record -p 1234 -g --duration 10 -o perf.data
 simpleperf report -i perf.data</code></pre>
-<div class="option-row"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>-g</code><span>호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p></div>
+<div class="option-row" style="grid-template-columns:repeat(5,1fr);gap:20px"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>-g</code><span>호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p><p><code>-o perf.data</code><span>수집 결과 저장</span></p><p><code>-i perf.data</code><span>보고서 입력 파일</span></p></div>
 <div class="callout"><b>수집 중에 문제 동작을 재현합니다.</b><p>루팅 여부, 앱의 debuggable/profileable 설정, 기기 정책에 따라 권한이 달라집니다.</p></div>
 <div class="takeaway">수집 성공 후에는 심볼 누락과 샘플 유실도 확인합니다.</div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">record / report / 권한</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>07 / 23</span></footer>
-      <aside class="speaker-notes">명령은 Android 기기의 셸에서 실행하는 예시입니다. 권한이 있는 대상과 쓰기 가능한 작업 디렉터리가 필요합니다. -g는 DWARF 기반 호출 스택 수집입니다. 호출 스택 옵션과 사용 가능한 이벤트는 기기에서 확인합니다. 비루팅 일반 앱 프로파일링은 앱 설정과 --app 또는 app_profiler.py 흐름을 따릅니다. 이 명령이 모든 기기에서 그대로 실행된다고 설명하지 않습니다. 발표 환경은 macOS이며 실제 Android에서 실행 검증한 명령 결과를 보여주는 슬라이드가 아닙니다.</aside></section><section class="slide tool-slide sp-slide" id="slide-8" aria-label="8. simpleperf: 비중을 읽고 경로를 좁히기" data-title="simpleperf: 비중을 읽고 경로를 좁히기" data-section="simpleperf" data-start="450" data-end="540">
+      <aside class="speaker-notes">명령의 흐름
+record로 수집한 뒤 report가 그 파일을 읽어 보고서를 만듭니다. report는 새로 수집하는 명령이 아닙니다.
+
+옵션 설명
+• -p 1234: 수집 대상 프로세스의 PID를 지정합니다. 1234는 실제 값으로 바꿉니다.
+• -g: 호출 스택을 함께 수집합니다. 이 예시는 DWARF 방식으로, 스택 정보와 실행 파일 정보를 이용해 호출 경로를 복원합니다.
+• --duration 10: 수집 시간을 초 단위로 지정합니다. 수집 중 10초 안에 문제 동작을 재현합니다.
+• record의 -o perf.data: 수집 결과를 쓸 출력 파일입니다. 텍스트 보고서가 아니라 프로파일 데이터 파일입니다.
+• report의 -i perf.data: 읽어 분석할 입력 파일을 지정합니다. 바로 위 record가 저장한 파일을 읽습니다.
+• 이 예제에서 -o와 -i를 생략하면 둘 다 현재 작업 디렉터리의 perf.data를 기본으로 사용합니다. 파일명을 바꾸었다면 두 명령에서 같은 경로를 지정해야 합니다.
+
+실행 환경
+Android 기기 셸 예시입니다. 대상에 대한 권한과 쓰기 가능한 작업 디렉터리가 필요합니다. 호출 스택과 이벤트 지원은 기기에서 확인합니다. 비루팅 앱은 debuggable/profileable 설정과 --app(앱 패키지명으로 대상 지정) 또는 app_profiler.py(앱 수집을 돕는 스크립트) 흐름을 따릅니다. 이 자료는 macOS에서 제작했으며 실제 Android 수집 결과가 아닙니다.</aside></section><section class="slide tool-slide sp-slide" id="slide-8" aria-label="8. simpleperf: 비중을 읽고 경로를 좁히기" data-title="simpleperf: 비중을 읽고 경로를 좁히기" data-section="simpleperf" data-start="450" data-end="540">
       <header class="slide-header"><span>simpleperf</span><span>07:30–09:00</span></header><h2 class="slide-title">simpleperf: 비중을 읽고 경로를 좁히기</h2>
       <div class="slide-body">
 <div class="split result-split"><div><p class="example-tag">교육용 수치 · 실제 측정 결과 아님</p><h3>자기 함수에 귀속된 비중</h3><div class="bar-chart"><div><span>parsePayload</span><i style="--w:52%"></i><b>52%</b></div><div><span>copyBuffer</span><i style="--w:28%"></i><b>28%</b></div><div><span>그 외</span><i style="--w:20%"></i><b>20%</b></div></div></div>
 <div><h3>호출 경로와 함께 보기</h3><div class="call-tree">handleRequest<br>　└ decodeMessage<br>　　 └ <strong>parsePayload</strong></div><p>왜 자주 호출되는가?<br>입력 크기·중복 작업과 관련 있는가?</p></div></div>
 <div class="callout"><b>52% ≠ 한 번 호출에 52ms</b><p>선택한 이벤트의 샘플 가중치 비중입니다. 자식 포함 비중과 자기 함수 비중도 구분합니다.</p></div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">report와 샘플</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>08 / 23</span></footer>
-      <aside class="speaker-notes">수치는 이해를 돕기 위해 만든 값이며 원시 simpleperf 출력이 아닙니다. report의 비중은 이벤트 period를 반영할 수 있으므로 단순 표본 개수 비율이라고만 설명하지 않습니다. 기본 cpu-cycles를 썼다면 CPU 시간과 완전히 동일한 단위라고 단정하지 않습니다. 자식 포함 비중은 여러 함수에서 중복될 수 있으므로 더해서 100%라고 계산하면 안 됩니다. 여기의 막대는 자기 함수 기준의 교육용 분포입니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-9" aria-label="9. ftrace: 커널에서 일어난 순서를 보기" data-title="ftrace: 커널에서 일어난 순서를 보기" data-section="ftrace" data-start="540" data-end="600">
+      <aside class="speaker-notes">수치는 이해를 돕기 위해 만든 값이며 원시 simpleperf 출력이 아닙니다. 여기의 막대는 자기 함수 기준의 교육용 분포입니다.
+
+결과 용어
+• 자기 함수 비중(Self): 샘플의 실행 위치가 해당 함수 자체에 있는 비중입니다.
+• 자식 포함 비중(Children): 그 함수가 호출한 하위 경로까지 포함한 비중입니다. 같은 샘플이 상위와 하위 함수에 함께 귀속될 수 있어 여러 행을 더해 100%라고 계산하면 안 됩니다.
+• 호출 스택: 해당 실행 위치까지 어떤 함수를 거쳐 왔는지 나타내는 경로입니다. 위 도해에서는 handleRequest → decodeMessage → parsePayload입니다.
+• 이벤트 period: 한 샘플이 대표하는 이벤트 발생량으로, 보고서 비중을 계산할 때 가중치로 쓰일 수 있습니다. 단순 샘플 개수의 비율과 항상 같지는 않습니다.
+• 기본 cpu-cycles는 CPU 사이클을 관측하는 이벤트이므로 비중을 개별 호출의 밀리초나 전체 응답 시간으로 바로 바꿀 수 없습니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-9" aria-label="9. ftrace: 커널에서 일어난 순서를 보기" data-title="ftrace: 커널에서 일어난 순서를 보기" data-section="ftrace" data-start="540" data-end="600">
       <header class="slide-header"><span>ftrace</span><span>09:00–10:00</span></header><h2 class="slide-title">ftrace: 커널에서 일어난 순서를 보기</h2>
       <div class="slide-body">
 <p class="lead">커널 추적 프레임워크. 오늘은 스케줄링 이벤트부터 봅니다.</p>
@@ -328,7 +347,17 @@ simpleperf report -i perf.data</code></pre>
 <div class="flow compact"><div><b>관측 범위</b><span>이벤트 / 필터</span></div><i>→</i><div><b>수집</b><span>tracefs 버퍼</span></div><i>→</i><div><b>시간순 해석</b><span>시각 / CPU / TID</span></div></div>
 <div class="takeaway">“무엇이 느렸나?”를 실행·대기 구간으로 나눠봅니다.</div></div><div class="slide-source">출처: <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://docs.kernel.org/trace/events.html">이벤트 추적</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>09 / 23</span></footer>
-      <aside class="speaker-notes">이름은 function tracer지만 ftrace는 함수 추적만을 뜻하지 않습니다. 커널에 준비된 이벤트를 추적할 수 있습니다. tracefs가 제어와 결과 인터페이스이며 일반적으로 /sys/kernel/tracing에서 접근합니다. 함수 추적과 이벤트 추적은 다른 설정이라는 점만 짚고 오늘의 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-10" aria-label="10. ftrace: 켜기 전에 범위를 제한하기" data-title="ftrace: 켜기 전에 범위를 제한하기" data-section="ftrace" data-start="600" data-end="690">
+      <aside class="speaker-notes">이름은 function tracer지만 ftrace는 함수 추적만을 뜻하지 않습니다. 커널에 준비된 이벤트도 추적할 수 있습니다.
+
+화면의 용어
+• sched_switch: 한 스레드에서 다른 스레드로 CPU 실행을 전환하는 이벤트입니다.
+• sched_wakeup: 스레드를 실행 가능한 상태로 깨우는 이벤트입니다. 깨워졌다고 즉시 CPU를 받는 것은 아닙니다.
+• function: 선택한 커널 함수의 진입을 추적합니다.
+• function_graph: 커널 함수의 진입과 복귀를 추적해 중첩 호출 흐름과 소요 시간을 봅니다.
+• tracefs: 설정과 결과를 파일처럼 읽고 쓰는 인터페이스입니다. 일반적으로 /sys/kernel/tracing에서 접근합니다.
+• TID: 개별 스레드의 식별자입니다. 프로세스 전체를 나타내는 PID와 구분합니다.
+
+함수 추적과 이벤트 추적은 다른 설정이며 오늘의 명령 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-10" aria-label="10. ftrace: 켜기 전에 범위를 제한하기" data-title="ftrace: 켜기 전에 범위를 제한하기" data-section="ftrace" data-start="600" data-end="690">
       <header class="slide-header"><span>ftrace</span><span>10:00–11:30</span></header><h2 class="slide-title">ftrace: 켜기 전에 범위를 제한하기</h2>
       <div class="slide-body">
 <p class="support">Linux root 셸 예시 · tracefs 마운트 필요 · 1234는 대상 <b>TID</b> · 새 인스턴스 이름 사용</p>
@@ -347,7 +376,21 @@ cd ../..
 rmdir instances/talk-demo</code></pre></div></div>
 <div class="takeaway">이 예제는 전환 이벤트만 기록합니다. wakeup 시점은 다음 도해의 가정입니다.</div></div><div class="slide-source">출처: <a href="https://docs.kernel.org/trace/events.html">이벤트 필터</a> · <a href="https://docs.kernel.org/trace/ftrace.html">인스턴스 / tracing_on</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>10 / 23</span></footer>
-      <aside class="speaker-notes">root 셸에서 동작하는 교육용 예제입니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다. filter의 prev_pid와 next_pid는 전환되는 스레드 ID입니다. 이벤트가 발생한 문맥의 common_pid만 필터링하면 원하는 전환의 한쪽을 놓칠 수 있습니다. tracing_on=0은 기록을 멈추는 설정이므로 이벤트 enable도 해제하고 인스턴스를 정리합니다. 셸 중간 명령이 실패하면 그대로 계속 진행하지 말고 지원 여부와 권한을 확인합니다. 실제 Linux에서 실행한 결과는 아닙니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-11" aria-label="11. ftrace: 기다린 시간을 더 나눠보기" data-title="ftrace: 기다린 시간을 더 나눠보기" data-section="ftrace" data-start="690" data-end="780">
+      <aside class="speaker-notes">Linux root 셸에서 사용하는 교육용 예제이며 실제 실행 결과가 아닙니다. 기존 talk-demo 인스턴스가 있으면 다른 새 이름을 사용합니다.
+
+셸 표기
+• cd는 작업 디렉터리를 바꾸고, mkdir는 추적 인스턴스를 만들며, 마지막 rmdir는 이 인스턴스를 제거합니다. cd ../..는 두 단계 위인 /sys/kernel/tracing으로 돌아갑니다.
+• echo 값 &gt; 파일은 값을 제어 파일에 쓰는 명령입니다. &gt;는 셸의 출력 리디렉션이고, cat trace는 결과를 읽어 화면에 출력합니다.
+• 줄 끝의 역슬래시는 긴 명령을 다음 줄로 이어 쓰는 표기입니다. 따옴표는 필터 전체를 하나의 문자열로 전달합니다.
+
+설정과 정리
+• instances/talk-demo: 전역 추적 설정과 구분한 별도 버퍼·설정 공간입니다.
+• tracing_on의 1/0: 이 인스턴스 버퍼에 기록 시작/중지. 0만 써서는 이벤트 계측까지 해제되지 않습니다.
+• events/sched/sched_switch/filter: 이 이벤트에 적용할 필터입니다. prev_pid는 실행에서 내려오는 스레드, next_pid는 새로 실행되는 스레드의 TID입니다.
+• ==는 같은 값인지 비교하고 ||는 둘 중 하나라도 참이면 선택한다는 뜻입니다. 1234가 전환의 어느 쪽에 있든 기록합니다. common_pid만 필터링하면 원하는 전환의 한쪽을 놓칠 수 있습니다.
+• enable의 1/0: 해당 이벤트의 활성화/해제입니다. 수집 후 0을 써 계측을 해제하고 인스턴스를 정리합니다.
+• sleep 3은 수집 셸이 3초 기다리는 동안 다른 터미널에서 재현할 시간을 줍니다. 대상 스레드를 3초 재우는 명령이 아닙니다.
+중간 명령이 실패하면 지원 여부와 권한을 확인한 후 진행합니다.</aside></section><section class="slide tool-slide ft-slide" id="slide-11" aria-label="11. ftrace: 기다린 시간을 더 나눠보기" data-title="ftrace: 기다린 시간을 더 나눠보기" data-section="ftrace" data-start="690" data-end="780">
       <header class="slide-header"><span>ftrace</span><span>11:30–13:00</span></header><h2 class="slide-title">ftrace: 기다린 시간을 더 나눠보기</h2>
       <div class="slide-body">
 <p class="example-tag">교육용 타임라인 · 같은 스레드, 비교 가능한 시계를 가정</p>
@@ -363,7 +406,17 @@ rmdir instances/talk-demo</code></pre></div></div>
 <div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
 <div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/language">언어와 프로브</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>12 / 23</span></footer>
-      <aside class="speaker-notes">bpftrace는 고수준 언어로 관측 로직을 작성하고 eBPF 프로그램으로 실행하는 도구입니다. 내부 컴파일 과정은 오늘 범위에서 제외합니다. tracepoint는 이벤트 이름과 필드의 실제 지원 여부를 확인해야 하며, 동적 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다. kprobe와 uprobe의 모든 차이를 설명하기보다 관측 위치가 다르다는 정도만 전달합니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-13" aria-label="13. bpftrace: 특정 프로세스의 read 진입 세기" data-title="bpftrace: 특정 프로세스의 read 진입 세기" data-section="bpftrace" data-start="840" data-end="930">
+      <aside class="speaker-notes">bpftrace는 관측 로직을 고수준 언어로 작성하고 eBPF 프로그램으로 실행하는 도구입니다. eBPF는 커널이 검증한 프로그램을 특정 지점에서 실행하는 기반 기술이며, 내부 컴파일 과정은 오늘 범위에서 제외합니다.
+
+프로브 이름 읽기
+• tracepoint: 커널에 미리 정의된 이벤트 지점입니다. 뒤에 범주와 이벤트 이름을 붙입니다.
+• kprobe / kretprobe: 커널 함수의 진입 / 복귀를 관측합니다.
+• uprobe / uretprobe: 사용자 공간 프로그램이나 라이브러리 함수의 진입 / 복귀를 관측합니다.
+• ret는 return, 즉 함수에서 돌아오는 시점을 뜻합니다.
+
+문법 읽기
+/pid == 1234/의 슬래시는 선택 조건을 감싸고 ==는 같은 값인지 비교합니다. 중괄호는 수행할 액션을 감쌉니다. @n은 이름 붙인 맵이고 count()로 조건을 통과한 이벤트 횟수를 집계합니다.
+tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-13" aria-label="13. bpftrace: 특정 프로세스의 read 진입 세기" data-title="bpftrace: 특정 프로세스의 read 진입 세기" data-section="bpftrace" data-start="840" data-end="930">
       <header class="slide-header"><span>bpftrace</span><span>14:00–15:30</span></header><h2 class="slide-title">bpftrace: 특정 프로세스의 read 진입 세기</h2>
       <div class="slide-body">
 <div class="split code-split"><div><h3>지원부터 확인</h3><pre><code>sudo bpftrace --info
@@ -377,7 +430,18 @@ sudo bpftrace -l \
 # 다른 터미널에서 문제를 재현하고 Ctrl+C로 종료</code></pre>
 <div class="takeaway">프로세스로 범위를 좁히고, 스레드별 read 호출 진입 횟수를 집계합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/cli">--info / -l / 종료</a> · <a href="https://bpftrace.org/docs/release_024/stdlib">pid / tid / count</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>13 / 23</span></footer>
-      <aside class="speaker-notes">이벤트가 목록에 나오는지 먼저 확인합니다. pid는 프로세스 ID, tid는 스레드 ID입니다. PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. @reads는 맵이며 count()를 사용합니다. Ctrl+C로 정상 종료하면 맵이 출력됩니다. 프로세스 이름으로 필터링할 수도 있지만 이름은 중복되거나 길이 제한이 있어 이 예시는 PID를 사용합니다. read-count.bt 파일은 부록 링크에서 내려받을 수 있습니다. 실제 Linux 실행 검증 결과는 아닙니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-14" aria-label="14. bpftrace: 집계가 답하는 질문을 확인하기" data-title="bpftrace: 집계가 답하는 질문을 확인하기" data-section="bpftrace" data-start="930" data-end="1020">
+      <aside class="speaker-notes">명령어와 옵션
+• sudo: 이어지는 명령을 관리자 권한으로 실행하는 셸 도구입니다. 권한과 커널 정책을 확인한 실습 환경을 전제로 합니다.
+• --info: 현재 커널과 bpftrace 빌드가 지원하는 기능 정보를 출력합니다.
+• -l &#x27;tracepoint:syscalls:sys_enter_read&#x27;: 지정한 이름·패턴에 맞는 사용 가능한 프로브를 나열합니다. 이 명령 자체가 read 호출을 수집하는 것은 아닙니다. 작은따옴표는 프로브 문자열을 그대로 전달하며, 줄 끝 역슬래시는 다음 줄로 명령을 이어 씁니다.
+• bpftrace read-count.bt: read-count.bt에 저장한 관측 프로그램을 읽어 실행합니다. 파일명은 옵션이 아니라 실행할 스크립트의 경로입니다.
+
+코드 읽기
+• tracepoint:syscalls:sys_enter_read는 tracepoint 종류, syscalls 범주, read 진입 이벤트의 조합입니다. 목록에 실제로 있는지 확인합니다.
+• /pid == 1234/는 해당 프로세스의 이벤트만 통과시키는 조건입니다. pid는 프로세스 ID, tid는 스레드 ID입니다.
+• 중괄호 안은 조건이 맞는 이벤트마다 수행할 액션입니다. @reads는 이름 붙인 맵, [tid]는 스레드별 키, count()는 이벤트 횟수 집계입니다. 세미콜론은 문장을 끝냅니다.
+• PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. 종료는 Ctrl+C이며 기본 동작으로 채워진 맵이 출력됩니다.
+프로세스 이름은 중복되거나 길이 제한이 있어 이 예시는 PID를 사용합니다. 예제 파일은 부록에서 내려받을 수 있습니다. 실제 Linux 실행 검증 결과는 아닙니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-14" aria-label="14. bpftrace: 집계가 답하는 질문을 확인하기" data-title="bpftrace: 집계가 답하는 질문을 확인하기" data-section="bpftrace" data-start="930" data-end="1020">
       <header class="slide-header"><span>bpftrace</span><span>15:30–17:00</span></header><h2 class="slide-title">bpftrace: 집계가 답하는 질문을 확인하기</h2>
       <div class="slide-body">
 <div class="split"><div><p class="example-tag">교육용 출력 예시</p><pre><code>@reads[1234]: 90
@@ -385,7 +449,15 @@ sudo bpftrace -l \
 <div class="measure-menu"><span><code>count()</code> 횟수</span><span><code>sum(값)</code> 합계</span><span><code>hist(값)</code> 분포</span></div>
 <div class="takeaway">성공 여부·바이트는 반환값을, 지연은 진입과 복귀의 연결을 추가합니다.</div></div><div class="slide-source">출처: <a href="https://bpftrace.org/docs/release_024/stdlib">집계 함수</a> · <a href="https://bpftrace.org/docs/release_024/language">tracepoint</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>14 / 23</span></footer>
-      <aside class="speaker-notes">이 출력은 스크립트를 실제로 실행해서 얻은 값이 아니라 교육용 가정입니다. 호출 진입은 요청을 관측한 것이므로 성공이나 처리량이 아닙니다. 반환 바이트는 sys_exit_read의 반환값을 확인하고 음수 오류를 구분해야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리가 필요하고 평균뿐 아니라 히스토그램으로 긴 꼬리를 확인할 수 있다는 정도로 설명합니다.</aside></section><section class="slide placeholder" id="slide-15" aria-label="15. 웹페이지 소개: 어떤 작업이 쉬워지나요?" data-title="웹페이지 소개: 어떤 작업이 쉬워지나요?" data-section="웹 시연 · 작성 예정" data-start="1020" data-end="1080">
+      <aside class="speaker-notes">이 출력은 스크립트의 실제 실행 결과가 아니라 교육용 가정입니다. @reads[1234]: 90은 키 TID 1234에 90회가 집계됐다는 뜻이며, 1240도 같은 PID에 속한 다른 스레드라고 가정합니다.
+
+집계 함수
+• count(): 조건을 통과한 이벤트의 발생 횟수입니다.
+• sum(값): 이벤트마다 전달한 값을 더합니다. 반환 바이트를 더하려면 음수 오류와 0바이트 반환을 구분해야 합니다.
+• hist(값): 값을 구간별로 묶어 빈도를 표시하는 로그 스케일 히스토그램입니다. 지연처럼 대부분 짧지만 일부 긴 값이 있는 분포를 보기 좋습니다. 값의 단위가 자동으로 시간이 되는 것은 아니므로, 입력을 ns에서 μs로 바꿨다면 그 단위를 명시합니다.
+
+질문에 맞는 이벤트
+호출 진입은 요청을 관측한 것이므로 성공이나 처리량을 알려주지 않습니다. 반환 바이트는 sys_exit_read의 반환값을 봐야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리도 필요합니다. 진입-복귀의 경과 시간은 그 사이 대기가 포함될 수 있으므로 CPU 실행 시간과 구분합니다.</aside></section><section class="slide placeholder" id="slide-15" aria-label="15. 웹페이지 소개: 어떤 작업이 쉬워지나요?" data-title="웹페이지 소개: 어떤 작업이 쉬워지나요?" data-section="웹 시연 · 작성 예정" data-start="1020" data-end="1080">
       <header class="slide-header"><span>웹 시연 · 작성 예정</span><span>17:00–18:00</span></header><h2 class="slide-title">웹페이지 소개: 어떤 작업이 쉬워지나요?</h2>
       <div class="slide-body">
 <div class="author-guide"><b>작성 가이드</b><span>실제 웹페이지 이름·접속 주소와 대표 화면을 넣고, 줄어드는 작업을 한 문장으로 설명하세요.</span></div>
@@ -459,7 +531,14 @@ sudo bpftrace -l \
 <tr><td class="bt">bpftrace</td><td><code>--info</code> · <code>-l</code> · <code>-lv</code><br>권한 · 프로브와 타입</td><td>대상 PID · 조건 · 이벤트 발생<br>지원 기능 · 맵·출력 유실</td></tr></tbody></table>
 <div class="callout"><b>예제 명령은 환경에 맞춰 확인해야 합니다.</b><p>이 자료는 macOS에서 제작했습니다. Linux/Android 실제 수집 결과로 표시한 예시는 없습니다.</p></div></div><div class="slide-source">출처: <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">simpleperf</a> · <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://bpftrace.org/docs/release_024/cli">bpftrace</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>22 / 23</span></footer>
-      <aside class="speaker-notes">이 표는 배포 전 확인이나 질문 대응용입니다. simpleperf는 앱과 기기 정책, ftrace와 bpftrace는 커널 설정과 권한에 영향을 받습니다. 모든 기기에서 루트만 있으면 된다고 설명하지 않습니다. 공식 문서와 실제 지원 출력이 우선합니다. 본문 수치와 도해는 모두 교육용입니다.</aside></section><section class="slide " id="slide-23" aria-label="23. 부록: 더 읽기와 예제" data-title="부록: 더 읽기와 예제" data-section="부록 · 시간 외" data-start="" data-end="">
+      <aside class="speaker-notes">이 표는 실행 전 확인이나 질문 대응용입니다. simpleperf는 앱과 기기 정책, ftrace와 bpftrace는 커널 설정과 권한에 영향을 받습니다.
+
+bpftrace 확인 옵션
+• --info: 커널과 bpftrace 빌드의 기능 지원 정보를 표시합니다.
+• -l &#x27;프로브 패턴&#x27;: 사용 가능한 프로브 이름을 찾습니다.
+• -lv &#x27;프로브 패턴&#x27;: -l(목록)과 -v(상세 출력)를 함께 써 프로브의 인자와 타입 등 추가 정보를 확인합니다. 예: sudo bpftrace -lv &#x27;tracepoint:syscalls:sys_enter_read&#x27;.
+
+심볼은 함수 이름 같은 식별 정보이며, 누락되면 주소만 보일 수 있습니다. 스택 복원은 샘플 시점의 호출 경로를 재구성하는 작업입니다. 유실은 수집·출력 과정에서 기록을 놓친 것으로, 이벤트가 없었다는 뜻과 구분합니다. 공식 문서와 실제 지원 출력이 우선하며 본문 수치와 도해는 모두 교육용입니다.</aside></section><section class="slide " id="slide-23" aria-label="23. 부록: 더 읽기와 예제" data-title="부록: 더 읽기와 예제" data-section="부록 · 시간 외" data-start="" data-end="">
       <header class="slide-header"><span>부록 · 시간 외</span><span>부록</span></header><h2 class="slide-title">부록: 더 읽기와 예제</h2>
       <div class="slide-body">
 <div class="source-list"><div><h3>simpleperf</h3><a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md" target="_blank" rel="noreferrer">AOSP 명령어와 결과 해석</a><a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/android_application_profiling.md" target="_blank" rel="noreferrer">Android 앱 프로파일링</a></div>
