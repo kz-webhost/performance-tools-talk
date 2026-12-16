@@ -218,7 +218,7 @@ add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 690, 780, '''
 실제 분석은 동일 TID·시계 기준·CPU 이동·유실·수집 구간 경계를 확인합니다. function_graph의 진입-복귀 시간도 스케줄링 시간 포함 옵션 등에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
 
 add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840, '''
-<p class="lead">관측 지점 · 조건 · 액션을 조합합니다.</p>
+<p class="lead">BPF는 원래 <strong lang="en">Berkeley Packet Filter</strong>의 약자이고, trace는 ‘추적’을 뜻합니다.</p>
 <div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
 <div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
 <div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div>''',
@@ -230,7 +230,7 @@ add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840
 
 문법 읽기
 /pid == 1234/의 슬래시는 선택 조건을 감싸고 ==는 같은 값인지 비교합니다. 중괄호는 수행할 액션을 감쌉니다. @n은 이름 붙인 맵이고 count()로 조건을 통과한 이벤트 횟수를 집계합니다.
-tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다.''', 'tool-slide bt-slide', f'<a href="{BT}">언어와 프로브</a>')
+tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다.''', 'tool-slide bt-slide', f'<a href="https://www.rfc-editor.org/rfc/rfc9669.html#section-1">BPF 이름의 유래</a> · <a href="{BT}">언어와 프로브</a>')
 
 add('bpftrace: 특정 프로세스의 read 진입 세기', 'bpftrace', 840, 930, '''
 <div class="split code-split"><div><h3>지원부터 확인</h3>'''+code('''sudo bpftrace --info
