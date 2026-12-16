@@ -86,7 +86,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
     </header>
     <nav aria-labelledby="toc-title">
       <h2 id="toc-title">슬라이드 목차</h2>
-      <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> Vibe Tracing</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-8"><span>08</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-9"><span>09</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-10"><span>10</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-11"><span>11</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-12"><span>12</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-13"><span>13</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-14"><span>14</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연</h3><ul><li><a href="#slide-15"><span>15</span> 시연</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-16"><span>16</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-17"><span>17</span> 어떤 문제에 써보고 싶으신가요?</a></li><li><a href="#slide-18"><span>18</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-19"><span>19</span> 부록: 더 읽기와 예제</a></li></ul></section>
+      <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> Vibe Tracing</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-8"><span>08</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-9"><span>09</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-10"><span>10</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-11"><span>11</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-12"><span>12</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-13"><span>13</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-14"><span>14</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연</h3><ul><li><a href="#slide-15"><span>15</span> 시연</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-16"><span>16</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-17"><span>17</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-18"><span>18</span> 부록: 더 읽기와 예제</a></li></ul></section>
     </nav>
     <main id="contents" aria-label="페이지별 해설">
       <article id="slide-1" aria-labelledby="heading-1">
@@ -111,7 +111,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   <p>목차의 각 칸을 누르면 해당 구간으로 이동합니다. 흐름을 다시 설명할 때는 아래의 세 동작을 연결합니다. 질문으로 도구를 고르고, 필요한 범위만 실행하고, 결과가 답할 수 있는 범위까지 읽습니다.</p>
   
   <details><summary>발표를 듣고 바로 해볼 수 있는 일은 무엇인가요?</summary><p>재현할 동작 하나를 정하고, 알고 싶은 내용을 질문 하나로 적은 뒤, 대상과 구간을 좁혀 첫 수집을 해볼 수 있습니다.</p></details>
-  <div class="script"><h3>발표 대본</h3><p>먼저 질문에 맞는 도구를 고르는 기준부터 살펴보겠습니다. 세 도구는 simpleperf, ftrace, bpftrace 순서로 기본 사용법과 결과를 읽는 방법을 보겠습니다. 이어서 웹페이지를 사용하는 흐름을 보여드리고, 마지막에 질의응답을 하겠습니다.</p></div>
+  <div class="script"><h3>발표 대본</h3><p>먼저 질문에 맞는 도구를 고르는 기준부터 살펴보겠습니다. 세 도구는 simpleperf, ftrace, bpftrace 순서로 기본 사용법과 결과를 읽는 방법을 보겠습니다. 이어서 웹페이지를 사용하는 흐름을 시연하고, 첫 측정을 어떻게 시작할지 정리하겠습니다.</p></div>
   
 </article><article id="slide-4" aria-labelledby="heading-4">
   <header class="article-header"><h2 id="heading-4"><span class="page-number">04</span> 질문으로 고르는 도구</h2>
@@ -244,24 +244,16 @@ sudo bpftrace -l \
   <div class="script"><h3>발표 대본</h3><p>CPU 사용이 집중된 경로, 실행과 대기의 순서, 조건에 맞는 이벤트 집계는 서로 다른 질문입니다. 실제 문제에서도 질문 하나부터 정하고 대상과 구간을 좁혀 짧게 수집해 보세요. 결과를 읽은 뒤 남은 질문이 있으면 그때 필요한 데이터를 더 모으면 됩니다.</p></div>
   
 </article><article id="slide-17" aria-labelledby="heading-17">
-  <header class="article-header"><h2 id="heading-17"><span class="page-number">17</span> 어떤 문제에 써보고 싶으신가요?</h2>
+  <header class="article-header"><h2 id="heading-17"><span class="page-number">17</span> 부록: 실행 전에 확인할 것</h2>
   <a href="index.html#slide-17">슬라이드 보기</a></header>
-  <p>질문을 받으면 느린 동작과 재현 조건부터 확인하세요. 첫 관측 질문을 함께 만들고, 적합한 도구와 결과에서 볼 지점을 하나씩 답하면 다른 청중도 따라가기 쉽습니다.</p>
-  
-  <details><summary>셋 중 하나만 익힌다면 어떤 도구가 좋나요?</summary><p>주로 분석하는 문제에 따라 답합니다. Android CPU 핫스팟을 자주 보면 simpleperf, 스레드 전환과 대기를 자주 보면 ftrace, 이벤트 조건별 맞춤 집계가 잦으면 bpftrace부터 시작할 수 있습니다.</p></details>
-  <div class="script"><h3>발표 대본</h3><p>여기까지입니다. 지금 겪고 있는 성능 문제 중 이 도구들을 써보고 싶은 사례가 있으신가요? 어떤 동작이 느린지 말씀해 주시면, 어떤 데이터부터 모으면 좋을지 함께 생각해 보겠습니다.</p></div>
-  
-</article><article id="slide-18" aria-labelledby="heading-18">
-  <header class="article-header"><h2 id="heading-18"><span class="page-number">18</span> 부록: 실행 전에 확인할 것</h2>
-  <a href="index.html#slide-18">슬라이드 보기</a></header>
   <p>입력 조건, 수집 가능 여부, 데이터 손실, 결과 해석 순으로 확인하면 원인을 좁히기 쉽습니다. 예를 들어 bpftrace에서 출력이 비면 프로브 지원 여부를 본 다음, 대상 PID의 동작이 실제 수집 구간에 발생했는지 확인합니다.</p>
   <details><summary>명령과 개념 더 보기</summary><p>bpftrace 확인 옵션</p><ul><li>--info: 커널과 bpftrace 빌드의 기능 지원 정보를 표시합니다.</li><li>-l &#x27;프로브 패턴&#x27;: 사용 가능한 프로브 이름을 찾습니다.</li><li>-lv &#x27;프로브 패턴&#x27;: -l(목록)과 -v(상세 출력)를 함께 써 프로브의 인자와 타입 등 추가 정보를 확인합니다. 예: sudo bpftrace -lv &#x27;tracepoint:syscalls:sys_enter_read&#x27;.</li></ul><p>심볼은 함수 이름 같은 식별 정보이며, 누락되면 주소만 보일 수 있습니다. 스택 복원은 샘플 시점의 호출 경로를 재구성하는 작업입니다. 유실은 수집·출력 과정에서 기록을 놓친 것으로, 이벤트가 없었다는 뜻과 구분합니다. 공식 문서와 실제 지원 출력이 우선하며 본문 수치와 도해는 모두 교육용입니다.</p></details>
   <details><summary>bpftrace에서 -l은 결과가 나오지만 맵이 비어 있으면요?</summary><p>관측 지점이 있다는 것까지 확인된 상태입니다. 프로브가 실제로 붙었는지, 대상 PID와 필터 조건이 맞는지, 대상 동작이 수집 중에 발생했는지 확인합니다.</p></details>
   <div class="script"><h3>발표 대본</h3><p>결과가 비어 있으면 먼저 대상과 재현 구간을 확인합니다. simpleperf는 샘플과 심볼, ftrace는 이벤트 활성화와 필터, bpftrace는 프로브 지원과 조건을 봅니다. 도구마다 확인할 지점을 이 표에 정리했습니다.</p></div>
   <p class="sources">참고 자료　<a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md">simpleperf</a> · <a href="https://docs.kernel.org/trace/ftrace.html">ftrace</a> · <a href="https://bpftrace.org/docs/release_024/cli">bpftrace</a></p>
-</article><article id="slide-19" aria-labelledby="heading-19">
-  <header class="article-header"><h2 id="heading-19"><span class="page-number">19</span> 부록: 더 읽기와 예제</h2>
-  <a href="index.html#slide-19">슬라이드 보기</a></header>
+</article><article id="slide-18" aria-labelledby="heading-18">
+  <header class="article-header"><h2 id="heading-18"><span class="page-number">18</span> 부록: 더 읽기와 예제</h2>
+  <a href="index.html#slide-18">슬라이드 보기</a></header>
   <p>옵션별 동작을 확인할 때는 AOSP simpleperf 명령어 문서를, tracefs와 이벤트 필드를 확인할 때는 Linux 커널 문서를, 프로브와 집계 문법을 더 볼 때는 bpftrace 0.24 언어 및 표준 라이브러리 문서를 사용합니다.</p>
   
   <details><summary>예제를 그대로 실행하기 전에 무엇을 확인하나요?</summary><p>예제의 PID나 TID를 실제 값으로 바꾸고, 해당 기기의 도구 버전, 권한, 이벤트와 호출 스택 지원을 확인합니다. 예제 스크립트는 슬라이드에서 설명한 read 진입 횟수를 집계합니다.</p></details>

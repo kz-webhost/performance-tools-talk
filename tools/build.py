@@ -54,7 +54,6 @@ add('목차', '발표 흐름', 120, 180, '''
  <a href="#slide-12" class="bt" style="--part:4"><b>bpftrace</b></a>
  <a href="#slide-15" style="--part:8"><b>시연</b></a>
  <a href="#slide-16" style="--part:2"><b>정리</b></a>
- <a href="#slide-17" style="--part:3"><b>질문</b></a>
 </div>
 <div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
 <div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
@@ -272,11 +271,6 @@ add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1560, 1620, ''
 <div class="takeaway">질문 하나 → 짧은 수집 → 결과 확인 → 다음 질문</div>
 <p class="support">비교할 때는 같은 대상·부하·구간을 사용하고, 수집 설정과 유실 여부를 남깁니다.</p>''',
 '')
-
-add('어떤 문제에 써보고 싶으신가요?', '질의응답', 1620, 1800, '''
-<div class="qa"><p class="qa-mark">?</p><div><p class="lead">지금 겪는 증상에서 시작해봅시다.</p><h2>무엇이 느린가요?<br>어떤 증거가 필요할까요?</h2><p>도구 선택 · 적용 환경 · 결과 해석</p></div></div>
-<p class="support">환경과 출처는 뒤의 부록에 정리했습니다.</p>''',
-'', 'qa-slide')
 
 add('부록: 실행 전에 확인할 것', '부록 · 시간 외', None, None, '''
 <table class="env-table"><thead><tr><th>도구</th><th>먼저 확인</th><th>결과가 안 보일 때</th></tr></thead><tbody>

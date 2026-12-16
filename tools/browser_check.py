@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.keyboard.press('ArrowRight'); assert page.locator('.slide.active').get_attribute('id')=='slide-2'
     page.keyboard.press('Space'); assert page.locator('.slide.active').get_attribute('id')=='slide-3'
     page.keyboard.press('n'); assert page.locator('#notes-panel').is_visible()
-    assert '질의응답' in page.locator('#notes-copy').inner_text()
+    assert '첫 측정을 어떻게 시작할지 정리하겠습니다.' in page.locator('#notes-copy').inner_text()
     page.screenshot(path=str(OUT/'notes.png'))
     page.keyboard.press('n'); assert not page.locator('#notes-panel').is_visible()
     page.keyboard.press('o'); assert page.locator('#overview').is_visible()
@@ -49,6 +49,8 @@ with sync_playwright() as p:
     assert page.locator('.slide.active').get_attribute('id') == 'slide-16'
     assert page.locator('.slide.active .slide-header').inner_text() == '정리'
     assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-16'
+    page.keyboard.press('ArrowRight')
+    assert page.locator('.slide.active .slide-title').inner_text() == '부록: 실행 전에 확인할 것'
     with page.expect_download() as d:
         page.locator('#export-button').click()
     download=d.value

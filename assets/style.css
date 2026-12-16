@@ -145,10 +145,6 @@ pre code{font-size:26px}
 .closing-lines p{display:flex;align-items:baseline;gap:50px;padding:28px 0;border-bottom:1px solid var(--line);font-size:38px}
 .closing-lines span{width:245px;font-size:32px;font-weight:700}
 .closing-lines strong{font-weight:650}
-.qa{display:flex;align-items:center;gap:95px;flex:1;padding:0 40px}
-.qa-mark{font-size:310px;font-weight:250;line-height:1;color:#becce1}
-.qa h2{font-size:57px;line-height:1.4;margin:20px 0 24px;letter-spacing:-2px}
-.qa>div>p:last-child{font-size:26px;color:var(--muted)}
 .env-table td{font-size:25px;padding:22px 20px}
 .env-table th{font-size:22px}
 .env-table td:first-child{font-weight:700;width:18%}
