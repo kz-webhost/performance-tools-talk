@@ -15,6 +15,8 @@ a{color:var(--bt);text-underline-offset:4px}
 .slide-header{display:flex;justify-content:space-between;font-size:22px;color:var(--muted);line-height:1.4;padding-bottom:24px}
 .slide-header>span:first-child:before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent,var(--ink));margin-right:12px;border-radius:50%}
 .slide-title{font-size:55px;letter-spacing:-2px;line-height:1.25;font-weight:750;margin:0 0 30px}
+.slide.demo{align-items:center;justify-content:center;padding:0}
+.demo .slide-title{font-size:112px;margin:0}
 .slide-body{min-height:0;flex:1;position:relative;display:flex;flex-direction:column;gap:24px;font-size:28px;line-height:1.55;letter-spacing:-.45px}
 .slide p{margin:0}
 .slide h3{font-size:29px;line-height:1.35;margin:0 0 16px;font-weight:700}
@@ -143,7 +145,6 @@ pre code{font-size:26px}
 .author-guide b{white-space:nowrap;color:#785709}
 .author-guide span{color:#635537}
 .placeholder .slide-body{gap:24px}
-.placeholder-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;flex:1;min-height:0;padding-bottom:12px}
 .slot-wrap{position:relative;display:flex;flex-direction:column;min-height:0;gap:10px}
 .slot-label{font-size:22px;color:var(--muted)}
 .draft-slot{border:2px dashed #bcc8d9;background:#fcfdff;position:relative;flex:1;min-height:100px;padding:26px;font-size:29px;line-height:1.6;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
