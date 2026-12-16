@@ -5,15 +5,16 @@ from html import escape
 import json
 
 from presenter import PAGES
-from presenter_html import render_guide
+from presenter_html import UNWINDING_FIGURE, render_guide
 
 ROOT = Path(__file__).resolve().parents[1]
 TALK_TITLE = 'Vibe Tracing'
 slides = []
 
-def add(title, section, start, end, body, reference, kind='', source=''):
+def add(title, section, start, end, body, reference, kind='', source='', *, guide_figure=''):
     slides.append(dict(title=title, section=section, start=start, end=end,
-                       body=body, reference=reference, kind=kind, source=source))
+                       body=body, reference=reference, kind=kind, source=source,
+                       guide_figure=guide_figure))
 
 def code(text):
     return '<pre><code>' + escape(text.strip()) + '</code></pre>'
@@ -152,7 +153,7 @@ FP와 DWARF의 차이
 • ART는 Android Runtime입니다. 인라인은 함수 본문을 호출 위치에 합치는 최적화이며, 꼬리 호출 최적화는 함수 끝의 호출에서 기존 프레임을 재사용할 수 있습니다. 그래서 소스의 논리적 호출과 실제 스택 프레임이 항상 일치하지는 않습니다.
 
 실행 환경
-Android 기기 셸 예시입니다. 대상에 대한 권한과 쓰기 가능한 작업 디렉터리가 필요합니다. 호출 스택과 이벤트 지원은 기기에서 확인합니다. 비루팅 앱은 debuggable/profileable 설정과 --app(앱 패키지명으로 대상 지정) 또는 app_profiler.py(앱 수집을 돕는 스크립트) 흐름을 따릅니다.''', 'tool-slide sp-slide', f'<a href="{SP}">record / report / 권한</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md#comparing-dwarf-based-and-stack-frame-based-call-graphs">FP / DWARF 비교</a> · <a href="https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fomit-frame-pointer">FP 보존 빌드 옵션</a>')
+Android 기기 셸 예시입니다. 대상에 대한 권한과 쓰기 가능한 작업 디렉터리가 필요합니다. 호출 스택과 이벤트 지원은 기기에서 확인합니다. 비루팅 앱은 debuggable/profileable 설정과 --app(앱 패키지명으로 대상 지정) 또는 app_profiler.py(앱 수집을 돕는 스크립트) 흐름을 따릅니다.''', 'tool-slide sp-slide', f'<a href="{SP}">record / report / 권한</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md#comparing-dwarf-based-and-stack-frame-based-call-graphs">FP / DWARF 비교</a> · <a href="https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fomit-frame-pointer">FP 보존 빌드 옵션</a>', guide_figure=UNWINDING_FIGURE)
 
 add('simpleperf: 비중을 읽고 경로를 좁히기', 'simpleperf', 510, 600, '''
 <div class="split result-split"><div><p class="example-tag">교육용 수치 · 실제 측정 결과 아님</p><h3>함수 자체의 실행 비중 (Self)</h3><div class="bar-chart"><div><span>parsePayload</span><i style="--w:52%"></i><b>52%</b></div><div><span>copyBuffer</span><i style="--w:28%"></i><b>28%</b></div><div><span>그 외</span><i style="--w:20%"></i><b>20%</b></div></div></div>
@@ -362,5 +363,5 @@ tracepoint:syscalls:sys_enter_read
   @reads[tid] = count();
 }
 ''')
-(ROOT/'slides.json').write_text(json.dumps([{k:v for k,v in s.items() if k not in ('body','source','reference')} for s in slides],ensure_ascii=False,indent=2)+'\n')
+(ROOT/'slides.json').write_text(json.dumps([{k:v for k,v in s.items() if k not in ('body','source','reference','guide_figure')} for s in slides],ensure_ascii=False,indent=2)+'\n')
 print(f'Built {len(slides)} slides and the presenter study guide.')

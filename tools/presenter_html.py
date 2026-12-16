@@ -13,6 +13,68 @@ GROUPS = (
     ('정리와 부록', 17, 19),
 )
 
+UNWINDING_FIGURE = '''<figure class="unwind-diagram" aria-labelledby="unwind-title">
+  <h3 id="unwind-title">FP와 DWARF로 같은 호출 스택 복원하기</h3>
+  <div class="unwind-sample">
+    <strong>샘플이 찍힌 함수</strong> <code>parsePayload</code>
+    <code>SP = 0x1000</code> <code>FP(x29) = 0x1010</code>
+  </div>
+  <div class="unwind-methods">
+    <div class="unwind-method unwind-fp">
+      <h4>FP로 프레임 연결 따라가기</h4>
+      <p><code>x29</code>가 가리키는 프레임 레코드에서 이전 FP와 복귀 주소를 읽습니다.</p>
+      <ol>
+        <li>
+          <strong><code>parsePayload</code>의 레코드</strong>
+          <dl>
+            <dt><code>[FP]</code></dt><dd>이전 FP <code>0x1040</code></dd>
+            <dt><code>[FP + 8]</code></dt><dd><code>decodeMessage</code> 안의 복귀 주소</dd>
+          </dl>
+        </li>
+        <li>
+          <strong><code>decodeMessage</code>의 레코드</strong>
+          <p>이전 FP인 <code>0x1040</code>을 따라갑니다.</p>
+          <dl>
+            <dt><code>[FP + 8]</code></dt><dd><code>handleRequest</code> 안의 복귀 주소</dd>
+          </dl>
+        </li>
+      </ol>
+    </div>
+    <div class="unwind-method unwind-dwarf">
+      <h4>DWARF 복원 규칙 적용하기</h4>
+      <p>실행 위치에 맞는 CFI 규칙을 찾아, 수집한 레지스터와 스택 사본에 적용합니다.</p>
+      <ol>
+        <li>
+          <strong><code>parsePayload</code> 위치의 CFI</strong>
+          <dl>
+            <dt>스택 기준 주소</dt><dd><code>CFA = SP + 32 = 0x1020</code></dd>
+            <dt>복귀 주소</dt><dd><code>[CFA − 8] = [0x1018]</code>에서 <code>decodeMessage</code> 주소를 읽음</dd>
+          </dl>
+        </li>
+        <li>
+          <strong><code>decodeMessage</code> 위치의 CFI</strong>
+          <p>이 예에서 복원한 호출자의 SP인 <code>0x1020</code>을 사용합니다.</p>
+          <dl>
+            <dt>스택 기준 주소</dt><dd><code>CFA = SP + 48 = 0x1050</code></dd>
+            <dt>복귀 주소</dt><dd><code>[CFA − 8] = [0x1048]</code>에서 <code>handleRequest</code> 주소를 읽음</dd>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <div class="unwind-result">
+    <strong>복원 순서</strong>
+    <code>parsePayload</code> <span aria-hidden="true">→</span>
+    <code>decodeMessage</code> <span aria-hidden="true">→</span> <code>handleRequest</code>
+  </div>
+  <figcaption>
+    AArch64 학습용 예시. 대괄호는 그 주소에 저장된 값을 뜻하며, 주소와 CFI 규칙은 이 샘플의 가정입니다.
+    CFI(Call Frame Information)는 호출자 상태를 복원하는 규칙이고, CFA(Canonical Frame Address)는 그 규칙이 사용하는 스택 기준 주소입니다.
+    <a href="https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst#the-frame-pointer">Arm 프레임 레코드 규약</a> ·
+    <a href="https://dwarfstd.org/doc/DWARF5.pdf#page=189">DWARF 5 §6.4</a>
+  </figcaption>
+</figure>'''
+
 
 def render_reference(reference):
     parts = []
@@ -43,6 +105,7 @@ def render_guide(slides, presenter_pages, css):
     for number, (slide, page) in enumerate(zip(slides, presenter_pages), 1):
         script, explanation, question, answer = map(escape, page)
         title = escape(slide['title'])
+        figure = '\n  ' + slide['guide_figure'] if slide['guide_figure'] else ''
         reference = render_reference(slide['reference'])
         examples = ''.join(re.findall(r'<pre><code>.*?</code></pre>', slide['body'], flags=re.S))
         if reference or examples:
@@ -55,7 +118,7 @@ def render_guide(slides, presenter_pages, css):
         articles.append(f'''<article id="slide-{number}" aria-labelledby="heading-{number}">
   <header class="article-header"><h2 id="heading-{number}"><span class="page-number">{number:02d}</span> {title}</h2>
   <a href="index.html#slide-{number}">슬라이드 보기</a></header>
-  <p>{explanation}</p>
+  <p>{explanation}</p>{figure}
   {detail}
   <details><summary>{question}</summary><p>{answer}</p></details>
   <div class="script"><h3>발표 대본</h3><p>{script}</p></div>
