@@ -31,12 +31,12 @@ for path, page in pages.items():
 deck=pages[ROOT/'index.html']
 slides=json.loads((ROOT/'slides.json').read_text())
 main=[s for s in slides if s['start'] is not None]
-assert deck.slides == len(slides) == 18, deck.slides
-assert len(main) == 16
-assert main[0]['start']==0 and main[-1]['end']==1620
+assert deck.slides == len(slides) == 19, deck.slides
+assert len(main) == 17
+assert main[0]['start']==0 and main[-1]['end']==1680
 assert all(a['end']==b['start'] for a,b in zip(main,main[1:])), 'Schedule gap or overlap'
 assert [s['title'] for s in slides if s['kind']=='demo'] == ['시연']
 robots=(ROOT/'robots.txt').read_text()
 assert 'Allow: /' in robots and '\nDisallow: /\n' not in robots
 assert 'noindex,nofollow,noimageindex' in (ROOT/'tools/build.py').read_text()
-print('PASS: 18 slides, 27-minute slide schedule, one demo slide, links and noindex.')
+print('PASS: 19 slides, 28-minute slide schedule, one demo slide, links and noindex.')

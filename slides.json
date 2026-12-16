@@ -45,85 +45,93 @@
     "start": 300,
     "end": 360,
     "kind": "tool-slide sp-slide",
-    "notes": "simpleperf에서 stat은 구간 전체의 이벤트 카운터를 요약합니다. 예를 들어 CPU 사이클이 얼마나 발생했는지 확인할 수 있습니다. record는 어느 코드를 실행 중이었는지 샘플로 저장합니다. 이후 report로 그 파일을 읽어 함수별 비중과 호출 경로를 볼 수 있습니다. 다음 장에서 record와 report를 실행하는 예를 보겠습니다."
+    "notes": "simpleperf에서 stat은 구간 전체의 이벤트 카운터를 요약합니다. 예를 들어 CPU 사이클이 얼마나 발생했는지 확인할 수 있습니다. record는 어느 코드를 실행 중이었는지 샘플로 저장합니다. 이후 report로 그 파일을 읽어 함수별 비중과 호출 경로를 볼 수 있습니다. 다음 장에서는 record가 언제 기록을 남기는지 보겠습니다."
+  },
+  {
+    "title": "simpleperf: CPU 샘플링과 이벤트 추적",
+    "section": "simpleperf",
+    "start": 360,
+    "end": 420,
+    "kind": "tool-slide sp-slide",
+    "notes": "마이너스 e로 셀 이벤트를 고릅니다. 마이너스 f는 초당 샘플 목표를 정합니다. 마이너스 c는 몇 번 발생할 때마다 기록할지 정합니다. CPU 사이클은 10만 번 쌓일 때마다 한 개를 남길 수 있고, 스레드 전환은 1회마다 기록할 수 있습니다. 아래처럼 두 이벤트를 지정하면 한 파일에 함께 저장됩니다. 다음 장에서는 대상과 호출 스택을 지정해 보겠습니다."
   },
   {
     "title": "simpleperf: 대상 · 시간 · 스택",
     "section": "simpleperf",
-    "start": 360,
-    "end": 450,
+    "start": 420,
+    "end": 510,
     "kind": "tool-slide sp-slide",
     "notes": "먼저 실제 프로세스 ID를 지정합니다. 수집하는 10초 동안 느린 동작을 재현합니다. 여기서는 프레임 포인터를 따라 호출 스택을 모으고, 결과를 perf.data에 저장합니다. report에서는 같은 파일을 읽습니다. report의 마이너스 g는 수집한 호출 경로를 화면에 표시하는 옵션입니다."
   },
   {
     "title": "simpleperf: 비중을 읽고 경로를 좁히기",
     "section": "simpleperf",
-    "start": 450,
-    "end": 540,
+    "start": 510,
+    "end": 600,
     "kind": "tool-slide sp-slide",
     "notes": "이 교육용 결과에서 parsePayload의 Self 비중은 52퍼센트입니다. 보고서가 집계한 이벤트 중 이 함수 자체에서 실행된 부분의 비중이고, 호출한 하위 함수에서 실행된 부분은 빠집니다. 오른쪽을 보면 handleRequest와 decodeMessage를 거쳐 이 함수에 도달했습니다. 이 경로에서 입력이 커졌는지, 같은 작업을 반복하는지 더 확인해볼 수 있습니다."
   },
   {
     "title": "ftrace: 커널에서 일어난 순서를 보기",
     "section": "ftrace",
-    "start": 540,
-    "end": 600,
+    "start": 600,
+    "end": 660,
     "kind": "tool-slide ft-slide",
     "notes": "ftrace에서는 커널에서 무슨 일이 어떤 순서로 일어났는지 봅니다. sched_switch는 CPU에서 실행하는 스레드가 바뀐 시점이고, sched_wakeup은 잠들었던 스레드가 실행 가능한 상태가 된 시점입니다. 두 이벤트를 이어 보면 대상 스레드가 CPU를 떠난 뒤 다시 실행되기까지의 구간을 조사할 수 있습니다."
   },
   {
     "title": "ftrace: 켜기 전에 범위를 제한하기",
     "section": "ftrace",
-    "start": 600,
-    "end": 690,
+    "start": 660,
+    "end": 750,
     "kind": "tool-slide ft-slide ftrace-command",
     "notes": "먼저 별도 추적 인스턴스를 만들어 이번 측정의 설정과 결과를 같은 곳에 모읍니다. 전환 이벤트에서는 대상 TID가 이전 스레드나 다음 스레드일 때 기록하고, 깨움 이벤트에서는 깨어나는 쪽의 TID를 봅니다. 기록을 켠 동안 동작을 재현하고, 종료한 뒤 trace를 읽습니다. 마지막으로 두 이벤트를 끄고 인스턴스를 정리합니다."
   },
   {
     "title": "ftrace: 기다린 시간을 더 나눠보기",
     "section": "ftrace",
-    "start": 690,
-    "end": 780,
+    "start": 750,
+    "end": 840,
     "kind": "tool-slide ft-slide",
     "notes": "이 예에서는 스레드가 100밀리초에 CPU에서 내려가고, 108밀리초에 다시 실행됐습니다. CPU 밖에 있었던 시간은 8밀리초입니다. 그때 잠들었다가 105밀리초에 깨워졌다면 잠든 구간은 5밀리초, 실행 가능해진 뒤 CPU를 기다린 구간은 3밀리초입니다. 잠든 이유를 알려면 입출력이나 락처럼 추가 증거가 필요합니다."
   },
   {
     "title": "bpftrace: 질문을 짧은 관측 프로그램으로",
     "section": "bpftrace",
-    "start": 780,
-    "end": 840,
+    "start": 840,
+    "end": 900,
     "kind": "tool-slide bt-slide",
     "notes": "BPF는 원래 Berkeley Packet Filter의 약자이고, trace는 추적을 뜻합니다. bpftrace에서는 언제, 누구를 대상으로, 무엇을 할지 적습니다. 여기서 tracepoint는 커널에 준비된 관측 지점이고, 슬래시 사이의 조건은 대상 프로세스를 고릅니다. 중괄호 안에서는 조건을 통과할 때마다 횟수를 집계합니다. 다음 장에서는 이 구조로 read 요청을 세어보겠습니다."
   },
   {
     "title": "bpftrace: 특정 프로세스의 read 진입 세기",
     "section": "bpftrace",
-    "start": 840,
-    "end": 930,
+    "start": 900,
+    "end": 990,
     "kind": "tool-slide bt-slide",
     "notes": "먼저 우리 커널에 read 진입을 볼 지점이 있는지 확인합니다. 오른쪽 코드를 read-count.bt로 저장하고 PID를 실제 값으로 바꿉니다. 이 프로그램은 그 프로세스에 속한 스레드의 read 진입만 세고, 스레드 ID별로 결과를 나눕니다. 다른 터미널에서 동작을 재현한 뒤 Ctrl+C를 누르면 집계가 출력됩니다."
   },
   {
     "title": "bpftrace: 집계가 답하는 질문을 확인하기",
     "section": "bpftrace",
-    "start": 930,
-    "end": 1020,
+    "start": 990,
+    "end": 1080,
     "kind": "tool-slide bt-slide",
     "notes": "예시에서 TID 1234는 read 진입이 90회, TID 1240은 10회였습니다. 이 결과는 어느 스레드에서 요청을 많이 시작했는지 알려줍니다. 읽은 바이트나 성공 여부가 필요하면 반환값을 봅니다. 호출이 얼마나 오래 걸렸는지 궁금하면 진입과 복귀를 짝지어 시간 차이를 집계합니다."
   },
   {
     "title": "시연",
     "section": "웹 시연",
-    "start": 1020,
-    "end": 1560,
+    "start": 1080,
+    "end": 1620,
     "kind": "demo",
     "notes": "이제 원격 화면으로 전환해 직접 시연하겠습니다."
   },
   {
     "title": "첫 측정은 작게, 해석은 질문에 맞게",
     "section": "정리",
-    "start": 1560,
-    "end": 1620,
+    "start": 1620,
+    "end": 1680,
     "kind": "",
     "notes": "CPU 사용이 집중된 경로, 실행과 대기의 순서, 조건에 맞는 이벤트 집계는 서로 다른 질문입니다. 실제 문제에서도 질문 하나부터 정하고 대상과 구간을 좁혀 짧게 수집해 보세요. 결과를 읽은 뒤 남은 질문이 있으면 그때 필요한 데이터를 더 모으면 됩니다."
   },

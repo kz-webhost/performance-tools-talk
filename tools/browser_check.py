@@ -39,16 +39,21 @@ with sync_playwright() as p:
     assert '첫 측정을 어떻게 시작할지 정리하겠습니다.' in page.locator('#notes-copy').inner_text()
     page.screenshot(path=str(OUT/'notes.png'))
     page.keyboard.press('n'); assert not page.locator('#notes-panel').is_visible()
+    page.goto(URL+'#slide-6')
+    page.keyboard.press('ArrowRight')
+    assert page.locator('.slide.active .slide-title').inner_text() == 'simpleperf: CPU 샘플링과 이벤트 추적'
+    assert '-c 1 -e sched:sched_switch' in page.locator('.slide.active pre').inner_text()
+    assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-7'
     page.keyboard.press('o'); assert page.locator('#overview').is_visible()
-    page.locator('#overview-list button').nth(14).click()
-    assert page.locator('.slide.active').get_attribute('id')=='slide-15'
+    page.locator('#overview-list button').nth(15).click()
+    assert page.locator('.slide.active').get_attribute('id')=='slide-16'
     assert not page.locator('#overview').is_visible()
     assert page.locator('.slide.active').inner_text() == '시연'
-    assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-15'
-    page.keyboard.press('ArrowRight')
-    assert page.locator('.slide.active').get_attribute('id') == 'slide-16'
-    assert page.locator('.slide.active .slide-header').inner_text() == '정리'
     assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-16'
+    page.keyboard.press('ArrowRight')
+    assert page.locator('.slide.active').get_attribute('id') == 'slide-17'
+    assert page.locator('.slide.active .slide-header').inner_text() == '정리'
+    assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-17'
     page.keyboard.press('ArrowRight')
     assert page.locator('.slide.active .slide-title').inner_text() == '부록: 실행 전에 확인할 것'
     with page.expect_download() as d:
@@ -56,7 +61,7 @@ with sync_playwright() as p:
     download=d.value
     download.save_as(str(OUT/'exported.html'))
     exported=context.new_page(); exported.on('pageerror',lambda e: errors.append(str(e)))
-    exported.goto((OUT/'exported.html').as_uri()+'#slide-16')
+    exported.goto((OUT/'exported.html').as_uri()+'#slide-17')
     assert exported.locator('.slide.active .slide-header').inner_text() == '정리'
     assert exported.locator('#overview-list button').count() == slide_count
     assert 'noindex' in exported.locator('meta[name="robots"]').get_attribute('content')
@@ -76,14 +81,14 @@ with sync_playwright() as p:
     page.emulate_media(media='screen')
     mobile=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
     m=mobile.new_page(); m.on('pageerror',lambda e: errors.append(str(e)))
-    m.goto(URL+'#slide-10'); m.screenshot(path=str(OUT/'mobile.png'))
+    m.goto(URL+'#slide-7'); m.screenshot(path=str(OUT/'mobile.png'))
     assert m.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
     m.locator('#notes-button').click(); assert m.locator('#notes-panel').is_visible()
     m.screenshot(path=str(OUT/'mobile-notes.png'))
     m.locator('#close-notes').click()
     m.locator('#overview-button').click(); assert m.locator('#overview').is_visible()
-    m.locator('#overview-list button').nth(14).click()
-    assert m.locator('.slide.active').get_attribute('id')=='slide-15'
+    m.locator('#overview-list button').nth(15).click()
+    assert m.locator('.slide.active').get_attribute('id')=='slide-16'
     assert m.locator('.slide.active').inner_text() == '시연'
     assert not errors,errors
     browser.close()

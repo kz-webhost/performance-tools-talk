@@ -49,11 +49,11 @@ add('목차', '발표 흐름', 120, 180, '''
 <div class="agenda">
  <a href="#slide-1" style="--part:2"><b>도입</b></a>
  <a href="#slide-4" style="--part:3"><b>선택 기준</b></a>
- <a href="#slide-6" class="sp" style="--part:4"><b>simpleperf</b></a>
- <a href="#slide-9" class="ft" style="--part:4"><b>ftrace</b></a>
- <a href="#slide-12" class="bt" style="--part:4"><b>bpftrace</b></a>
- <a href="#slide-15" style="--part:8"><b>시연</b></a>
- <a href="#slide-16" style="--part:2"><b>정리</b></a>
+ <a href="#slide-6" class="sp" style="--part:5"><b>simpleperf</b></a>
+ <a href="#slide-10" class="ft" style="--part:4"><b>ftrace</b></a>
+ <a href="#slide-13" class="bt" style="--part:4"><b>bpftrace</b></a>
+ <a href="#slide-16" style="--part:8"><b>시연</b></a>
+ <a href="#slide-17" style="--part:2"><b>정리</b></a>
 </div>
 <div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
 <div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
@@ -104,7 +104,27 @@ stat을 먼저 실행해야 record를 쓸 수 있는 것은 아닙니다. 필요
 용어와 해석
 simpleperf는 Android 앱과 네이티브 프로세스에 사용하는 CPU 프로파일러입니다. 호출 스택은 현재 함수까지 어떤 함수들을 거쳐 왔는지 나타내는 경로입니다. 프로파일링은 카운터나 샘플로 자원 사용을 조사하는 작업입니다. 높은 함수 비중이 곧 불필요한 코드라는 뜻은 아닙니다. 필요한 계산일 수 있으므로 원래 기능과 연결해 해석합니다. 이벤트 지원·권한·카운터 공유와 샘플 유실 여부는 실제 환경에서 확인합니다.''', 'tool-slide sp-slide', f'<a href="https://android.googlesource.com/platform/system/extras/+/main/simpleperf/doc/">simpleperf 소개</a> · <a href="{SP}">stat / record / report</a>')
 
-add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 360, 450, '''
+add('simpleperf: CPU 샘플링과 이벤트 추적', 'simpleperf', 360, 420, '''
+<p class="lead"><code>-e</code>는 <strong>셀 이벤트</strong>를, <code>-f</code>와 <code>-c</code>는 <strong>기록 조건</strong>을 고릅니다.</p>
+<table class="env-table"><thead><tr><th scope="col">수집 방식</th><th scope="col">설정 예</th><th scope="col">언제 기록하나요?</th></tr></thead><tbody>
+<tr><td>CPU 샘플링</td><td><code>-f 1000 -e task-clock</code></td><td>스레드의 CPU 실행 시간 1초당 약 1,000개를 목표로</td></tr>
+<tr><td>CPU 샘플링</td><td><code>-c 100000 -e cpu-cycles</code></td><td>CPU 사이클이 10만 번 쌓일 때마다</td></tr>
+<tr><td>이벤트 추적</td><td><code>-c 1 -e sched:sched_switch</code></td><td>커널에서 스레드 전환 이벤트가 발생할 때마다</td></tr>
+</tbody></table>
+'''+code(r'''simpleperf record -a --duration 3 \
+  -f 1000 -e cpu-cycles -c 1 -e sched:sched_switch'''),
+'''샘플을 남기는 조건
+• -e는 세려는 이벤트입니다. task-clock은 대상 스레드가 CPU에서 실행한 시간이고, cpu-cycles는 하드웨어 카운터로 센 CPU 사이클입니다.
+• -f 1000은 초당 약 1,000개라는 목표입니다. 커널은 목표에 맞춰 몇 번의 이벤트마다 샘플을 남길지 조정합니다. task-clock으로 관측하는 스레드가 벽시계 1초 중 0.2초만 실행됐다면, 같은 빈도에서 샘플은 대략 200개입니다.
+• -c 100000은 선택한 이벤트가 10만 번 쌓일 때마다 한 번 기록합니다. CPU 사이클 10만 번이 걸리는 시간은 CPU 주파수 등에 따라 달라집니다.
+
+커널 이벤트 추적
+• sched:sched_switch는 스레드가 CPU에서 교체될 때 발생하는 커널 tracepoint입니다. 이 이벤트에 -c 1을 지정하면 발생할 때마다 기록합니다. 기기에서 지원하는 이벤트와 수집 권한을 확인하고, 결과에서 유실 여부를 확인합니다.
+• 기기 셸에서 실행하는 예제입니다. 시스템 전체(-a)를 3초 동안 수집할 권한이 필요하며, 두 이벤트를 한 perf.data에 저장합니다. 각 -f와 -c 설정은 뒤따르는 이벤트에 적용됩니다. CPU 사이클 샘플은 초당 1,000개가 목표이고, 스케줄링 전환은 1회마다 기록합니다.
+• --clockid monotonic은 기록에 붙일 타임스탬프의 시계를 선택합니다. 샘플을 남기는 조건은 -f와 -c가 정합니다.
+• --trace-offcpu는 cpu-clock 또는 task-clock 샘플에 스케줄링 전환 기록을 더해, 대상 스레드가 CPU에서 내려간 시점부터 다시 실행될 때까지의 시간을 계산하는 옵션입니다.''', 'tool-slide sp-slide', f'<a href="{SP}#the-record-command">simpleperf 수집과 off-CPU</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/cmd_record.cpp">record 옵션</a>')
+
+add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 420, 510, '''
 <p class="support">Android 기기 셸 예시 · PID 1234는 실제 대상의 PID로 바꿉니다.</p>
 '''+code('''simpleperf record -p 1234 --call-graph fp --duration 10 -o perf.data
 simpleperf report -g -i perf.data''')+'''
@@ -134,7 +154,7 @@ FP와 DWARF의 차이
 실행 환경
 Android 기기 셸 예시입니다. 대상에 대한 권한과 쓰기 가능한 작업 디렉터리가 필요합니다. 호출 스택과 이벤트 지원은 기기에서 확인합니다. 비루팅 앱은 debuggable/profileable 설정과 --app(앱 패키지명으로 대상 지정) 또는 app_profiler.py(앱 수집을 돕는 스크립트) 흐름을 따릅니다.''', 'tool-slide sp-slide', f'<a href="{SP}">record / report / 권한</a> · <a href="https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md#comparing-dwarf-based-and-stack-frame-based-call-graphs">FP / DWARF 비교</a> · <a href="https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fomit-frame-pointer">FP 보존 빌드 옵션</a>')
 
-add('simpleperf: 비중을 읽고 경로를 좁히기', 'simpleperf', 450, 540, '''
+add('simpleperf: 비중을 읽고 경로를 좁히기', 'simpleperf', 510, 600, '''
 <div class="split result-split"><div><p class="example-tag">교육용 수치 · 실제 측정 결과 아님</p><h3>함수 자체의 실행 비중 (Self)</h3><div class="bar-chart"><div><span>parsePayload</span><i style="--w:52%"></i><b>52%</b></div><div><span>copyBuffer</span><i style="--w:28%"></i><b>28%</b></div><div><span>그 외</span><i style="--w:20%"></i><b>20%</b></div></div></div>
 <div><h3>호출 경로와 함께 보기</h3><div class="call-tree">handleRequest<br>　└ decodeMessage<br>　　 └ <strong>parsePayload</strong></div><p>왜 자주 호출되는가?<br>입력 크기·중복 작업과 관련 있는가?</p></div></div>
 <div class="callout"><b>52% ≠ 한 번 호출에 52ms</b><p>선택한 이벤트의 샘플 가중치 비중입니다. 호출한 하위 함수에서 실행된 부분은 제외합니다.</p></div>''',
@@ -145,7 +165,7 @@ add('simpleperf: 비중을 읽고 경로를 좁히기', 'simpleperf', 450, 540, 
 • 이벤트 period: 한 샘플이 대표하는 이벤트 발생량으로, 보고서 비중을 계산할 때 가중치로 쓰일 수 있습니다. 단순 샘플 개수의 비율과 항상 같지는 않습니다.
 • 기본 cpu-cycles는 CPU 사이클을 관측하는 이벤트이므로 비중을 개별 호출의 밀리초나 전체 응답 시간으로 바로 바꿀 수 없습니다.''', 'tool-slide sp-slide', f'<a href="{SP}">report와 샘플</a>')
 
-add('ftrace: 커널에서 일어난 순서를 보기', 'ftrace', 540, 600, '''
+add('ftrace: 커널에서 일어난 순서를 보기', 'ftrace', 600, 660, '''
 <p class="lead">커널 추적 프레임워크. 오늘은 스케줄링 이벤트부터 봅니다.</p>
 <div class="two-modes"><div><h3>이벤트 추적</h3><p><code>sched_switch</code><br><code>sched_wakeup</code></p><span>실행 전환 · 깨움의 시점</span></div><div><h3>함수 추적</h3><p><code>function</code><br><code>function_graph</code></p><span>커널 함수 진입 · 호출 흐름</span></div></div>
 <div class="flow compact"><div><b>관측 범위</b><span>이벤트 / 필터</span></div><i>→</i><div><b>수집</b><span>tracefs 버퍼</span></div><i>→</i><div><b>시간순 해석</b><span>시각 / CPU / TID</span></div></div>
@@ -160,7 +180,7 @@ add('ftrace: 커널에서 일어난 순서를 보기', 'ftrace', 540, 600, '''
 
 함수 추적과 이벤트 추적은 다른 설정이며 오늘의 명령 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">ftrace</a> · <a href="{EV}">이벤트 추적</a>')
 
-add('ftrace: 켜기 전에 범위를 제한하기', 'ftrace', 600, 690, '''
+add('ftrace: 켜기 전에 범위를 제한하기', 'ftrace', 660, 750, '''
 <p class="support">Linux root 셸 예시 · tracefs 마운트 필요 · 1234는 대상 <b>TID</b> · 새 인스턴스 이름 사용</p>
 <div class="split code-split"><div><h3>별도 인스턴스와 필터</h3>'''+code('''cd /sys/kernel/tracing
 mkdir instances/talk-demo
@@ -198,7 +218,7 @@ rmdir instances/talk-demo''')+'''</div></div>
 • sleep 3은 수집 셸이 3초 기다리는 동안 다른 터미널에서 재현할 시간을 줍니다. 대상 스레드를 3초 재우는 명령이 아닙니다.
 중간 명령이 실패하면 지원 여부와 권한을 확인한 후 진행합니다.''', 'tool-slide ft-slide ftrace-command', f'<a href="{EV}">이벤트 필터</a> · <a href="{FT}">인스턴스 / 시계 / tracing_on</a>')
 
-add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 690, 780, '''
+add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 750, 840, '''
 <p class="example-tag">교육용 가정: 같은 스레드가 잠든 뒤 깨워짐 · 공통 시계 사용</p>
 <div class="schedule-figure"><div class="time-points"><span>100ms<br><b>switch out</b></span><span>105ms<br><b>wakeup</b></span><span>108ms<br><b>switch in</b></span></div><div class="schedule-bars"><div>잠든 구간 5ms</div><div>실행 대기 3ms</div></div><div class="timeline-label">CPU 밖에 있던 시간 8ms</div></div>
 <div class="split"><div><h3>전환 기록만 있다면</h3><p>100 → 108ms 사이의<br>off-CPU 구간을 확인합니다.</p></div><div><h3>wakeup까지 있다면</h3><p>깨우기 이전과 이후를 나눠<br>다음 조사 범위를 좁힙니다.</p></div></div>
@@ -211,7 +231,7 @@ add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 690, 780, '''
 • I/O는 입출력, 락은 공유 자원 사용을 조절하는 동기화 수단입니다. 잠든 원인이 I/O·락·타이머 중 무엇인지는 이 데이터만으로 특정하지 못합니다.
 실제 분석은 동일 TID·시계 기준·CPU 이동·유실·수집 구간 경계를 확인합니다. function_graph의 진입-복귀 시간도 스케줄링 시간 포함 옵션 등에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
 
-add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840, '''
+add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 840, 900, '''
 <p class="lead">BPF는 원래 <strong lang="en">Berkeley Packet Filter</strong>의 약자이고, trace는 ‘추적’을 뜻합니다.</p>
 <div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
 <div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
@@ -226,7 +246,7 @@ add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 780, 840
 /pid == 1234/의 슬래시는 선택 조건을 감싸고 ==는 같은 값인지 비교합니다. 중괄호는 수행할 액션을 감쌉니다. @n은 이름 붙인 맵이고 count()로 조건을 통과한 이벤트 횟수를 집계합니다.
 tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다.''', 'tool-slide bt-slide', f'<a href="https://www.rfc-editor.org/rfc/rfc9669.html#section-1">BPF 이름의 유래</a> · <a href="{BT}">언어와 프로브</a>')
 
-add('bpftrace: 특정 프로세스의 read 진입 세기', 'bpftrace', 840, 930, '''
+add('bpftrace: 특정 프로세스의 read 진입 세기', 'bpftrace', 900, 990, '''
 <div class="split code-split"><div><h3>지원부터 확인</h3>'''+code('''sudo bpftrace --info
 sudo bpftrace -l \\
   'tracepoint:syscalls:sys_enter_read' ''')+'''<p class="support">Linux 예시 · bpftrace 0.24 문서 기준<br>PID 1234는 실제 대상의 PID로 변경</p></div><div><h3>파일로 저장: read-count.bt</h3>'''+code('''tracepoint:syscalls:sys_enter_read
@@ -251,7 +271,7 @@ sudo bpftrace -l \\
 • PID 1234의 모든 스레드를 대상으로 하고 tid별로 나눠 셉니다. 종료는 Ctrl+C이며 기본 동작으로 채워진 맵이 출력됩니다.
 프로세스 이름은 중복되거나 길이 제한이 있어 이 예시는 PID를 사용합니다. 예제 파일은 부록에서 내려받을 수 있습니다.''', 'tool-slide bt-slide', f'<a href="{BC}">--info / -l / 종료</a> · <a href="{BS}">pid / tid / count</a>')
 
-add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 930, 1020, '''
+add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 990, 1080, '''
 <div class="split"><div><p class="example-tag">교육용 출력 예시</p>'''+code('''@reads[1234]: 90
 @reads[1240]: 10''')+'''<p>“어느 스레드에서 read 진입을 많이 봤나?”<br>이 관측 구간에서는 TID 1234입니다.</p></div><div><h3>이 결과로 알 수 없는 것</h3><ul><li>read가 성공했는지</li><li>실제로 읽은 바이트 수</li><li>한 호출에 걸린 시간</li></ul></div></div>
 <div class="measure-menu"><span><code>count()</code> 횟수</span><span><code>sum(값)</code> 합계</span><span><code>hist(값)</code> 분포</span></div>
@@ -264,9 +284,9 @@ add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 930, 102
 질문에 맞는 이벤트
 호출 진입은 요청을 관측한 것이므로 성공이나 처리량을 알려주지 않습니다. 90회가 10회보다 많다는 사실만으로 해당 스레드가 더 느리거나 병목이라고 결론내릴 수는 없습니다. 반환 바이트는 sys_exit_read의 반환값을 봐야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리도 필요합니다. 진입-복귀의 경과 시간은 그 사이 대기가 포함될 수 있으므로 CPU 실행 시간과 구분합니다.''', 'tool-slide bt-slide', f'<a href="{BS}">집계 함수</a> · <a href="{BT}">tracepoint</a>')
 
-add('시연', '웹 시연', 1020, 1560, '', '', 'demo')
+add('시연', '웹 시연', 1080, 1620, '', '', 'demo')
 
-add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1560, 1620, '''
+add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1620, 1680, '''
 <div class="closing-lines"><p><span class="sp">simpleperf</span><strong>CPU 사용이 집중된 경로</strong></p><p><span class="ft">ftrace</span><strong>이벤트의 순서와 시간 구간</strong></p><p><span class="bt">bpftrace</span><strong>내 조건에 맞춘 관측과 집계</strong></p></div>
 <div class="takeaway">질문 하나 → 짧은 수집 → 결과 확인 → 다음 질문</div>
 <p class="support">비교할 때는 같은 대상·부하·구간을 사용하고, 수집 설정과 유실 여부를 남깁니다.</p>''',
