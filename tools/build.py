@@ -82,8 +82,24 @@ ftrace의 function_graph로 커널 함수 호출 흐름과 소요 시간을 볼 
 
 add('샘플링은 분포를, 추적은 사건을 봅니다', '도구 선택', 240, 300, '''
 <div class="compare-rows">
- <div><div><h3>샘플링</h3><p>간헐적으로 실행 위치와<br>호출 스택을 기록</p></div><div class="sampling-figure"><div class="execution"><span>A 함수</span><span>B 함수</span><span>A 함수</span></div><div class="ticks">↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓　 ↓</div><p>관측된 분포로 자주 보이는 코드를 찾기</p></div></div>
- <div><div><h3>이벤트 추적</h3><p>선택한 이벤트가 발생할 때<br>시각과 값을 기록</p></div><div class="tracing-figure"><div class="event-line"><span>진입</span><span>전환</span><span>복귀</span></div><p>무슨 일이 언제 일어났는지 연결하기</p></div></div>
+ <div>
+  <div><h3>샘플링</h3><p>간헐적으로 실행 위치와<br>호출 스택을 기록</p></div>
+  <figure class="sampling-figure">
+   <div aria-hidden="true">
+    <div class="sample-marks"><span style="--at:10%">1 ms<b>↓</b></span><span style="--at:50%">5 ms<b>↓</b></span><span style="--at:90%">9 ms<b>↓</b></span></div>
+    <div class="execution"><span>A 함수</span><span>B 함수</span><span>A 함수</span></div>
+    <div class="sample-axis"><span>0 ms</span><span>시간 →</span><span>10 ms</span></div>
+   </div>
+   <figcaption>예시에서 1·5·9 ms의 샘플은 <strong>A, A, A</strong>입니다. B는 6~7 ms에 실행됐습니다.</figcaption>
+  </figure>
+ </div>
+ <div>
+  <div><h3>이벤트 추적</h3><p>선택한 이벤트가 발생할 때<br>시각과 값을 기록</p></div>
+  <div class="tracing-figure">
+   <div class="event-line" aria-hidden="true"><span style="--at:60%">B 진입<br><small>6 ms</small></span><span style="--at:70%">B 복귀<br><small>7 ms</small></span></div>
+   <p>B에 진입·복귀 프로브를 붙이면 6 ms와 7 ms를 기록할 수 있습니다.</p>
+  </div>
+ </div>
 </div><div class="takeaway">샘플에 없었다고 미실행은 아닙니다. 추적도 유실·범위를 확인해야 합니다.</div>''',
 '', source=f'<a href="{SP}">simpleperf 수집 방식</a> · <a href="{EV}">Event tracing</a>')
 

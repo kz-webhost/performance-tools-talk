@@ -83,14 +83,19 @@ td{padding:28px 20px;border-bottom:1px solid var(--line);font-size:29px;line-hei
 .compare-rows{display:flex;flex-direction:column;gap:36px;padding-top:12px}
 .compare-rows>div{display:grid;grid-template-columns:330px 1fr;gap:50px}
 .compare-rows p{font-size:25px;color:var(--muted)}
-.execution{display:flex;height:75px}
-.execution span{display:flex;align-items:center;justify-content:center;background:#e7e0f6;border-right:4px solid #fff;font-size:27px;flex:3;color:var(--sp)}
-.execution span:nth-child(2){flex:1;background:#d7e5fb;color:var(--bt)}
-.execution span:last-child{flex:2}
-.ticks{font-size:32px;color:var(--sp);letter-spacing:8px;white-space:nowrap;line-height:1.6}
-.event-line{display:flex;justify-content:space-between;align-items:center;margin-top:28px;margin-bottom:38px;position:relative}
-.event-line:before{content:"";position:absolute;top:20px;left:20px;right:20px;background:var(--ft);height:3px}
-.event-line span{background:#fff;padding:0 14px;position:relative;color:var(--ft)}
+.sampling-figure{margin:0}
+.sample-marks{height:58px;position:relative;color:var(--sp);font-size:23px;line-height:1.2}
+.sample-marks span,.event-line span{position:absolute;left:var(--at);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.sample-marks b{display:block;font-size:27px}
+.execution{display:grid;grid-template-columns:60% 10% 30%;height:65px}
+.execution span{display:grid;place-items:center;background:#e7e0f6;font-size:27px;color:var(--sp)}
+.execution span:nth-child(2){background:#d7e5fb;color:var(--bt)}
+.sample-axis{display:flex;justify-content:space-between;margin-top:4px;font-size:20px;color:var(--muted)}
+.sampling-figure figcaption{margin-top:8px;font-size:25px;color:var(--muted)}
+.event-line{position:relative;height:88px;color:var(--ft);font-size:23px;line-height:1.25}
+.event-line::before{content:"";position:absolute;top:8px;inset-inline:0;background:var(--ft);height:2px}
+.event-line span::before{content:"";display:block;width:12px;height:12px;margin:3px auto 7px;background:var(--ft);border-radius:50%}
+.event-line small{font-size:20px;color:var(--muted)}
 .flow{display:flex;align-items:center;margin:20px 0;gap:26px}
 .flow>div{flex:1;min-width:0;border-top:4px solid var(--accent,var(--ink));background:#f4f6fa;padding:30px 24px}
 .flow b{display:block;font-size:36px;margin-bottom:10px}
