@@ -1,4 +1,4 @@
-# 느린 이유를 찾는 세 가지 시선
+# Vibe Tracing
 
 bpftrace, simpleperf, ftrace와 래핑 웹페이지를 소개하는 한국어 발표 HTML.
 

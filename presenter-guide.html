@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noimageindex">
-  <title>발표자용 공부자료 | 느린 이유를 찾는 세 가지 시선</title>
+  <title>발표자용 공부자료 | Vibe Tracing</title>
   <style>:root {
   color-scheme: light;
   font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -81,16 +81,16 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   <div class="layout">
     <header class="intro">
       <h1>발표자용 공부자료</h1>
-      <p>느린 이유를 찾는 세 가지 시선</p>
+      <p>Vibe Tracing</p>
       <a href="index.html">발표 슬라이드 열기</a>
     </header>
     <nav aria-labelledby="toc-title">
       <h2 id="toc-title">슬라이드 목차</h2>
-      <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> 느린 이유를 찾는 세 가지 시선</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-8"><span>08</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-9"><span>09</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-10"><span>10</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-11"><span>11</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-12"><span>12</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-13"><span>13</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-14"><span>14</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연과 첫 사용</h3><ul><li><a href="#slide-15"><span>15</span> 시연</a></li><li><a href="#slide-16"><span>16</span> 첫 사용: 여기서 시작하세요</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-17"><span>17</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-18"><span>18</span> 어떤 문제에 써보고 싶으신가요?</a></li><li><a href="#slide-19"><span>19</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-20"><span>20</span> 부록: 더 읽기와 예제</a></li></ul></section>
+      <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> Vibe Tracing</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-8"><span>08</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-9"><span>09</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-10"><span>10</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-11"><span>11</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-12"><span>12</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-13"><span>13</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-14"><span>14</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연과 첫 사용</h3><ul><li><a href="#slide-15"><span>15</span> 시연</a></li><li><a href="#slide-16"><span>16</span> 첫 사용: 여기서 시작하세요</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-17"><span>17</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-18"><span>18</span> 어떤 문제에 써보고 싶으신가요?</a></li><li><a href="#slide-19"><span>19</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-20"><span>20</span> 부록: 더 읽기와 예제</a></li></ul></section>
     </nav>
     <main id="contents" aria-label="페이지별 해설">
       <article id="slide-1" aria-labelledby="heading-1">
-  <header class="article-header"><h2 id="heading-1"><span class="page-number">01</span> 느린 이유를 찾는 세 가지 시선</h2>
+  <header class="article-header"><h2 id="heading-1"><span class="page-number">01</span> Vibe Tracing</h2>
   <a href="index.html#slide-1">슬라이드 보기</a></header>
   <p>표지 오른쪽의 세 그림은 발표에서 주로 다룰 결과를 나타냅니다. simpleperf는 반복해서 관측된 실행 위치와 호출 경로, ftrace는 시각이 찍힌 이벤트의 순서, bpftrace는 선택한 조건에 맞춘 집계입니다. 이 세 가지를 한 문제에 순서대로 모두 적용할 필요는 없습니다. 처음 발견한 증상에 맞춰 하나를 고르는 흐름을 설명합니다.</p>
   

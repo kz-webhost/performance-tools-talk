@@ -2,6 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const slides = Array.from(document.querySelectorAll('.slide'));
+  const talkTitle = slides[0].dataset.title;
   const slots = Array.from(document.querySelectorAll('.draft-slot'));
   const draftKey = 'performance-tools-talk-draft-v1';
   let current = 0, editing = false, startTime = null, elapsed = 0, imageTarget = null, statusTimeout;
@@ -58,7 +59,7 @@
       b.classList.toggle('current', i === current);
       if (i === current) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    document.title = (current + 1) + '. ' + slide.dataset.title + ' | 성능 관측 발표';
+    document.title = current === 0 ? talkTitle : `${current + 1}. ${slide.dataset.title} | ${talkTitle}`;
     updateTimer();
   }
   function toggleNotes() {

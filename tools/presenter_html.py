@@ -38,6 +38,7 @@ def render_reference(reference):
 
 def render_guide(slides, presenter_pages, css):
     assert len(slides) == len(presenter_pages), 'Each slide needs a script and study entry'
+    talk_title = escape(slides[0]['title'])
     articles = []
     for number, (slide, page) in enumerate(zip(slides, presenter_pages), 1):
         script, explanation, question, answer = map(escape, page)
@@ -75,7 +76,7 @@ def render_guide(slides, presenter_pages, css):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noimageindex">
-  <title>발표자용 공부자료 | 느린 이유를 찾는 세 가지 시선</title>
+  <title>발표자용 공부자료 | {talk_title}</title>
   <style>{css}</style>
 </head>
 <body id="top">
@@ -83,7 +84,7 @@ def render_guide(slides, presenter_pages, css):
   <div class="layout">
     <header class="intro">
       <h1>발표자용 공부자료</h1>
-      <p>느린 이유를 찾는 세 가지 시선</p>
+      <p>{talk_title}</p>
       <a href="index.html">발표 슬라이드 열기</a>
     </header>
     <nav aria-labelledby="toc-title">

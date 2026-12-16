@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex"><meta name="color-scheme" content="light">
-<title>느린 이유를 찾는 세 가지 시선 | 성능 관측 발표</title>
+<title>Vibe Tracing</title>
 <style>:root{--ink:#17233d;--muted:#53627b;--line:#dce3ef;--sp:#6944c6;--ft:#087e83;--bt:#235ed0;--scale:1;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#e8edf5;font-synthesis:none}
 *{box-sizing:border-box}
 body{margin:0}
@@ -241,11 +241,11 @@ body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adju
 
 </style></head><body>
 <a class="skip-link" href="#deck">슬라이드로 이동</a>
-<main id="workspace"><div id="deck" tabindex="-1"><section class="slide cover" id="slide-1" aria-label="1. 느린 이유를 찾는 세 가지 시선" data-title="느린 이유를 찾는 세 가지 시선" data-section="시작" data-start="0" data-end="60">
+<main id="workspace"><div id="deck" tabindex="-1"><section class="slide cover" id="slide-1" aria-label="1. Vibe Tracing" data-title="Vibe Tracing" data-section="시작" data-start="0" data-end="60">
       <header class="slide-header"><span>시작</span></header>
       <div class="slide-body">
 <div class="cover-copy"><p class="lead">bpftrace · simpleperf · ftrace</p>
-<h1>느린 이유를 찾는<br>세 가지 시선</h1>
+<h1 lang="en">Vibe Tracing</h1>
 <p class="subtitle">도구의 선택부터 웹페이지 활용까지</p></div>
 <div class="cover-tracks" aria-label="세 도구의 관측 방식">
  <div class="cover-track sp"><b>simpleperf</b><div class="sample-dots">▏ ▏ ▏ ▏ ▏ ▏ ▏ ▏</div><span>어디에 집중됐나</span></div>
@@ -449,6 +449,7 @@ sudo bpftrace -l \
   'use strict';
   const $ = id => document.getElementById(id);
   const slides = Array.from(document.querySelectorAll('.slide'));
+  const talkTitle = slides[0].dataset.title;
   const slots = Array.from(document.querySelectorAll('.draft-slot'));
   const draftKey = 'performance-tools-talk-draft-v1';
   let current = 0, editing = false, startTime = null, elapsed = 0, imageTarget = null, statusTimeout;
@@ -505,7 +506,7 @@ sudo bpftrace -l \
       b.classList.toggle('current', i === current);
       if (i === current) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    document.title = (current + 1) + '. ' + slide.dataset.title + ' | 성능 관측 발표';
+    document.title = current === 0 ? talkTitle : `${current + 1}. ${slide.dataset.title} | ${talkTitle}`;
     updateTimer();
   }
   function toggleNotes() {

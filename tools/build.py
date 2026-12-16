@@ -8,6 +8,7 @@ from presenter import PAGES
 from presenter_html import render_guide
 
 ROOT = Path(__file__).resolve().parents[1]
+TALK_TITLE = 'Vibe Tracing'
 slides = []
 
 def add(title, section, start, end, body, reference, kind='', source=''):
@@ -29,9 +30,9 @@ BT='https://bpftrace.org/docs/release_024/language'
 BC='https://bpftrace.org/docs/release_024/cli'
 BS='https://bpftrace.org/docs/release_024/stdlib'
 
-add('느린 이유를 찾는 세 가지 시선', '시작', 0, 60, '''
+add(TALK_TITLE, '시작', 0, 60, f'''
 <div class="cover-copy"><p class="lead">bpftrace · simpleperf · ftrace</p>
-<h1>느린 이유를 찾는<br>세 가지 시선</h1>
+<h1 lang="en">{escape(TALK_TITLE)}</h1>
 <p class="subtitle">도구의 선택부터 웹페이지 활용까지</p></div>
 <div class="cover-tracks" aria-label="세 도구의 관측 방식">
  <div class="cover-track sp"><b>simpleperf</b><div class="sample-dots">▏ ▏ ▏ ▏ ▏ ▏ ▏ ▏</div><span>어디에 집중됐나</span></div>
@@ -335,7 +336,7 @@ appendix_count = len(slides) - main_count
 html='''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex"><meta name="color-scheme" content="light">
-<title>느린 이유를 찾는 세 가지 시선 | 성능 관측 발표</title>
+<title>'''+escape(TALK_TITLE)+'''</title>
 <style>'''+css+'''</style></head><body>
 <a class="skip-link" href="#deck">슬라이드로 이동</a>
 <main id="workspace"><div id="deck" tabindex="-1">'''+''.join(parts)+'''</div>
