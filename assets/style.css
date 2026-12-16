@@ -139,11 +139,12 @@ pre code{font-size:26px}
 .probe-grammar b{font-size:34px}
 .probe-grammar code{font-size:26px;color:var(--bt);white-space:nowrap}
 .probe-grammar span{font-size:24px;color:var(--muted)}
-.probe-examples{grid-template-columns:1fr 1.2fr 212px;align-items:center;gap:44px}
-.probe-portrait{margin:0}
-.probe-portrait img{display:block;width:100%;height:auto;border-radius:4px}
-.probe-portrait figcaption{margin-top:6px;font-size:16px;line-height:1.4;text-align:right}
-.probe-portrait a{color:var(--muted)}
+.probe-examples{grid-template-columns:1fr 1.2fr 244px;align-items:center;gap:44px}
+.probe-screenshot{margin:0}
+/* Frame the selected Probe in Blizzard's ProtossSD screenshot at native scale. */
+.probe-screenshot img{display:block;width:100%;height:208px;object-fit:none;object-position:-1378px -448px;border-radius:4px}
+.probe-screenshot figcaption{margin-top:6px;font-size:16px;line-height:1.4;text-align:right}
+.probe-screenshot a{color:var(--muted)}
 .measure-menu{display:flex;gap:45px;border-top:1px solid var(--line);padding-top:25px;font-size:29px;color:var(--bt);margin:20px 0}
 .measure-menu code{font-weight:700}
 .closing-lines{margin-top:24px}
