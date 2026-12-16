@@ -147,7 +147,6 @@ add('simpleperf: 대상 · 시간 · 스택', 'simpleperf', 420, 510, '''
 '''+code('''simpleperf record -p 1234 --call-graph fp --duration 10 -o perf.data
 simpleperf report -g -i perf.data''')+'''
 <div class="option-row" style="grid-template-columns:1fr 1.4fr 1.15fr 1.15fr 1.4fr;gap:20px"><p><code>-p 1234</code><span>수집할 프로세스</span></p><p><code>--call-graph fp</code><span>FP로 호출 스택 수집</span></p><p><code>--duration 10</code><span>10초 동안 측정</span></p><p><code>-o perf.data</code><span>수집 결과 저장</span></p><p><code>-g / -i perf.data</code><span>경로 표시 / 입력 파일</span></p></div>
-<div class="callout"><b>FP는 연결을 따라가고, DWARF는 복원 규칙을 읽습니다.</b><p>FP는 대체로 수집 부담이 작지만, 대상 코드에 프레임 포인터가 보존되어야 합니다.</p></div>
 <div class="takeaway">수집하는 10초 동안 느린 동작을 재현한 뒤, report로 함수별 비중과 호출 경로를 확인합니다.</div>''',
 '''옵션 설명
 • -p 1234: 수집 대상 프로세스의 PID를 지정합니다. 1234는 실제 값으로 바꿉니다.
