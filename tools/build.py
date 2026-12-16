@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate an offline-ready Korean presentation. No external assets."""
+from base64 import b64encode
 from pathlib import Path
 from html import escape
 import json
@@ -232,9 +233,18 @@ add('ftrace: 기다린 시간을 더 나눠보기', 'ftrace', 750, 840, '''
 • I/O는 입출력, 락은 공유 자원 사용을 조절하는 동기화 수단입니다. 잠든 원인이 I/O·락·타이머 중 무엇인지는 이 데이터만으로 특정하지 못합니다.
 실제 분석은 동일 TID·시계 기준·CPU 이동·유실·수집 구간 경계를 확인합니다. function_graph의 진입-복귀 시간도 스케줄링 시간 포함 옵션 등에 영향을 받으므로 CPU 시간과 바로 동일시하지 않습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">스케줄링·시간 해석</a> · <a href="{EV}">이벤트 필드</a>')
 
-add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 840, 900, '''
-<div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
-<div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
+probe_press_kit = 'https://blizzard.gamespress.com/StarCraft-Remastered-Announcement-Press-Kit'
+probe_image = b64encode((ROOT/'assets/starcraft-remastered-probe.jpg').read_bytes()).decode('ascii')
+add('bpftrace: 질문을 짧은 관측 프로그램으로', 'bpftrace', 840, 900, f'''
+<div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{{ @n = count(); }}</code><span>무엇을 남길까?</span></div></div>
+<div class="split probe-examples">
+  <div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div>
+  <div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div>
+  <figure class="probe-portrait">
+    <img src="data:image/jpeg;base64,{probe_image}" width="2240" height="2400" alt="스타크래프트: 리마스터의 프로토스 프로브">
+    <figcaption><a href="{probe_press_kit}">스타크래프트: 리마스터 · Blizzard</a></figcaption>
+  </figure>
+</div>
 <div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div>''',
 '''프로브 이름 읽기
 • tracepoint: 커널에 미리 정의된 이벤트 지점입니다. 뒤에 범주와 이벤트 이름을 붙입니다.

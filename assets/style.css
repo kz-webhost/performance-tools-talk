@@ -134,11 +134,16 @@ pre code{font-size:26px}
 .schedule-bars div{flex:5;background:#dce8ed;display:flex;align-items:center;justify-content:center;font-size:32px}
 .schedule-bars div+div{flex:3;background:#b7deda;border-left:3px solid var(--ft)}
 .timeline-label{border-bottom:2px solid var(--ft);text-align:center;padding:12px 0;font-size:24px;color:var(--ft)}
-.probe-grammar{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:24px;margin:16px 0}
-.probe-grammar>div{border-top:5px solid var(--bt);background:#edf2ff;padding:28px 24px;display:flex;flex-direction:column;gap:20px}
+.probe-grammar{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:24px;margin:8px 0}
+.probe-grammar>div{border-top:5px solid var(--bt);background:#edf2ff;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
 .probe-grammar b{font-size:34px}
 .probe-grammar code{font-size:26px;color:var(--bt);white-space:nowrap}
 .probe-grammar span{font-size:24px;color:var(--muted)}
+.probe-examples{grid-template-columns:1fr 1.2fr 212px;align-items:center;gap:44px}
+.probe-portrait{margin:0}
+.probe-portrait img{display:block;width:100%;height:auto;border-radius:4px}
+.probe-portrait figcaption{margin-top:6px;font-size:16px;line-height:1.4;text-align:right}
+.probe-portrait a{color:var(--muted)}
 .measure-menu{display:flex;gap:45px;border-top:1px solid var(--line);padding-top:25px;font-size:29px;color:var(--bt);margin:20px 0}
 .measure-menu code{font-weight:700}
 .closing-lines{margin-top:24px}
