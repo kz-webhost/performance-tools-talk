@@ -339,7 +339,7 @@ add('부록: 더 읽기와 예제', '부록 · 시간 외', None, None, f'''
 <p class="support">문서 확인: 2026-12-15 · bpftrace 예제는 0.24 문서 기준 · 최신 버전이라는 뜻은 아닙니다.</p>''',
 '')
 
-guide = render_guide(slides, PAGES, (ROOT/'assets/presenter.css').read_text())
+guide = render_guide(slides, PAGES, (ROOT/'assets/presenter.css').read_text(), (ROOT/'assets/presenter.js').read_text())
 (ROOT/'presenter-guide.html').write_text(guide)
 
 parts=[]

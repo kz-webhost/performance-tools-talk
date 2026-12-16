@@ -13,7 +13,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--link); text-underline-offset: .2em; }
-a:focus-visible, summary:focus-visible { outline: 3px solid #1d61d4; outline-offset: 4px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #1d61d4; outline-offset: 4px; }
 .skip { position: absolute; padding: .6rem 1rem; background: var(--paper); transform: translateY(-110%); }
 .skip:focus { transform: translateY(0); }
 .layout {
@@ -31,6 +31,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #1d61d4; outline-off
 .intro { grid-column: 1 / -1; border-bottom: 2px solid #254f99; padding: 0 0 1.5rem; }
 .intro h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.25rem); line-height: 1.2; letter-spacing: -.045em; }
 .intro p { margin: .55rem 0 1rem; color: var(--muted); font-size: 1.15rem; }
+.intro .shortcut-guide { margin: .7rem 0 0; font-size: .9rem; }
+#guide-fullscreen { margin-inline-start: .65rem; font: inherit; color: var(--link); padding: .15rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--paper); cursor: pointer; }
+kbd { font: inherit; padding: .08em .36em; border: 1px solid var(--line); border-radius: .2em; background: var(--paper); }
+#shortcut-status:not(:empty) { position: fixed; z-index: 1; inset: auto 1rem 1rem; width: fit-content; margin-inline: auto; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--paper); }
 .toc { position: sticky; top: 1.25rem; border: 0; padding: 0; }
 .toc > summary {
   display: flex;
@@ -131,6 +135,6 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 @media print {
   :root { background: #fff; }
   .layout { display: block; width: auto; margin: 0; }
-  .toc, .skip, .article-header a, .back { display: none; }
+  .toc, .skip, .article-header a, .back, .shortcut-guide, #guide-fullscreen, #shortcut-status { display: none; }
   article { break-inside: avoid; margin-bottom: .5rem; }
 }

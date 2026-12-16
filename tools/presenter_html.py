@@ -98,7 +98,7 @@ def render_reference(reference):
     return ''.join(parts)
 
 
-def render_guide(slides, presenter_pages, css):
+def render_guide(slides, presenter_pages, css, js):
     assert len(slides) == len(presenter_pages), 'Each slide needs a script and study entry'
     talk_title = escape(slides[0]['title'])
     articles = []
@@ -121,7 +121,7 @@ def render_guide(slides, presenter_pages, css):
   <p>{explanation}</p>{figure}
   {detail}
   <details><summary>{question}</summary><p>{answer}</p></details>
-  <div class="script"><h3>발표 대본</h3><p>{script}</p></div>
+  <div class="script"><h3 tabindex="-1">발표 대본</h3><p>{script}</p></div>
   {sources}
 </article>''')
 
@@ -149,6 +149,8 @@ def render_guide(slides, presenter_pages, css):
       <h1>발표자용 공부자료</h1>
       <p>{talk_title}</p>
       <a href="index.html">발표 슬라이드 열기</a>
+      <button id="guide-fullscreen" type="button" aria-keyshortcuts="F" hidden>전체 화면</button>
+      <p class="shortcut-guide"><kbd>F</kbd> 전체 화면 · <kbd>N</kbd> 현재 장의 발표 대본 · <kbd>O</kbd> 목차 접기/펼치기</p>
     </header>
     <details class="toc" open>
       <summary>목차</summary>
@@ -161,5 +163,7 @@ def render_guide(slides, presenter_pages, css):
       <p class="back"><a href="#top">목차로 돌아가기</a></p>
     </main>
   </div>
+  <div id="shortcut-status" role="status"></div>
+  <script>{js}</script>
 </body>
 </html>'''

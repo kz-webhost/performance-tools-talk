@@ -64,6 +64,11 @@
     $('notes-button').setAttribute('aria-pressed', String(!$('notes-panel').hidden));
     resize();
   }
+  function toggleOverview() {
+    const overview = $('overview');
+    if (overview.open) overview.close();
+    else overview.showModal();
+  }
   async function fullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -99,7 +104,7 @@
   $('next').addEventListener('click', () => go(current + 1));
   $('notes-button').addEventListener('click', toggleNotes);
   $('close-notes').addEventListener('click', toggleNotes);
-  $('overview-button').addEventListener('click', () => $('overview').showModal());
+  $('overview-button').addEventListener('click', toggleOverview);
   $('help-button').addEventListener('click', () => $('help').showModal());
   $('export-button').addEventListener('click', exportHtml);
   $('print-button').addEventListener('click', () => window.print());
@@ -111,14 +116,18 @@
   });
   $('timer-reset').addEventListener('click', () => { elapsed = 0; startTime = null; updateTimer(); });
   window.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.target.isContentEditable || event.target.closest('input,textarea,select') || document.querySelector('dialog[open]')) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.target.isContentEditable || event.target.closest('input,textarea,select')) return;
     if (event.target.closest('button,a') && ['Enter',' '].includes(event.key)) return;
-    const key = event.key.toLowerCase();
+    const shortcutKeys = { KeyF: 'f', KeyN: 'n', KeyO: 'o' };
+    const key = shortcutKeys[event.code] || event.key.toLowerCase();
+    if (event.repeat && ['f', 'n', 'o'].includes(key)) return;
+    const openDialog = document.querySelector('dialog[open]');
+    if (openDialog && !(openDialog.id === 'overview' && key === 'o')) return;
     const actions = {
       arrowright: () => go(current + 1), arrowdown: () => go(current + 1), pagedown: () => go(current + 1), ' ': () => go(current + 1),
       arrowleft: () => go(current - 1), arrowup: () => go(current - 1), pageup: () => go(current - 1),
       home: () => go(0), end: () => go(slides.length - 1), f: fullscreen, n: toggleNotes,
-      o: () => $('overview').showModal(), p: () => window.print(), '?': () => $('help').showModal()
+      o: toggleOverview, p: () => window.print(), '?': () => $('help').showModal()
     };
     if (actions[key]) { event.preventDefault(); actions[key](); }
   });
