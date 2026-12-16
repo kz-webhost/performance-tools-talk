@@ -3,10 +3,7 @@
   const $ = id => document.getElementById(id);
   const slides = Array.from(document.querySelectorAll('.slide'));
   const talkTitle = slides[0].dataset.title;
-  const slots = Array.from(document.querySelectorAll('.draft-slot'));
-  const draftKey = 'performance-tools-talk-draft-v1';
-  let current = 0, editing = false, startTime = null, elapsed = 0, imageTarget = null, statusTimeout;
-  document.body.classList.remove('editing');
+  let current = 0, startTime = null, elapsed = 0, statusTimeout;
   $('notes-panel').hidden = true;
   document.querySelectorAll('dialog').forEach(d => d.removeAttribute('open'));
 
@@ -74,99 +71,20 @@
       else say('이 브라우저에서는 브라우저 메뉴의 전체 화면을 사용하세요.');
     } catch { say('브라우저 메뉴의 전체 화면을 사용하세요.'); }
   }
-  function draftData() {
-    const data = {};
-    slots.forEach(slot => {
-      const img = slot.querySelector('img');
-      if (img) data[slot.dataset.key] = { image: img.src };
-      else if (slot.textContent.trim()) data[slot.dataset.key] = { text: slot.textContent };
-    });
-    return data;
-  }
-  function persist() {
-    try { localStorage.setItem(draftKey, JSON.stringify(draftData())); }
-    catch { say('브라우저 저장 공간이 부족합니다. HTML 저장으로 내용을 보관하세요.'); }
-  }
-  function applyDraft(data) {
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return;
-    slots.forEach(slot => {
-      slot.replaceChildren();
-      const value = data[slot.dataset.key];
-      if (value && typeof value.image === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(value.image)) {
-        const img = document.createElement('img');
-        img.src = value.image;
-        img.alt = slot.getAttribute('aria-label');
-        slot.append(img);
-      } else if (value && typeof value.text === 'string') slot.textContent = value.text;
-    });
-  }
-  function toggleEdit() {
-    editing = !editing;
-    document.body.classList.toggle('editing', editing);
-    $('edit-button').setAttribute('aria-pressed', String(editing));
-    slots.forEach(slot => { slot.contentEditable = String(editing); });
-    if (editing) say('래핑툴 슬라이드의 빈 영역을 편집할 수 있습니다. 텍스트는 자동 저장됩니다.');
-  }
   function exportHtml() {
     const clone = document.documentElement.cloneNode(true);
-    clone.querySelector('#saved-draft').textContent = JSON.stringify(draftData()).replace(/</g, '\\u003c');
-    clone.querySelector('body').classList.remove('editing');
-    clone.querySelectorAll('.draft-slot').forEach(slot => slot.setAttribute('contenteditable', 'false'));
     clone.querySelectorAll('dialog').forEach(d => d.removeAttribute('open'));
+    clone.querySelector('#overview-list').replaceChildren();
     clone.querySelector('#notes-panel').hidden = true;
     clone.querySelector('#status').hidden = true;
     clone.querySelector('#notes-button').setAttribute('aria-pressed', 'false');
-    clone.querySelector('#edit-button').setAttribute('aria-pressed', 'false');
     const blob = new Blob(['<!doctype html>\n' + clone.outerHTML], {type:'text/html;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url; link.download = 'performance-tools-talk.html'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    say('작성 내용을 포함한 HTML을 저장했습니다. 게시된 원본은 바뀌지 않습니다.');
+    say('발표 슬라이드를 HTML 파일로 저장했습니다.');
   }
-
-  slots.forEach(slot => {
-    slot.contentEditable = 'false';
-    slot.addEventListener('input', persist);
-    slot.addEventListener('paste', event => {
-      if (!editing) return;
-      event.preventDefault();
-      const text = event.clipboardData.getData('text/plain');
-      const selection = window.getSelection();
-      if (selection.rangeCount && slot.contains(selection.anchorNode) && slot.contains(selection.focusNode)) {
-        const range = selection.getRangeAt(0); range.deleteContents();
-        const node = document.createTextNode(text); range.insertNode(node);
-        range.setStartAfter(node); range.collapse(true); selection.removeAllRanges(); selection.addRange(range);
-      }
-      persist();
-    });
-  });
-  try {
-    const embedded = JSON.parse($('saved-draft').textContent);
-    if (Object.keys(embedded).length) applyDraft(embedded);
-    else {
-      let local = {};
-      try { local = JSON.parse(localStorage.getItem(draftKey) || '{}'); } catch { /* Storage is optional. */ }
-      applyDraft(local);
-    }
-  } catch { /* Empty draft remains usable without storage. */ }
-  document.querySelectorAll('.image-insert').forEach(button => button.addEventListener('click', () => {
-    imageTarget = slots.find(s => s.dataset.key === button.dataset.slot);
-    $('image-file').value = ''; $('image-file').click();
-  }));
-  $('image-file').addEventListener('change', () => {
-    const file = $('image-file').files[0];
-    if (!file || !imageTarget) return;
-    if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) return say('PNG, JPEG, WebP, GIF 파일을 선택하세요.');
-    if (file.size > 5 * 1024 * 1024) return say('이미지는 5MB 이하로 줄여서 넣어주세요.');
-    const target = imageTarget;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = document.createElement('img'); img.src = reader.result; img.alt = target.getAttribute('aria-label');
-      target.replaceChildren(img); persist();
-    };
-    reader.readAsDataURL(file);
-  });
 
   slides.forEach((s, i) => {
     const b = document.createElement('button');
@@ -183,7 +101,6 @@
   $('close-notes').addEventListener('click', toggleNotes);
   $('overview-button').addEventListener('click', () => $('overview').showModal());
   $('help-button').addEventListener('click', () => $('help').showModal());
-  $('edit-button').addEventListener('click', toggleEdit);
   $('export-button').addEventListener('click', exportHtml);
   $('print-button').addEventListener('click', () => window.print());
   $('fullscreen-button').addEventListener('click', fullscreen);
@@ -201,17 +118,17 @@
       arrowright: () => go(current + 1), arrowdown: () => go(current + 1), pagedown: () => go(current + 1), ' ': () => go(current + 1),
       arrowleft: () => go(current - 1), arrowup: () => go(current - 1), pageup: () => go(current - 1),
       home: () => go(0), end: () => go(slides.length - 1), f: fullscreen, n: toggleNotes,
-      o: () => $('overview').showModal(), e: toggleEdit, p: () => window.print(), '?': () => $('help').showModal()
+      o: () => $('overview').showModal(), p: () => window.print(), '?': () => $('help').showModal()
     };
     if (actions[key]) { event.preventDefault(); actions[key](); }
   });
   let touchStart = null;
   $('deck').addEventListener('touchstart', e => {
-    if (editing || e.target.closest('a,button,[contenteditable=true]')) return;
+    if (e.target.closest('a,button')) return;
     touchStart = {x:e.changedTouches[0].clientX, y:e.changedTouches[0].clientY};
   }, {passive:true});
   $('deck').addEventListener('touchend', e => {
-    if (!touchStart || editing) return;
+    if (!touchStart) return;
     const dx = e.changedTouches[0].clientX - touchStart.x, dy = e.changedTouches[0].clientY - touchStart.y;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
     touchStart = null;

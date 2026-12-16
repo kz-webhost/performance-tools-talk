@@ -15,7 +15,6 @@ with sync_playwright() as p:
     page.goto(URL)
     page.wait_for_selector('.slide.active')
     assert page.locator('.slide.active').get_attribute('id')=='slide-1'
-    assert page.locator('.draft-slot').evaluate_all('(slots)=>slots.every(s=>!s.textContent.trim()&&!s.querySelector("img"))')
     slide_count = page.locator('.slide').count()
     overflow=[]
     for i in range(1, slide_count + 1):
@@ -48,26 +47,18 @@ with sync_playwright() as p:
     assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-15'
     page.keyboard.press('ArrowRight')
     assert page.locator('.slide.active').get_attribute('id') == 'slide-16'
-    page.keyboard.press('e')
-    slot=page.locator('[data-key="wrapper-first-url"]')
-    slot.fill('검증용 임시 문장')
-    page.reload(); assert slot.inner_text()=='검증용 임시 문장'
-    page.keyboard.press('e')
-    page.locator('[data-slot="wrapper-first-env"]').click()
-    page.locator('#image-file').set_input_files(str(OUT/'slide-01.png'))
-    page.wait_for_selector('[data-key="wrapper-first-env"] img')
+    assert page.locator('.slide.active .slide-header').inner_text() == '정리'
+    assert page.locator('#study-link').get_attribute('href') == 'presenter-guide.html#slide-16'
     with page.expect_download() as d:
         page.locator('#export-button').click()
     download=d.value
     download.save_as(str(OUT/'exported.html'))
     exported=context.new_page(); exported.on('pageerror',lambda e: errors.append(str(e)))
     exported.goto((OUT/'exported.html').as_uri()+'#slide-16')
-    assert exported.locator('[data-key="wrapper-first-url"]').inner_text()=='검증용 임시 문장'
-    assert exported.locator('[data-key="wrapper-first-env"] img').count()==1
+    assert exported.locator('.slide.active .slide-header').inner_text() == '정리'
+    assert exported.locator('#overview-list button').count() == slide_count
     assert 'noindex' in exported.locator('meta[name="robots"]').get_attribute('content')
     exported.close()
-    page.evaluate('localStorage.clear()'); page.reload()
-    assert not slot.inner_text()
     page.locator('#timer').click()
     page.wait_for_function('document.getElementById("timer").textContent!=="Ⅱ 00:00"',timeout=4000)
     page.locator('#timer').click(); assert page.locator('#timer').inner_text().startswith('▶')
@@ -94,5 +85,5 @@ with sync_playwright() as p:
     assert m.locator('.slide.active').inner_text() == '시연'
     assert not errors,errors
     browser.close()
-print(json.dumps({'slides':slide_count,'pdf_pages':count,'overflow':overflow,'browser_errors':errors,'checks':'keyboard, notes, overview, demo, edit persistence, image insertion, HTML export, timer, fullscreen, print, mobile'},ensure_ascii=False,indent=2))
+print(json.dumps({'slides':slide_count,'pdf_pages':count,'overflow':overflow,'browser_errors':errors,'checks':'keyboard, notes, overview, demo, HTML export, timer, fullscreen, print, mobile'},ensure_ascii=False,indent=2))
 if overflow: raise SystemExit(1)

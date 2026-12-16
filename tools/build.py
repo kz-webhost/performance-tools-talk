@@ -18,11 +18,6 @@ def add(title, section, start, end, body, reference, kind='', source=''):
 def code(text):
     return '<pre><code>' + escape(text.strip()) + '</code></pre>'
 
-def blank(key, label, hint):
-    return f'''<div class="slot-wrap"><span class="slot-label">{label}</span>
-      <div class="draft-slot" data-key="{key}" data-hint="{hint}" aria-label="{label}"></div>
-      <button class="image-insert" data-slot="{key}" type="button">이미지 넣기</button></div>'''
-
 SP='https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/executable_commands_reference.md'
 FT='https://docs.kernel.org/trace/ftrace.html'
 EV='https://docs.kernel.org/trace/events.html'
@@ -58,8 +53,8 @@ add('목차', '발표 흐름', 120, 180, '''
  <a href="#slide-9" class="ft" style="--part:4"><b>ftrace</b></a>
  <a href="#slide-12" class="bt" style="--part:4"><b>bpftrace</b></a>
  <a href="#slide-15" style="--part:8"><b>시연</b></a>
- <a href="#slide-16" style="--part:2"><b>첫 사용<br>정리</b></a>
- <a href="#slide-18" style="--part:3"><b>질문</b></a>
+ <a href="#slide-16" style="--part:2"><b>정리</b></a>
+ <a href="#slide-17" style="--part:3"><b>질문</b></a>
 </div>
 <div class="three-goals"><p><b>고르기</b><span>내 질문에 맞는 도구</span></p><p><b>실행하기</b><span>최소 설정과 수집</span></p><p><b>읽기</b><span>결과가 말하는 것과 한계</span></p></div>
 <div class="takeaway">발표가 끝나면, 자기 문제로 첫 측정을 시작할 수 있게.</div>''',
@@ -270,12 +265,7 @@ add('bpftrace: 집계가 답하는 질문을 확인하기', 'bpftrace', 930, 102
 질문에 맞는 이벤트
 호출 진입은 요청을 관측한 것이므로 성공이나 처리량을 알려주지 않습니다. 90회가 10회보다 많다는 사실만으로 해당 스레드가 더 느리거나 병목이라고 결론내릴 수는 없습니다. 반환 바이트는 sys_exit_read의 반환값을 봐야 합니다. 지연은 진입 시각을 저장하고 복귀 때 차이를 계산합니다. 스레드 식별·누락 이벤트·맵 정리도 필요합니다. 진입-복귀의 경과 시간은 그 사이 대기가 포함될 수 있으므로 CPU 실행 시간과 구분합니다.''', 'tool-slide bt-slide', f'<a href="{BS}">집계 함수</a> · <a href="{BT}">tracepoint</a>')
 
-add('시연', '웹 시연', 1020, 1500, '', '', 'demo')
-
-add('첫 사용: 여기서 시작하세요', '첫 사용 · 작성 예정', 1500, 1560, '''
-<div class="author-guide"><b>작성 가이드</b><span>실제 접속 주소, 지원 환경·권한, 따라 할 예제 하나, 실패 시 확인할 곳을 넣으세요.</span></div>
-<div class="onboarding-slots">'''+blank('wrapper-first-url','접속 주소','실제 주소 작성')+blank('wrapper-first-env','지원 환경 · 필요한 권한','실제 내용 작성')+blank('wrapper-first-example','첫 예제 · 문제 확인 경로','실제 내용 작성')+'''</div>''',
-'', 'placeholder')
+add('시연', '웹 시연', 1020, 1560, '', '', 'demo')
 
 add('첫 측정은 작게, 해석은 질문에 맞게', '정리', 1560, 1620, '''
 <div class="closing-lines"><p><span class="sp">simpleperf</span><strong>CPU 사용이 집중된 경로</strong></p><p><span class="ft">ftrace</span><strong>이벤트의 순서와 시간 구간</strong></p><p><span class="bt">bpftrace</span><strong>내 조건에 맞춘 관측과 집계</strong></p></div>
@@ -341,12 +331,11 @@ html='''<!doctype html>
 <a class="skip-link" href="#deck">슬라이드로 이동</a>
 <main id="workspace"><div id="deck" tabindex="-1">'''+''.join(parts)+'''</div>
 <aside id="notes-panel" hidden aria-label="발표자 노트"><div class="panel-heading"><h2>발표자 노트</h2><button id="close-notes" aria-label="노트 닫기">×</button></div><h3 id="notes-title"></h3><div id="notes-copy"></div><h3>다음 슬라이드</h3><p id="next-title"></p><p class="panel-help"><a id="study-link" href="presenter-guide.html#slide-1" target="_blank" rel="noopener">이 장의 공부자료 열기</a></p></aside></main>
-<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="edit-button" aria-pressed="false" title="빈 영역 편집 (E)">편집</button><button id="export-button" title="작성한 내용이 포함된 단일 HTML 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
+<nav class="toolbar" aria-label="발표 조작"><div class="nav-controls"><button id="prev" aria-label="이전 슬라이드">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드">→</button><button id="overview-button" aria-label="목차 열기" title="목차 (O)">목차</button></div><div class="timer-controls"><button id="timer" title="타이머 시작 / 일시 정지">▶ 00:00</button><button id="timer-reset" aria-label="타이머 초기화" title="타이머 초기화">↺</button></div><div class="view-controls"><button id="notes-button" aria-pressed="false" title="발표자 노트 (N)">노트</button><button id="export-button" title="발표 슬라이드를 단일 HTML로 저장">HTML 저장</button><button id="print-button" title="인쇄 / PDF로 저장 (P)">인쇄</button><button id="fullscreen-button" title="전체 화면 (F)">전체 화면</button><button id="help-button" aria-label="단축키 도움말">?</button></div></nav>
 <div id="progress" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="'''+str(len(slides))+'''"><div></div></div>
 <dialog id="overview"><div class="dialog-head"><h2>발표 목차</h2><button data-close="overview" aria-label="목차 닫기">×</button></div><p>본 발표 '''+str(main_count)+'''장 / 부록 '''+str(appendix_count)+'''장</p><div id="overview-list"></div></dialog>
-<dialog id="help"><div class="dialog-head"><h2>발표 조작</h2><button data-close="help" aria-label="도움말 닫기">×</button></div><dl><dt>→ / Space / Page Down</dt><dd>다음 슬라이드</dd><dt>← / Page Up</dt><dd>이전 슬라이드</dd><dt>Home / End</dt><dd>처음 / 마지막</dd><dt>F / N / O</dt><dd>전체 화면 / 발표자 노트 / 목차</dd><dt>E / P</dt><dd>빈 영역 편집 / 인쇄</dd></dl><p>편집을 켜면 래핑툴의 빈 영역에 글이나 이미지를 넣을 수 있습니다. 이 브라우저에 자동 저장되며, HTML 저장으로 작성 내용을 포함한 파일을 받을 수 있습니다.</p><p>타이머는 눌러서 시작·일시 정지합니다. 자동으로 슬라이드를 넘기지 않습니다.</p></dialog>
-<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-<p id="status" role="status" hidden></p><script id="saved-draft" type="application/json">{}</script>
+<dialog id="help"><div class="dialog-head"><h2>발표 조작</h2><button data-close="help" aria-label="도움말 닫기">×</button></div><dl><dt>→ / Space / Page Down</dt><dd>다음 슬라이드</dd><dt>← / Page Up</dt><dd>이전 슬라이드</dd><dt>Home / End</dt><dd>처음 / 마지막</dd><dt>F / N / O</dt><dd>전체 화면 / 발표자 노트 / 목차</dd><dt>P</dt><dd>인쇄</dd></dl><p>타이머는 눌러서 시작·일시 정지합니다. 자동으로 슬라이드를 넘기지 않습니다.</p></dialog>
+<p id="status" role="status" hidden></p>
 <script>'''+js+'''</script></body></html>'''
 (ROOT/'index.html').write_text(html)
 (ROOT/'404.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noimageindex"><title>페이지를 찾을 수 없습니다</title></head><body><h1>페이지를 찾을 수 없습니다</h1><p><a href="./">발표로 돌아가기</a></p></body></html>''')
