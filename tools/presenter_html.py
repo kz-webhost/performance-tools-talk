@@ -13,6 +13,22 @@ GROUPS = (
     ('정리와 부록', 17, 19),
 )
 
+FTRACE_ROLES = '''<section class="trace-roles" aria-labelledby="trace-roles-title">
+  <h3 id="trace-roles-title">ftrace의 Producer와 Consumer</h3>
+  <ol class="trace-flow">
+    <li><strong>Producer · 커널의 기록 코드</strong><span>스케줄러에서 <code>sched_switch</code>가 발생하면, 활성화된 ftrace 이벤트가 필터 조건에 맞는 전환을 기록합니다.</span></li>
+    <li><strong>CPU별 링 버퍼</strong><span>이벤트의 시각과 필드(<code>prev_pid</code>, <code>next_pid</code> 등)를 읽을 때까지 담아 두는 커널 메모리입니다.</span></li>
+    <li><strong>Consumer · 읽는 프로세스</strong><span><code>cat trace_pipe</code> 같은 프로세스가 버퍼의 기록을 꺼냅니다. 읽은 기록은 소비되며 버퍼가 비면 다음 이벤트를 기다립니다.</span></li>
+  </ol>
+  <h4><code>trace</code>와 <code>trace_pipe</code>를 언제 쓰나요?</h4>
+  <dl class="trace-readers">
+    <dt><code>cat trace</code></dt><dd>발표의 짧은 수집처럼 기록을 멈춘 뒤, 버퍼에 남은 내용을 확인합니다. 읽은 기록을 소비하지 않아 버퍼가 그대로면 다시 볼 수 있습니다.</dd>
+    <dt><code>cat trace_pipe</code></dt><dd>수집 중 들어오는 이벤트를 실시간으로 읽을 때 사용합니다. 같은 인스턴스에서 이미 꺼낸 이벤트는 다른 <code>trace_pipe</code> 읽기에도 다시 나오지 않습니다.</dd>
+  </dl>
+  <p>기록 속도가 읽는 속도보다 빨라 버퍼가 가득 차면 유실이 생길 수 있습니다. 기본인 <code>overwrite=1</code>에서는 오래된 기록을 덮어씁니다. <code>overwrite=0</code>(producer/consumer 모드)에서는 빈 공간이 생길 때까지 새 기록이 버려집니다. 두 모드 모두 기록자와 읽는 쪽의 역할은 같습니다.</p>
+  <p class="sources"><a href="https://docs.kernel.org/trace/ftrace.html#trace-pipe">Linux 커널 문서 · trace와 trace_pipe</a> · <a href="https://docs.kernel.org/trace/ring-buffer-design.html#the-generic-ring-buffer">Linux 커널 문서 · 링 버퍼 동작</a></p>
+</section>'''
+
 UNWINDING_FIGURE = '''<figure class="unwind-diagram" aria-labelledby="unwind-title">
   <h3 id="unwind-title">FP와 DWARF로 같은 호출 스택 복원하기</h3>
   <div class="unwind-sample">

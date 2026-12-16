@@ -80,6 +80,15 @@ details ul { padding-inline-start: 1.4rem; }
 details li + li { margin-block-start: .4rem; }
 pre { overflow: auto; padding: .95rem 1.1rem; background: #eef3fa; font-size: .9rem; line-height: 1.5; }
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.trace-roles { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); background: #f6f8fc; word-break: keep-all; }
+.trace-roles h3, .trace-roles h4 { margin: 0; line-height: 1.45; }
+.trace-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: .8rem 0 1.25rem; padding: 0; list-style: none; }
+.trace-flow li { padding: .7rem; background: var(--paper); border-top: .2rem solid #087e83; font-size: .9rem; }
+.trace-flow span { display: block; margin-top: .3rem; }
+.trace-readers { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1rem; }
+.trace-readers dt { font-weight: 650; }
+.trace-readers dd { margin: 0; }
+.trace-roles code { overflow-wrap: anywhere; }
 .unwind-diagram { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); background: #f6f8fc; word-break: keep-all; }
 .unwind-diagram h3, .unwind-method h4 { margin: 0; line-height: 1.45; }
 .unwind-sample, .unwind-result {
@@ -129,6 +138,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   article { padding: 1rem; }
 }
 @media (max-width: 520px) {
+  .trace-flow, .trace-readers { grid-template-columns: minmax(0, 1fr); }
   .unwind-method dl { grid-template-columns: minmax(0, 1fr); }
   .unwind-method dt:not(:first-child) { margin-top: .3rem; }
 }

@@ -87,6 +87,15 @@ details ul { padding-inline-start: 1.4rem; }
 details li + li { margin-block-start: .4rem; }
 pre { overflow: auto; padding: .95rem 1.1rem; background: #eef3fa; font-size: .9rem; line-height: 1.5; }
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.trace-roles { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); background: #f6f8fc; word-break: keep-all; }
+.trace-roles h3, .trace-roles h4 { margin: 0; line-height: 1.45; }
+.trace-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: .8rem 0 1.25rem; padding: 0; list-style: none; }
+.trace-flow li { padding: .7rem; background: var(--paper); border-top: .2rem solid #087e83; font-size: .9rem; }
+.trace-flow span { display: block; margin-top: .3rem; }
+.trace-readers { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1rem; }
+.trace-readers dt { font-weight: 650; }
+.trace-readers dd { margin: 0; }
+.trace-roles code { overflow-wrap: anywhere; }
 .unwind-diagram { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); background: #f6f8fc; word-break: keep-all; }
 .unwind-diagram h3, .unwind-method h4 { margin: 0; line-height: 1.45; }
 .unwind-sample, .unwind-result {
@@ -136,6 +145,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   article { padding: 1rem; }
 }
 @media (max-width: 520px) {
+  .trace-flow, .trace-readers { grid-template-columns: minmax(0, 1fr); }
   .unwind-method dl { grid-template-columns: minmax(0, 1fr); }
   .unwind-method dt:not(:first-child) { margin-top: .3rem; }
 }
@@ -303,6 +313,21 @@ simpleperf report -g -i perf.data</code></pre><p>옵션 설명</p><ul><li>-p 123
   <header class="article-header"><h2 id="heading-10"><span class="page-number">10</span> ftrace: 커널에서 일어난 순서를 보기</h2>
   <a href="index.html#slide-10">슬라이드 보기</a></header>
   <p>tracefs는 설정과 결과를 파일처럼 보여주는 커널 인터페이스입니다. 이 발표의 ftrace 예제는 스케줄링 이벤트를 고릅니다. function은 커널 함수 진입을 관찰하고, function_graph는 진입과 복귀를 연결해 중첩 호출 흐름을 보여줍니다.</p>
+  <section class="trace-roles" aria-labelledby="trace-roles-title">
+  <h3 id="trace-roles-title">ftrace의 Producer와 Consumer</h3>
+  <ol class="trace-flow">
+    <li><strong>Producer · 커널의 기록 코드</strong><span>스케줄러에서 <code>sched_switch</code>가 발생하면, 활성화된 ftrace 이벤트가 필터 조건에 맞는 전환을 기록합니다.</span></li>
+    <li><strong>CPU별 링 버퍼</strong><span>이벤트의 시각과 필드(<code>prev_pid</code>, <code>next_pid</code> 등)를 읽을 때까지 담아 두는 커널 메모리입니다.</span></li>
+    <li><strong>Consumer · 읽는 프로세스</strong><span><code>cat trace_pipe</code> 같은 프로세스가 버퍼의 기록을 꺼냅니다. 읽은 기록은 소비되며 버퍼가 비면 다음 이벤트를 기다립니다.</span></li>
+  </ol>
+  <h4><code>trace</code>와 <code>trace_pipe</code>를 언제 쓰나요?</h4>
+  <dl class="trace-readers">
+    <dt><code>cat trace</code></dt><dd>발표의 짧은 수집처럼 기록을 멈춘 뒤, 버퍼에 남은 내용을 확인합니다. 읽은 기록을 소비하지 않아 버퍼가 그대로면 다시 볼 수 있습니다.</dd>
+    <dt><code>cat trace_pipe</code></dt><dd>수집 중 들어오는 이벤트를 실시간으로 읽을 때 사용합니다. 같은 인스턴스에서 이미 꺼낸 이벤트는 다른 <code>trace_pipe</code> 읽기에도 다시 나오지 않습니다.</dd>
+  </dl>
+  <p>기록 속도가 읽는 속도보다 빨라 버퍼가 가득 차면 유실이 생길 수 있습니다. 기본인 <code>overwrite=1</code>에서는 오래된 기록을 덮어씁니다. <code>overwrite=0</code>(producer/consumer 모드)에서는 빈 공간이 생길 때까지 새 기록이 버려집니다. 두 모드 모두 기록자와 읽는 쪽의 역할은 같습니다.</p>
+  <p class="sources"><a href="https://docs.kernel.org/trace/ftrace.html#trace-pipe">Linux 커널 문서 · trace와 trace_pipe</a> · <a href="https://docs.kernel.org/trace/ring-buffer-design.html#the-generic-ring-buffer">Linux 커널 문서 · 링 버퍼 동작</a></p>
+</section>
   <details><summary>명령과 개념 더 보기</summary><p>화면의 용어</p><ul><li>sched_switch: 한 스레드에서 다른 스레드로 CPU 실행을 전환하는 이벤트입니다.</li><li>sched_wakeup: 스레드를 실행 가능한 상태로 깨우는 이벤트입니다. 깨워졌다고 즉시 CPU를 받는 것은 아닙니다.</li><li>function: 선택한 커널 함수의 진입을 추적합니다.</li><li>function_graph: 커널 함수의 진입과 복귀를 추적해 중첩 호출 흐름과 소요 시간을 봅니다.</li><li>tracefs: 설정과 결과를 파일처럼 읽고 쓰는 인터페이스입니다. 일반적으로 /sys/kernel/tracing에서 접근합니다.</li><li>TID: 개별 스레드의 식별자입니다. 프로세스 전체를 나타내는 PID와 구분합니다.</li></ul><p>함수 추적과 이벤트 추적은 다른 설정이며 오늘의 명령 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.</p></details>
   <details><summary>스레드가 깨워졌다는 이벤트가 찍히면 CPU에서 실행 중인가요?</summary><p>깨워진 스레드는 실행 가능해집니다. 실제 CPU를 받은 시점은 해당 TID가 sched_switch의 next_pid로 등장하는 기록에서 찾습니다.</p></details>
   <div class="script"><h3 tabindex="-1">발표 대본</h3><p>ftrace에서는 커널에서 무슨 일이 어떤 순서로 일어났는지 봅니다. sched_switch는 CPU에서 실행하는 스레드가 바뀐 시점이고, sched_wakeup은 잠들었던 스레드가 실행 가능한 상태가 된 시점입니다. 두 이벤트를 이어 보면 대상 스레드가 CPU를 떠난 뒤 다시 실행되기까지의 구간을 조사할 수 있습니다.</p></div>

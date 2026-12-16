@@ -6,7 +6,7 @@ from html import escape
 import json
 
 from presenter import PAGES
-from presenter_html import UNWINDING_FIGURE, render_guide
+from presenter_html import FTRACE_ROLES, UNWINDING_FIGURE, render_guide
 
 ROOT = Path(__file__).resolve().parents[1]
 TALK_TITLE = 'Vibe Tracing'
@@ -195,7 +195,7 @@ add('ftrace: 커널에서 일어난 순서를 보기', 'ftrace', 600, 660, '''
 • tracefs: 설정과 결과를 파일처럼 읽고 쓰는 인터페이스입니다. 일반적으로 /sys/kernel/tracing에서 접근합니다.
 • TID: 개별 스레드의 식별자입니다. 프로세스 전체를 나타내는 PID와 구분합니다.
 
-함수 추적과 이벤트 추적은 다른 설정이며 오늘의 명령 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">ftrace</a> · <a href="{EV}">이벤트 추적</a>')
+함수 추적과 이벤트 추적은 다른 설정이며 오늘의 명령 예시는 이벤트로 한정합니다. Android에서는 커널 설정과 권한, SELinux 정책에 따라 직접 접근이 제한될 수 있습니다.''', 'tool-slide ft-slide', f'<a href="{FT}">ftrace</a> · <a href="{EV}">이벤트 추적</a>', guide_figure=FTRACE_ROLES)
 
 add('ftrace: 켜기 전에 범위를 제한하기', 'ftrace', 660, 750, '''
 <p class="support">Linux root 셸 예시 · tracefs 마운트 필요 · 1234는 대상 <b>TID</b> · 새 인스턴스 이름 사용</p>
