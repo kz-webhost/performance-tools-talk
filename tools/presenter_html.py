@@ -150,10 +150,12 @@ def render_guide(slides, presenter_pages, css):
       <p>{talk_title}</p>
       <a href="index.html">발표 슬라이드 열기</a>
     </header>
-    <nav aria-labelledby="toc-title">
-      <h2 id="toc-title">슬라이드 목차</h2>
-      {''.join(toc)}
-    </nav>
+    <details class="toc" open>
+      <summary>목차</summary>
+      <nav aria-label="슬라이드 목차">
+        {''.join(toc)}
+      </nav>
+    </details>
     <main id="contents" aria-label="페이지별 해설">
       {''.join(articles)}
       <p class="back"><a href="#top">목차로 돌아가기</a></p>

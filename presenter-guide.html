@@ -31,11 +31,39 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #1d61d4; outline-off
   width: min(100% - 3rem, 76rem);
   margin: 2.5rem auto 4rem;
 }
+.layout:has(> .toc:not([open])) {
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
 .intro { grid-column: 1 / -1; border-bottom: 2px solid #254f99; padding: 0 0 1.5rem; }
 .intro h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.25rem); line-height: 1.2; letter-spacing: -.045em; }
 .intro p { margin: .55rem 0 1rem; color: var(--muted); font-size: 1.15rem; }
-nav { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; padding: 0 .85rem .75rem .25rem; }
-nav h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+.toc { position: sticky; top: 1.25rem; border: 0; padding: 0; }
+.toc > summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: max-content;
+  max-width: 100%;
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--paper);
+  list-style: none;
+  white-space: nowrap;
+}
+.toc > summary::-webkit-details-marker { display: none; }
+.toc > summary::before {
+  content: "";
+  width: .42em;
+  height: .42em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.toc[open] > summary::before { transform: rotate(135deg); }
+.toc > summary:hover { background: #edf3fd; }
+.toc nav { max-height: calc(100vh - 5.5rem); overflow: auto; padding: 0 .85rem .75rem .25rem; }
 nav h3 { margin: .9rem 0 .25rem; color: var(--muted); font-size: .85rem; }
 nav ul { margin: 0; padding: 0; list-style: none; }
 nav a { display: block; padding: .28rem .25rem; font-size: .9rem; line-height: 1.45; text-decoration: none; }
@@ -99,8 +127,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .source-list h3 { margin-bottom: .2rem; }
 @media (max-width: 740px) {
   .layout { display: block; width: calc(100% - 1.5rem); margin-top: 1.5rem; }
-  nav { position: static; max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; margin: 1rem 0; }
-  nav h2 { grid-column: 1 / -1; margin-bottom: 0; }
+  .toc { position: static; margin: 1rem 0; }
+  .toc nav { max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
   article { padding: 1rem; }
 }
 @media (max-width: 520px) {
@@ -110,7 +138,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 @media print {
   :root { background: #fff; }
   .layout { display: block; width: auto; margin: 0; }
-  nav, .skip, .article-header a, .back { display: none; }
+  .toc, .skip, .article-header a, .back { display: none; }
   article { break-inside: avoid; margin-bottom: .5rem; }
 }
 </style>
@@ -123,10 +151,12 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
       <p>Vibe Tracing</p>
       <a href="index.html">발표 슬라이드 열기</a>
     </header>
-    <nav aria-labelledby="toc-title">
-      <h2 id="toc-title">슬라이드 목차</h2>
-      <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> Vibe Tracing</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> CPU 샘플링과 이벤트 추적</a></li><li><a href="#slide-8"><span>08</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-9"><span>09</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-10"><span>10</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-11"><span>11</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-12"><span>12</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-13"><span>13</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-14"><span>14</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-15"><span>15</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연</h3><ul><li><a href="#slide-16"><span>16</span> 시연</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-17"><span>17</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-18"><span>18</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-19"><span>19</span> 부록: 더 읽기와 예제</a></li></ul></section>
-    </nav>
+    <details class="toc" open>
+      <summary>목차</summary>
+      <nav aria-label="슬라이드 목차">
+        <section><h3>시작과 도구 선택</h3><ul><li><a href="#slide-1"><span>01</span> Vibe Tracing</a></li><li><a href="#slide-2"><span>02</span> “느리다”를 측정 가능한 질문으로</a></li><li><a href="#slide-3"><span>03</span> 목차</a></li><li><a href="#slide-4"><span>04</span> 질문으로 고르는 도구</a></li><li><a href="#slide-5"><span>05</span> 샘플링은 분포를, 추적은 사건을 봅니다</a></li></ul></section><section><h3>simpleperf</h3><ul><li><a href="#slide-6"><span>06</span> CPU 사용의 집중점을 찾기</a></li><li><a href="#slide-7"><span>07</span> CPU 샘플링과 이벤트 추적</a></li><li><a href="#slide-8"><span>08</span> 대상 · 시간 · 스택</a></li><li><a href="#slide-9"><span>09</span> 비중을 읽고 경로를 좁히기</a></li></ul></section><section><h3>ftrace</h3><ul><li><a href="#slide-10"><span>10</span> 커널에서 일어난 순서를 보기</a></li><li><a href="#slide-11"><span>11</span> 켜기 전에 범위를 제한하기</a></li><li><a href="#slide-12"><span>12</span> 기다린 시간을 더 나눠보기</a></li></ul></section><section><h3>bpftrace</h3><ul><li><a href="#slide-13"><span>13</span> 질문을 짧은 관측 프로그램으로</a></li><li><a href="#slide-14"><span>14</span> 특정 프로세스의 read 진입 세기</a></li><li><a href="#slide-15"><span>15</span> 집계가 답하는 질문을 확인하기</a></li></ul></section><section><h3>웹페이지 시연</h3><ul><li><a href="#slide-16"><span>16</span> 시연</a></li></ul></section><section><h3>정리와 부록</h3><ul><li><a href="#slide-17"><span>17</span> 첫 측정은 작게, 해석은 질문에 맞게</a></li><li><a href="#slide-18"><span>18</span> 부록: 실행 전에 확인할 것</a></li><li><a href="#slide-19"><span>19</span> 부록: 더 읽기와 예제</a></li></ul></section>
+      </nav>
+    </details>
     <main id="contents" aria-label="페이지별 해설">
       <article id="slide-1" aria-labelledby="heading-1">
   <header class="article-header"><h2 id="heading-1"><span class="page-number">01</span> Vibe Tracing</h2>
