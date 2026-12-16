@@ -354,12 +354,12 @@ rmdir instances/talk-demo</code></pre></div></div>
       <aside class="speaker-notes">이 예에서는 스레드가 100밀리초에 CPU에서 내려가고, 108밀리초에 다시 실행됐습니다. CPU 밖에 있었던 시간은 8밀리초입니다. 그때 잠들었다가 105밀리초에 깨워졌다면 잠든 구간은 5밀리초, 실행 가능해진 뒤 CPU를 기다린 구간은 3밀리초입니다. 잠든 이유를 알려면 입출력이나 락처럼 추가 증거가 필요합니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-13" aria-label="13. bpftrace: 질문을 짧은 관측 프로그램으로" data-title="bpftrace: 질문을 짧은 관측 프로그램으로" data-section="bpftrace" data-start="840" data-end="900">
       <header class="slide-header"><span>bpftrace</span></header><h2 class="slide-title">bpftrace: 질문을 짧은 관측 프로그램으로</h2>
       <div class="slide-body">
-<p class="lead">BPF는 원래 <strong lang="en">Berkeley Packet Filter</strong>의 약자이고, trace는 ‘추적’을 뜻합니다.</p>
+<p class="lead">BPF는 원래 <strong lang="en">Berkeley Packet Filter</strong>의 약자입니다.</p>
 <div class="probe-grammar"><div><b>관측 지점</b><code>tracepoint:…</code><span>언제 실행할까?</span></div><div><b>조건</b><code>/pid == 1234/</code><span>누구를 볼까?</span></div><div><b>액션</b><code>{ @n = count(); }</code><span>무엇을 남길까?</span></div></div>
 <div class="split"><div><h3>준비된 이벤트</h3><p><code>tracepoint</code><br>커널에 정의된 관측 지점</p></div><div><h3>함수 진입·복귀</h3><p><code>kprobe / kretprobe</code> · 커널<br><code>uprobe / uretprobe</code> · 사용자 코드</p></div></div>
 <div class="takeaway">처음에는 사용 가능한 tracepoint 하나와 집계 하나로 시작합니다.</div></div><div class="slide-source">출처: <a href="https://www.rfc-editor.org/rfc/rfc9669.html#section-1">BPF 이름의 유래</a> · <a href="https://bpftrace.org/docs/release_024/language">언어와 프로브</a></div>
       <footer class="slide-footer"><span>성능 관측 도구와 웹페이지 활용</span><span>13 / 19</span></footer>
-      <aside class="speaker-notes">BPF는 원래 Berkeley Packet Filter의 약자이고, trace는 추적을 뜻합니다. bpftrace에서는 언제, 누구를 대상으로, 무엇을 할지 적습니다. 여기서 tracepoint는 커널에 준비된 관측 지점이고, 슬래시 사이의 조건은 대상 프로세스를 고릅니다. 중괄호 안에서는 조건을 통과할 때마다 횟수를 집계합니다. 다음 장에서는 이 구조로 read 요청을 세어보겠습니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-14" aria-label="14. bpftrace: 특정 프로세스의 read 진입 세기" data-title="bpftrace: 특정 프로세스의 read 진입 세기" data-section="bpftrace" data-start="900" data-end="990">
+      <aside class="speaker-notes">BPF는 원래 Berkeley Packet Filter의 약자입니다. bpftrace에서는 언제, 누구를 대상으로, 무엇을 할지 적습니다. 여기서 tracepoint는 커널에 준비된 관측 지점이고, 슬래시 사이의 조건은 대상 프로세스를 고릅니다. 중괄호 안에서는 조건을 통과할 때마다 횟수를 집계합니다. 다음 장에서는 이 구조로 read 요청을 세어보겠습니다.</aside></section><section class="slide tool-slide bt-slide" id="slide-14" aria-label="14. bpftrace: 특정 프로세스의 read 진입 세기" data-title="bpftrace: 특정 프로세스의 read 진입 세기" data-section="bpftrace" data-start="900" data-end="990">
       <header class="slide-header"><span>bpftrace</span></header><h2 class="slide-title">bpftrace: 특정 프로세스의 read 진입 세기</h2>
       <div class="slide-body">
 <div class="split code-split"><div><h3>지원부터 확인</h3><pre><code>sudo bpftrace --info

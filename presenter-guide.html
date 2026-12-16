@@ -307,10 +307,10 @@ rmdir instances/talk-demo</code></pre><p>셸 표기</p><ul><li>cd는 작업 디�
 </article><article id="slide-13" aria-labelledby="heading-13">
   <header class="article-header"><h2 id="heading-13"><span class="page-number">13</span> bpftrace: 질문을 짧은 관측 프로그램으로</h2>
   <a href="index.html#slide-13">슬라이드 보기</a></header>
-  <p>bpftrace의 BPF는 원래 Berkeley Packet Filter의 약자이고, trace는 추적을 뜻합니다. BPF는 네트워크 패킷 필터링에서 출발했고, bpftrace는 확장된 기술인 eBPF를 활용해 리눅스에서 이벤트를 관측합니다. 관측 지점은 프로그램이 실행되는 계기, 조건은 대상 범위, 액션은 이벤트가 들어왔을 때 할 일입니다. 준비된 tracepoint 외에도 커널 함수와 사용자 공간 함수의 진입·복귀에 걸 수 있는 프로브가 있습니다. 환경에서 사용할 수 있는 이름과 인자를 확인한 뒤 선택합니다.</p>
+  <p>bpftrace의 BPF는 원래 Berkeley Packet Filter의 약자입니다. BPF는 네트워크 패킷 필터링에서 출발했고, bpftrace는 확장된 기술인 eBPF를 활용해 리눅스에서 이벤트를 관측합니다. 관측 지점은 프로그램이 실행되는 계기, 조건은 대상 범위, 액션은 이벤트가 들어왔을 때 할 일입니다. 준비된 tracepoint 외에도 커널 함수와 사용자 공간 함수의 진입·복귀에 걸 수 있는 프로브가 있습니다. 환경에서 사용할 수 있는 이름과 인자를 확인한 뒤 선택합니다.</p>
   <details><summary>명령과 개념 더 보기</summary><p>프로브 이름 읽기</p><ul><li>tracepoint: 커널에 미리 정의된 이벤트 지점입니다. 뒤에 범주와 이벤트 이름을 붙입니다.</li><li>kprobe / kretprobe: 커널 함수의 진입 / 복귀를 관측합니다.</li><li>uprobe / uretprobe: 사용자 공간 프로그램이나 라이브러리 함수의 진입 / 복귀를 관측합니다.</li><li>ret는 return, 즉 함수에서 돌아오는 시점을 뜻합니다.</li></ul><p>문법 읽기</p><p>/pid == 1234/의 슬래시는 선택 조건을 감싸고 ==는 같은 값인지 비교합니다. 중괄호는 수행할 액션을 감쌉니다. @n은 이름 붙인 맵이고 count()로 조건을 통과한 이벤트 횟수를 집계합니다.</p><p>tracepoint 이름과 필드의 실제 지원 여부를 확인해야 하며, 함수 프로브의 이름과 인자는 커널·바이너리에 따라 달라집니다.</p></details>
   <details><summary>특정 프로그램의 사용자 공간 함수도 관찰할 수 있나요?</summary><p>사용자 공간 함수는 uprobe로 진입을, uretprobe로 복귀를 볼 수 있습니다. 대상 바이너리와 함수 위치 또는 심볼을 알아야 합니다.</p></details>
-  <div class="script"><h3>발표 대본</h3><p>BPF는 원래 Berkeley Packet Filter의 약자이고, trace는 추적을 뜻합니다. bpftrace에서는 언제, 누구를 대상으로, 무엇을 할지 적습니다. 여기서 tracepoint는 커널에 준비된 관측 지점이고, 슬래시 사이의 조건은 대상 프로세스를 고릅니다. 중괄호 안에서는 조건을 통과할 때마다 횟수를 집계합니다. 다음 장에서는 이 구조로 read 요청을 세어보겠습니다.</p></div>
+  <div class="script"><h3>발표 대본</h3><p>BPF는 원래 Berkeley Packet Filter의 약자입니다. bpftrace에서는 언제, 누구를 대상으로, 무엇을 할지 적습니다. 여기서 tracepoint는 커널에 준비된 관측 지점이고, 슬래시 사이의 조건은 대상 프로세스를 고릅니다. 중괄호 안에서는 조건을 통과할 때마다 횟수를 집계합니다. 다음 장에서는 이 구조로 read 요청을 세어보겠습니다.</p></div>
   <p class="sources">참고 자료　<a href="https://www.rfc-editor.org/rfc/rfc9669.html#section-1">BPF 이름의 유래</a> · <a href="https://bpftrace.org/docs/release_024/language">언어와 프로브</a></p>
 </article><article id="slide-14" aria-labelledby="heading-14">
   <header class="article-header"><h2 id="heading-14"><span class="page-number">14</span> bpftrace: 특정 프로세스의 read 진입 세기</h2>
